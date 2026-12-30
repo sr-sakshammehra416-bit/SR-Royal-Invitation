@@ -6,12 +6,10 @@
   <title>SR Royal Invitation Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <!-- Screenshot Fonts (Great Vibes + Courier Prime) + Royal & All Indian Language Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Rozha+One&family=Yatra+One&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet" />
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <style>
     :root {
-      /* Screenshot Pink-Wine-Gold Theme */
       --primary: #4A0E24;
       --primary-dark: #260612;
       --magenta: #B51B6B;
@@ -62,9 +60,10 @@
       border: 1px solid var(--accent); background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: var(--accent-light); padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
       cursor: pointer; font-family: 'Noto Sans Devanagari', sans-serif; display: inline-flex; align-items: center; gap: 5px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.3); transition: transform 0.2s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3); transition: transform 0.2s, opacity 0.2s; text-decoration: none;
     }
     .btn:hover { transform: translateY(-2px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
     .btn-gold { background: linear-gradient(135deg, var(--accent-light), var(--accent)); color: #260612; border: none; font-weight: 700; }
 
     .workspace { position: relative; z-index: 5; max-width: 920px; margin: 16px auto 70px; padding: 0 16px; }
@@ -81,7 +80,7 @@
     #videoModeSection { display: none; }
 
     /* =============================================
-       MODE 1: DIGITAL LINK CARD (PNG TEMPLATE + PINK GOLD THEME)
+       MODE 1: DIGITAL LINK CARD (SLIDE-BY-SLIDE + PREVIEW + QR)
        ============================================= */
     .royal-card {
       background-color: var(--card-bg);
@@ -92,34 +91,78 @@
       border-radius: 28px;
       border: 3px solid var(--accent);
       box-shadow: 0 28px 70px rgba(0,0,0,0.55), inset 0 0 0 8px rgba(212,175,55,0.22);
-      padding: 46px 26px 40px;
+      padding: 36px 22px 32px;
       text-align: center;
       position: relative;
       overflow: hidden;
     }
     .card-inner-glass {
-      background: rgba(251, 227, 224, 0.72);
-      backdrop-filter: blur(2px);
+      background: rgba(251, 227, 224, 0.78);
+      backdrop-filter: blur(3px);
       border: 1.5px solid var(--accent);
       border-radius: 22px;
-      padding: 28px 20px;
+      padding: 26px 18px;
+    }
+
+    /* Multi-Page Card Slides */
+    .card-page {
+      display: none;
+      animation: pageFadeIn 0.45s ease;
+      min-height: 290px;
+    }
+    .card-page.active { display: block; }
+    .royal-card.full-preview-mode .card-page {
+      display: block !important;
+      min-height: auto;
+      padding-bottom: 22px;
+      margin-bottom: 22px;
+      border-bottom: 1px dashed rgba(212, 175, 55, 0.75);
+    }
+    .royal-card.full-preview-mode .card-page:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Card Navigation Bar (Previous / Dots / Preview / Next) */
+    .card-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1.5px solid rgba(212, 175, 55, 0.55);
+    }
+    .page-indicator {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--berry);
+      background: rgba(255,255,255,0.75);
+      border: 1px solid var(--accent);
+      padding: 5px 12px;
+      border-radius: 999px;
     }
 
     .top-icon-wrap {
       width: 86px; height: 86px; margin: 0 auto 10px; border-radius: 50%;
-      border: 2px solid var(--accent); background: rgba(255,255,255,0.8);
-      display: flex; align-items: center; justify-content: center; font-size: 38px;
-      overflow: hidden;
+      border: 2px solid var(--accent); background: rgba(255,255,255,0.85);
+      display: flex; align-items: center; justify-content: center; font-size: 38px; overflow: hidden;
     }
     .top-icon-wrap img { width: 80%; height: 80%; object-fit: contain; }
 
     .blessing-text { font-family: var(--title-font); font-size: 16px; font-weight: 700; color: var(--berry); margin-bottom: 8px; }
-    .hashtag-pill { display: inline-block; background: rgba(181,27,107,0.1); color: var(--magenta); border: 1.5px solid var(--accent); padding: 4px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 18px; }
+    .hashtag-pill { display: inline-block; background: rgba(181,27,107,0.1); color: var(--magenta); border: 1.5px solid var(--accent); padding: 4px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 16px; }
 
     .photos-row { display: flex; align-items: center; justify-content: center; gap: 20px; margin: 12px auto 18px; flex-wrap: wrap; }
     .photo-frame-box { display: flex; flex-direction: column; align-items: center; gap: 5px; }
     .photo-circle {
-      width: 144px; height: 144px; border-radius: 50%; border: 3.5px solid var(--accent);
+      width: 140px; height: 140px; border-radius: 50%; border: 3.5px solid var(--accent);
       background: #fff; box-shadow: 0 10px 24px rgba(74,14,36,0.2);
       display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
@@ -132,15 +175,53 @@
 
     .parents { font-size: 14px; color: var(--berry); margin-bottom: 16px; line-height: 1.7; font-weight: 600; }
     .date-badge { display: inline-block; background: linear-gradient(135deg, var(--primary), var(--magenta)); color: #fff; padding: 10px 26px; border-radius: 999px; font-weight: 700; font-size: 15px; border: 1.5px solid var(--accent); margin-bottom: 16px; }
-    .welcome-msg { font-size: 14px; line-height: 1.75; max-width: 580px; margin: 0 auto 18px; color: var(--primary); }
+    .welcome-msg { font-size: 14px; line-height: 1.75; max-width: 580px; margin: 0 auto 14px; color: var(--primary); }
 
-    .rituals-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; margin-top: 16px; }
-    .ritual-card { background: rgba(255,255,255,0.86); border: 1.5px solid var(--accent); border-radius: 16px; padding: 14px 12px; }
+    .rituals-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; margin-top: 12px; }
+    .ritual-card { background: rgba(255,255,255,0.88); border: 1.5px solid var(--accent); border-radius: 16px; padding: 14px 12px; }
     .ritual-title { font-size: 15px; font-weight: 700; color: var(--magenta); margin-bottom: 4px; }
     .ritual-meta { font-size: 12.5px; color: var(--primary); line-height: 1.6; }
 
+    /* Small Website Link + QR Footer on Digital Card */
+    .card-brand-footer {
+      margin-top: 20px;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px dashed var(--accent);
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      text-align: left;
+    }
+    .card-qr-img {
+      width: 62px;
+      height: 62px;
+      border: 1.5px solid var(--accent);
+      border-radius: 8px;
+      padding: 3px;
+      background: #fff;
+    }
+    .card-brand-text {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-size: 11.5px;
+      color: var(--primary);
+      line-height: 1.5;
+    }
+    .card-brand-link {
+      display: inline-block;
+      margin-top: 3px;
+      color: var(--magenta);
+      font-weight: 700;
+      font-size: 12px;
+      text-decoration: underline;
+      word-break: break-all;
+    }
+
     /* =============================================
-       MODE 2: 9:16 REEL MP4 VIDEO GENERATOR (AUTO-ROTATE NO CROP)
+       MODE 2: 9:16 REEL MP4 VIDEO GENERATOR + CORNER QR
        ============================================= */
     .video-studio-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; }
     .video-frame-9x16 {
@@ -151,43 +232,21 @@
       position: relative; overflow: hidden;
     }
 
-    /* Background MP4 Video Layer with Auto-Rotate Support (No Cropping) */
     .bg-video-layer {
-      position: absolute;
-      top: 50%; left: 50%;
-      width: 100%; height: 100%;
-      transform: translate(-50%, -50%);
-      object-fit: contain; /* वीडियो कहीं से नहीं कटेगा */
-      z-index: 1;
-      transition: transform 0.4s ease;
+      position: absolute; top: 50%; left: 50%; width: 100%; height: 100%;
+      transform: translate(-50%, -50%); object-fit: contain; z-index: 1; transition: transform 0.4s ease;
     }
-    /* When horizontal video is auto-rotated 90deg to fit 9:16 frame */
-    .bg-video-layer.rotated-90 {
-      width: 177.78%; /* 16/9 ratio swap */
-      height: 56.25%;
-      transform: translate(-50%, -50%) rotate(90deg);
-      object-fit: contain;
-    }
-    .bg-video-layer.rotated-270 {
-      width: 177.78%;
-      height: 56.25%;
-      transform: translate(-50%, -50%) rotate(-90deg);
-      object-fit: contain;
-    }
+    .bg-video-layer.rotated-90 { width: 177.78%; height: 56.25%; transform: translate(-50%, -50%) rotate(90deg); object-fit: contain; }
+    .bg-video-layer.rotated-270 { width: 177.78%; height: 56.25%; transform: translate(-50%, -50%) rotate(-90deg); object-fit: contain; }
 
-    /* Soft dark-blush gradient overlay so text is always crystal clear */
     .v-readability-overlay {
       position: absolute; inset: 0; z-index: 2; pointer-events: none;
       background: radial-gradient(circle at center, rgba(251,227,224,0.22) 0%, rgba(74,14,36,0.45) 100%);
     }
-    .v-gold-border {
-      position: absolute; inset: 12px; border: 2px solid var(--accent);
-      border-radius: 18px; pointer-events: none; z-index: 4;
-    }
+    .v-gold-border { position: absolute; inset: 12px; border: 2px solid var(--accent); border-radius: 18px; pointer-events: none; z-index: 4; }
 
-    /* Animated Text & Photo Scenes on Top of MP4 Video */
     .v-scene {
-      position: absolute; inset: 0; padding: 42px 24px;
+      position: absolute; inset: 0; padding: 36px 22px 84px;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       text-align: center; opacity: 0; transform: scale(0.92) translateY(20px);
       transition: opacity 0.9s ease, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
@@ -196,23 +255,55 @@
     .v-scene.active { opacity: 1; transform: scale(1) translateY(0); pointer-events: auto; }
 
     .v-glass-box {
-      background: rgba(251, 227, 224, 0.84);
-      backdrop-filter: blur(4px);
-      border: 2px solid var(--accent);
-      border-radius: 20px;
-      padding: 20px 16px;
-      width: 100%;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+      background: rgba(251, 227, 224, 0.85); backdrop-filter: blur(4px);
+      border: 2px solid var(--accent); border-radius: 20px; padding: 18px 14px;
+      width: 100%; box-shadow: 0 12px 32px rgba(0,0,0,0.35);
     }
     .v-title { font-family: var(--title-font); font-size: 16px; font-weight: 700; color: var(--berry); margin-bottom: 6px; }
     .v-names-big { font-family: var(--name-font); font-size: 38px; color: var(--primary); line-height: 1.2; margin: 6px 0; }
     .v-couple-pair { display: flex; gap: 12px; align-items: center; justify-content: center; margin: 10px 0; }
-    .v-photo-ring { width: 96px; height: 96px; border-radius: 50%; border: 3px solid var(--accent); background: #fff; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .v-photo-ring { width: 92px; height: 92px; border-radius: 50%; border: 3px solid var(--accent); background: #fff; overflow: hidden; display: flex; align-items: center; justify-content: center; }
     .v-photo-ring img { width: 100%; height: 100%; object-fit: cover; }
     .v-ritual-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
     .v-ritual-item { background: rgba(255,255,255,0.88); border: 1px solid var(--accent); border-radius: 10px; padding: 6px 8px; font-size: 11.5px; color: var(--primary); }
 
-    /* Watermark ONLY inside Demo Video */
+    /* Small Side QR & Website Link Badge at Bottom-Right of Video Last Scene */
+    .v-end-qr-badge {
+      position: absolute;
+      bottom: 20px;
+      right: 18px;
+      z-index: 8;
+      background: rgba(255, 250, 240, 0.94);
+      border: 1.5px solid var(--accent);
+      border-radius: 12px;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+      text-align: left;
+    }
+    .v-end-qr-badge img {
+      width: 44px;
+      height: 44px;
+      border-radius: 4px;
+      border: 1px solid var(--accent);
+      background: #fff;
+    }
+    .v-end-qr-info {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-size: 9.5px;
+      line-height: 1.35;
+      color: var(--primary);
+    }
+    .v-end-qr-info a {
+      color: var(--magenta);
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 9.5px;
+      display: block;
+    }
+
     .v-watermark { position: absolute; inset: 0; z-index: 12; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; }
     body.unlocked .v-watermark { display: none !important; }
     .v-wm-line { font-family: 'Cinzel Decorative', serif; font-size: 14px; font-weight: 700; color: rgba(255,255,255,0.32); text-shadow: 0 1px 4px rgba(0,0,0,0.4); transform: rotate(-25deg); white-space: nowrap; }
@@ -271,66 +362,97 @@
       <button class="chip" onclick="selectReligion('buddhist', this)">☸️ बौद्ध</button>
     </div>
 
-    <!-- MODE 1: DIGITAL LINK CARD -->
+    <!-- MODE 1: DIGITAL LINK CARD (MULTI-PAGE NEXT/PREV + PREVIEW + QR) -->
     <section id="linkModeSection">
       <div class="royal-card" id="royalCardBg">
         <div class="card-inner-glass">
-          <div class="top-icon-wrap" id="topIconWrap">
-            <img src="images/top-icon.png" onerror="this.style.display='none'; document.getElementById('mandalaFallback').style.display='block';" alt="icon" />
-            <span id="mandalaFallback" style="display:none;">ॐ</span>
-          </div>
-          <div class="blessing-text" id="displayMantra">॥ श्री गणेशाय नमः ॥</div>
-          <div class="hashtag-pill" id="displayHashtag">#आरवकीअनन्या</div>
 
-          <div class="photos-row">
-            <div class="photo-frame-box">
-              <div class="photo-circle" id="heroArt1"></div>
-              <span class="photo-lbl">दूल्हा (Groom)</span>
+          <!-- PAGE 1: Opening, Blessing & Couple Names -->
+          <div class="card-page active" id="cardPage1">
+            <div class="top-icon-wrap" id="topIconWrap">
+              <img src="images/top-icon.png" onerror="this.style.display='none'; document.getElementById('mandalaFallback').style.display='block';" alt="icon" />
+              <span id="mandalaFallback" style="display:none;">ॐ</span>
             </div>
-            <div style="font-size:24px; color:var(--accent);">✦</div>
-            <div class="photo-frame-box">
-              <div class="photo-circle" id="heroArt2"></div>
-              <span class="photo-lbl">दुल्हन (Bride)</span>
+            <div class="blessing-text" id="displayMantra">॥ श्री गणेशाय नमः ॥</div>
+            <div class="hashtag-pill" id="displayHashtag">#आरवकीअनन्या</div>
+            <div class="names">
+              <span id="displayGroom">आरव</span>
+              <span class="amp">&</span>
+              <span class="bride-highlight" id="displayBride">अनन्या</span>
+            </div>
+            <div class="date-badge" id="displayDateBadge">14 फ़रवरी 2027 • 07:00 pm</div>
+          </div>
+
+          <!-- PAGE 2: Couple Photos & Parents -->
+          <div class="card-page" id="cardPage2">
+            <div class="blessing-text" style="margin-bottom:14px;">✨ वर एवं वधू परिचय ✨</div>
+            <div class="photos-row">
+              <div class="photo-frame-box">
+                <div class="photo-circle" id="heroArt1"></div>
+                <span class="photo-lbl">दूल्हा (Groom)</span>
+              </div>
+              <div style="font-size:24px; color:var(--accent);">✦</div>
+              <div class="photo-frame-box">
+                <div class="photo-circle" id="heroArt2"></div>
+                <span class="photo-lbl">दुल्हन (Bride)</span>
+              </div>
+            </div>
+            <div class="parents" id="displayParents">
+              सपुत्र श्री राजेश एवं श्रीमती सुनीता शर्मा<br />
+              सुपुत्री श्री विकास एवं श्रीमती मीना वर्मा
             </div>
           </div>
 
-          <div class="names">
-            <span id="displayGroom">आरव</span>
-            <span class="amp">&</span>
-            <span class="bride-highlight" id="displayBride">अनन्या</span>
+          <!-- PAGE 3: Warm Invitation Message & Rituals -->
+          <div class="card-page" id="cardPage3">
+            <div class="blessing-text">💐 सादर निमंत्रण एवं कार्यक्रम 💐</div>
+            <p class="welcome-msg" id="displayWelcome">
+              ईश्वर की असीम अनुकंपा से हमारे परिवार में इस शुभ विवाह के पावन अवसर पर आप सपरिवार सादर आमंत्रित हैं।
+            </p>
+            <div class="rituals-grid" id="ritualsContainer"></div>
           </div>
 
-          <div class="parents" id="displayParents">
-            सपुत्र श्री राजेश एवं श्रीमती सुनीता शर्मा<br />
-            सुपुत्री श्री विकास एवं श्रीमती मीना वर्मा
+          <!-- PAGE 4: Venue, Purchase & Website QR Branding -->
+          <div class="card-page" id="cardPage4">
+            <div class="blessing-text">📍 कार्यक्रम स्थल एवं संपर्क</div>
+            <div style="margin:14px 0; font-size:15px; color:var(--primary); font-weight:700;">
+              <span id="displayVenue">द रॉयल पैलेस गार्डन, विजय नगर, इंदौर</span>
+            </div>
+            <div style="margin:18px 0; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+              <button class="btn" onclick="openPayment('link')">🔗 डिजिटल कार्ड खरीदें (₹799)</button>
+              <button class="btn btn-gold" onclick="switchMode('video')">🎬 9:16 वीडियो देखें →</button>
+            </div>
+
+            <!-- Small QR Code + Website Link for New Customers -->
+            <div class="card-brand-footer">
+              <img class="card-qr-img" id="cardQrImg" alt="Website QR Code" />
+              <div class="card-brand-text">
+                <strong>SR Royal Invitation Studio</strong><br />
+                अपना भी ऐसा ही रॉयल कार्ड या वीडियो बनवाएँ:<br />
+                <a class="card-brand-link" id="cardSiteLink" href="https://sr-royal-invitation.vercel.app" target="_blank">sr-royal-invitation.vercel.app</a>
+              </div>
+            </div>
           </div>
 
-          <div class="date-badge" id="displayDateBadge">14 फ़रवरी 2027 • 07:00 pm</div>
-          <p class="welcome-msg" id="displayWelcome">
-            ईश्वर की असीम अनुकंपा से हमारे परिवार में इस शुभ विवाह के पावन अवसर पर आप सपरिवार सादर आमंत्रित हैं।
-          </p>
-
-          <div class="rituals-grid" id="ritualsContainer"></div>
-
-          <div style="margin-top:18px; font-size:13.5px; color:var(--berry); font-weight:700;">
-            📍 वेन्यू: <span id="displayVenue">द रॉयल पैलेस गार्डन, विजय नगर, इंदौर</span>
+          <!-- Card Page Navigation: Previous / Preview / Next -->
+          <div class="card-nav-bar">
+            <button class="btn" id="btnCardPrev" onclick="changeCardPage(-1)" disabled>◀ पिछला (Prev)</button>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:center;">
+              <span class="page-indicator" id="cardPageCounter">पेज 1 / 4</span>
+              <button class="btn" id="btnCardPreviewToggle" onclick="toggleCardFullPreview()">👁️ फुल प्रीव्यू</button>
+            </div>
+            <button class="btn btn-gold" id="btnCardNext" onclick="changeCardPage(1)">अगला (Next) ▶</button>
           </div>
 
-          <div style="margin-top:22px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-            <button class="btn" onclick="openPayment('link')">🔗 डिजिटल कार्ड खरीदें (₹799)</button>
-            <button class="btn btn-gold" onclick="switchMode('video')">🎬 9:16 वीडियो प्रीव्यू देखें →</button>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- MODE 2: 9:16 MP4 VIDEO STUDIO (AUTO-ROTATE) -->
+    <!-- MODE 2: 9:16 MP4 VIDEO STUDIO (AUTO-ROTATE + END SIDE QR) -->
     <section id="videoModeSection">
       <div class="video-studio-wrap">
         <div class="video-frame-9x16">
-          <!-- Main MP4 Background Video Player -->
           <video id="bgVideoPlayer" class="bg-video-layer" autoplay muted loop playsinline></video>
-
           <div class="v-readability-overlay"></div>
           <div class="v-gold-border"></div>
 
@@ -340,7 +462,7 @@
             <div class="v-wm-line">SR ROYAL STUDIO • DEMO</div>
           </div>
 
-          <!-- Scene 1 (Plays with videos/scene1.mp4) -->
+          <!-- Scene 1 -->
           <div class="v-scene active" id="vScene1">
             <div class="v-glass-box">
               <div style="font-size:44px; color:var(--primary); margin-bottom:6px;" id="vSymbol">ॐ</div>
@@ -349,7 +471,7 @@
             </div>
           </div>
 
-          <!-- Scene 2 (Plays with videos/scene2.mp4) -->
+          <!-- Scene 2 -->
           <div class="v-scene" id="vScene2">
             <div class="v-glass-box">
               <div class="v-title" id="vInviteType">शुभ विवाह निमंत्रण</div>
@@ -362,7 +484,7 @@
             </div>
           </div>
 
-          <!-- Scene 3 (Plays with videos/scene3.mp4) -->
+          <!-- Scene 3 -->
           <div class="v-scene" id="vScene3">
             <div class="v-glass-box">
               <div class="v-title" style="letter-spacing:2px;">SAVE THE DATE</div>
@@ -371,12 +493,21 @@
             </div>
           </div>
 
-          <!-- Scene 4 (Plays with videos/scene4.mp4) -->
+          <!-- Scene 4 (Last Scene with Small Side QR & Website Link) -->
           <div class="v-scene" id="vScene4">
             <div class="v-glass-box">
               <div class="v-title" id="vScheduleTitle">मांगलिक कार्यक्रम</div>
               <div class="v-ritual-list" id="vRitualList"></div>
               <div style="margin-top:10px; font-size:12px; font-weight:700; color:var(--berry);" id="vVenue"></div>
+            </div>
+
+            <!-- Small Side QR + Website Link at End of Video -->
+            <div class="v-end-qr-badge">
+              <img id="videoQrImg" alt="SR Royal QR" />
+              <div class="v-end-qr-info">
+                <strong>Create Your Card:</strong>
+                <a id="videoSiteLink" href="https://sr-royal-invitation.vercel.app" target="_blank">sr-royal-invitation.vercel.app</a>
+              </div>
             </div>
           </div>
 
@@ -403,7 +534,7 @@
       <div class="section-title">🌐 ऑटो-ट्रांसलेशन (सभी भारतीय भाषाएँ)</div>
       <div id="google_translate_element" style="margin-bottom:10px;"></div>
 
-      <div class="section-title">🔤 फॉन्ट चुनें (Screenshot Style + Indian Fonts)</div>
+      <div class="section-title">🔤 फॉन्ट चुनें</div>
       <div class="field">
         <select onchange="applyFontToAll(this.value)">
           <option value="default">✨ डिफ़ॉल्ट (Great Vibes + Courier Prime)</option>
@@ -423,7 +554,7 @@
         <div class="field"><label>👦 दूल्हा (Groom) फोटो</label><input type="file" accept="image/*" onchange="handlePhotoUpload(event, 1)" /></div>
         <div class="field"><label>👧 दुल्हन (Bride) फोटो</label><input type="file" accept="image/*" onchange="handlePhotoUpload(event, 2)" /></div>
       </div>
-      <div class="field"><label>🖼️ कार्ड बैकग्राउंड PNG (डायरेक्ट टेस्ट करने के लिए)</label><input type="file" accept="image/*" onchange="handleCardBgUpload(event)" /></div>
+      <div class="field"><label>🖼️ कार्ड बैकग्राउंड PNG (डायरेक्ट टेस्ट करें)</label><input type="file" accept="image/*" onchange="handleCardBgUpload(event)" /></div>
       <div class="field"><label>🎬 कस्टम MP4 वीडियो टेस्ट करें (Auto-Rotate के साथ)</label><input type="file" accept="video/*" onchange="handleLocalVideoTest(event)" /></div>
 
       <div class="section-title">📝 नाम और कार्यक्रम विवरण</div>
@@ -472,62 +603,85 @@
   <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
   <script>
-    // GitHub पर videos/ फोल्डर में सेव किए गए 4 MP4 वीडियो क्लिप्स
-    const sceneVideos = [
-      'videos/scene1.mp4',
-      'videos/scene2.mp4',
-      'videos/scene3.mp4',
-      'videos/scene4.mp4'
-    ];
+    // Website URL & Auto-Generated QR Code
+    const SITE_URL = (window.location.origin && window.location.origin.startsWith('http'))
+      ? window.location.origin
+      : 'https://sr-royal-invitation.vercel.app';
+    const SITE_DISPLAY = SITE_URL.replace(/^https?:\/\//, '');
+    const QR_SRC = `https://api.qrserver.com/v1/create-qr-code/?size=140x140&color=4A0E24&bgcolor=FFFFFF&data=${encodeURIComponent(SITE_URL)}`;
 
+    function initBrandQR() {
+      ['cardQrImg', 'videoQrImg'].forEach(id => {
+        const img = document.getElementById(id);
+        if (img) img.src = QR_SRC;
+      });
+      ['cardSiteLink', 'videoSiteLink'].forEach(id => {
+        const a = document.getElementById(id);
+        if (a) { a.href = SITE_URL; a.textContent = SITE_DISPLAY; }
+      });
+    }
+
+    // Link Card Multi-Page Navigation (Prev / Next / Full Preview)
+    let currentCardPage = 1;
+    const totalCardPages = 4;
+    let isFullPreview = false;
+
+    function updateCardPageUI() {
+      for (let i = 1; i <= totalCardPages; i++) {
+        document.getElementById('cardPage' + i).classList.toggle('active', i === currentCardPage);
+      }
+      document.getElementById('cardPageCounter').textContent = `पेज ${currentCardPage} / ${totalCardPages}`;
+      document.getElementById('btnCardPrev').disabled = (currentCardPage === 1);
+      document.getElementById('btnCardNext').disabled = (currentCardPage === totalCardPages);
+    }
+
+    function changeCardPage(delta) {
+      if (isFullPreview) toggleCardFullPreview();
+      currentCardPage = Math.max(1, Math.min(totalCardPages, currentCardPage + delta));
+      updateCardPageUI();
+    }
+
+    function toggleCardFullPreview() {
+      isFullPreview = !isFullPreview;
+      document.getElementById('royalCardBg').classList.toggle('full-preview-mode', isFullPreview);
+      document.getElementById('btnCardPreviewToggle').textContent = isFullPreview ? '📑 पेज व्यू' : '👁️ फुल प्रीव्यू';
+      document.getElementById('btnCardPrev').style.visibility = isFullPreview ? 'hidden' : 'visible';
+      document.getElementById('btnCardNext').style.visibility = isFullPreview ? 'hidden' : 'visible';
+      document.getElementById('cardPageCounter').textContent = isFullPreview ? 'फुल प्रीव्यू' : `पेज ${currentCardPage} / ${totalCardPages}`;
+    }
+
+    // MP4 Video Scenes + Auto-Rotate (No Crop)
+    const sceneVideos = ['videos/scene1.mp4', 'videos/scene2.mp4', 'videos/scene3.mp4', 'videos/scene4.mp4'];
     const bgVideoEl = document.getElementById('bgVideoPlayer');
-    let manualRotState = 0; // 0 = auto, 1 = 90deg, 2 = -90deg, 3 = 0deg
+    let manualRotState = 0;
 
-    // AUTO-ROTATE LOGIC: अगर वीडियो चौड़ा (Landscape) है तो बिना काटे 90° रोटेट कर देगा
-    bgVideoEl.addEventListener('loadedmetadata', () => {
-      applyVideoRotation();
-    });
-
+    bgVideoEl.addEventListener('loadedmetadata', applyVideoRotation);
     function applyVideoRotation() {
       bgVideoEl.classList.remove('rotated-90', 'rotated-270');
-      if (manualRotState === 1) {
+      if (manualRotState === 1) bgVideoEl.classList.add('rotated-90');
+      else if (manualRotState === 2) bgVideoEl.classList.add('rotated-270');
+      else if (manualRotState === 0 && bgVideoEl.videoWidth > bgVideoEl.videoHeight) {
         bgVideoEl.classList.add('rotated-90');
-      } else if (manualRotState === 2) {
-        bgVideoEl.classList.add('rotated-270');
-      } else if (manualRotState === 0) {
-        // Auto-detect landscape video and rotate 90deg to fit 9:16 Reel frame without cropping
-        if (bgVideoEl.videoWidth > bgVideoEl.videoHeight) {
-          bgVideoEl.classList.add('rotated-90');
-        }
       }
     }
-
-    function cycleManualRotation() {
-      manualRotState = (manualRotState + 1) % 4;
-      applyVideoRotation();
-    }
+    function cycleManualRotation() { manualRotState = (manualRotState + 1) % 4; applyVideoRotation(); }
 
     function loadSceneVideo(idx) {
-      const src = sceneVideos[idx % sceneVideos.length];
       if (!bgVideoEl.dataset.customLocal) {
-        bgVideoEl.src = src;
+        bgVideoEl.src = sceneVideos[idx % sceneVideos.length];
         bgVideoEl.play().catch(() => {});
       }
     }
-
     function handleLocalVideoTest(e) {
       const f = e.target.files[0]; if (!f) return;
       bgVideoEl.dataset.customLocal = 'true';
       bgVideoEl.src = URL.createObjectURL(f);
       bgVideoEl.play().catch(() => {});
     }
-
     function handleCardBgUpload(e) {
       const f = e.target.files[0]; if (!f) return;
       const r = new FileReader();
-      r.onload = ev => {
-        document.getElementById('royalCardBg').style.backgroundImage = `url('${ev.target.result}')`;
-      };
+      r.onload = ev => { document.getElementById('royalCardBg').style.backgroundImage = `url('${ev.target.result}')`; };
       r.readAsDataURL(f);
     }
 
@@ -568,16 +722,12 @@
       jain: {
         sym: '卍', mantra: '॥ णमो अरिहंताणं ॥', type: 'मंगल परिणय निमंत्रण', sched: 'मांगलिक प्रसंग',
         welcome: 'परम पूज्य गुरुजनों के आशीर्वाद से इस मंगल परिणय समारोह में आप सपरिवार सादर आमंत्रित हैं।',
-        rituals: [
-          { title: 'मंगल फेरे', date: '14 फ़रवरी 2027', time: '06:30 PM', venue: 'रॉयल मंडप' }
-        ]
+        rituals: [{ title: 'मंगल फेरे', date: '14 फ़रवरी 2027', time: '06:30 PM', venue: 'रॉयल मंडप' }]
       },
       buddhist: {
         sym: '☸️', mantra: '॥ नमो बुद्धाय ॥', type: 'मंगल विवाह निमंत्रण', sched: 'विवाह कार्यक्रम',
         welcome: 'भगवान बुद्ध के पावन आशीर्वाद एवं मैत्री भाव के साथ इस मंगल विवाह में आप सपरिवार आमंत्रित हैं।',
-        rituals: [
-          { title: 'बुद्ध वंदना व प्रतिज्ञा', date: '14 फ़रवरी 2027', time: '11:00 AM', venue: 'विहार हॉल' }
-        ]
+        rituals: [{ title: 'बुद्ध वंदना व प्रतिज्ञा', date: '14 फ़रवरी 2027', time: '11:00 AM', venue: 'विहार हॉल' }]
       }
     };
 
@@ -718,7 +868,7 @@
     // Init
     document.getElementById('heroArt1').innerHTML = makePortraitPlaceholder('GROOM PHOTO');
     document.getElementById('heroArt2').innerHTML = makePortraitPlaceholder('BRIDE PHOTO');
-    renderRituals(); syncVideoData();
+    renderRituals(); syncVideoData(); updateCardPageUI(); initBrandQR();
 
     // Falling Rose Petals Canvas
     const canvas = document.getElementById('petalsCanvas');
