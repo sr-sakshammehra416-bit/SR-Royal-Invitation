@@ -6,7 +6,7 @@
   <title>SR Royal Invitation Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Great+Vibes&family=Noto+Sans+Devanagari:wght@400;600;700&family=Rozha+One&family=Yatra+One&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Great+Vibes&family=Montserrat:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Rozha+One&family=Yatra+One&display=swap" rel="stylesheet" />
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <style>
     :root {
@@ -19,6 +19,7 @@
       --text-dark: #2c1317;
       --body-font: 'Noto Sans Devanagari', 'Cormorant Garamond', serif;
       --title-font: 'Cinzel Decorative', 'Yatra One', serif;
+      --name-font: 'Great Vibes', 'Rozha One', cursive;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -42,22 +43,24 @@
     }
     body.unlocked .unpaid-banner { display: none !important; }
 
-    /* Anti-Tamper Diagonal Watermark Overlay */
+    /* Watermark: केवल Video View (डेमो) में दिखेगा, पेमेंट के बाद गायब */
     #srWmGuard {
       position: fixed !important; inset: 0 !important; pointer-events: none !important;
-      z-index: 45 !important; display: flex !important; flex-direction: column !important;
+      z-index: 45 !important; display: none !important; flex-direction: column !important;
       align-items: center !important; justify-content: space-evenly !important;
-      overflow: hidden !important; opacity: 1 !important; visibility: visible !important;
+      overflow: hidden !important;
     }
+    body.video-mode:not(.unlocked) #srWmGuard { display: flex !important; }
     body.unlocked #srWmGuard { display: none !important; }
+
     .wm-line {
       font-family: 'Cinzel Decorative', 'Noto Sans Devanagari', serif;
-      font-size: clamp(20px, 4.5vw, 40px); font-weight: 700;
-      color: rgba(212, 175, 55, 0.34); text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-      transform: rotate(-26deg); white-space: nowrap; letter-spacing: 2px;
+      font-size: clamp(16px, 3.5vw, 26px); font-weight: 700;
+      color: rgba(212, 175, 55, 0.28); text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      transform: rotate(-22deg); white-space: nowrap; letter-spacing: 1.5px;
       text-transform: uppercase; text-align: center;
     }
-    .wm-price { color: rgba(255, 90, 90, 0.48); font-size: clamp(16px, 3.6vw, 30px); display: block; margin-top: 4px; }
+    .wm-price { color: rgba(255, 90, 90, 0.40); font-size: clamp(12px, 2.5vw, 18px); display: block; margin-top: 2px; }
 
     /* Video Mode */
     body.video-mode .web-only,
@@ -65,7 +68,7 @@
     body.video-mode .occasion-bar,
     body.video-mode .actions-bar { display: none !important; }
     body.video-mode .container { padding-top: 44px; padding-bottom: 30px; }
-    .exit-video-btn { display: none; position: fixed; bottom: 14px; right: 14px; z-index: 99; opacity: 0.6; }
+    .exit-video-btn { display: none; position: fixed; bottom: 14px; right: 14px; z-index: 99; opacity: 0.75; }
     body.video-mode .exit-video-btn { display: inline-flex; }
 
     #petalsCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
@@ -83,9 +86,8 @@
     }
     .btn:hover { transform: translateY(-2px); opacity: 0.94; }
     .btn-gold { background: linear-gradient(135deg, var(--accent-light), var(--accent)); color: #240c0f; border: none; font-weight: 700; }
-    .btn-wa { background: linear-gradient(135deg, #25d366, #128c7e); color: #fff; border: none; font-weight: 700; }
 
-    .container { position: relative; z-index: 2; max-width: 780px; margin: 0 auto; padding: 96px 16px 60px; }
+    .container { position: relative; z-index: 2; max-width: 820px; margin: 0 auto; padding: 96px 16px 60px; }
 
     .occasion-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 18px; }
     .occ-chip {
@@ -95,38 +97,61 @@
     }
     .occ-chip.active, .occ-chip:hover { background: linear-gradient(135deg, var(--accent-light), var(--accent)); color: #240c0f; font-weight: 700; }
 
+    /* Royal Card Container with Floral Mandala Watermark Feel */
     .card {
       background: linear-gradient(180deg, var(--card-bg), var(--card-bg-2)); color: var(--text-dark);
-      border-radius: 24px; border: 2px solid var(--accent);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 0 0 6px rgba(212, 175, 55, 0.16);
-      padding: 40px 26px; text-align: center; position: relative; overflow: hidden;
+      border-radius: 26px; border: 2.5px solid var(--accent);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 0 0 6px rgba(212, 175, 55, 0.18);
+      padding: 42px 26px; text-align: center; position: relative; overflow: hidden;
     }
-    .corner { position: absolute; width: 50px; height: 50px; border: 2px solid var(--accent); opacity: 0.65; }
+    .card::before {
+      content: '❁'; position: absolute; top: -40px; left: -40px; font-size: 160px;
+      color: var(--accent); opacity: 0.12; pointer-events: none;
+    }
+    .card::after {
+      content: '❁'; position: absolute; bottom: -40px; right: -40px; font-size: 160px;
+      color: var(--accent); opacity: 0.12; pointer-events: none;
+    }
+    .corner { position: absolute; width: 52px; height: 52px; border: 2px solid var(--accent); opacity: 0.7; }
     .tl { top: 14px; left: 14px; border-right: none; border-bottom: none; border-radius: 12px 0 0 0; }
     .tr { top: 14px; right: 14px; border-left: none; border-bottom: none; border-radius: 0 12px 0 0; }
     .bl { bottom: 14px; left: 14px; border-right: none; border-top: none; border-radius: 0 0 0 12px; }
     .br { bottom: 14px; right: 14px; border-left: none; border-top: none; border-radius: 0 0 12px 0; }
 
-    .ganesh-text { font-size: 15px; font-weight: 700; letter-spacing: 1px; color: var(--primary); margin-bottom: 8px; }
-    .hashtag-pill { display: inline-block; background: rgba(0, 0, 0, 0.05); color: var(--primary); border: 1px solid var(--accent); padding: 6px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 16px; }
-
-    .couple-art {
-      width: 170px; height: 170px; margin: 12px auto 20px; border-radius: 50%;
-      border: 4px solid var(--accent); background: radial-gradient(circle, #fffdf8, #f2e5c9);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22); display: flex; align-items: center; justify-content: center;
-      overflow: hidden; padding: 6px;
+    .mandala-top {
+      width: 90px; height: 90px; margin: 0 auto 10px; border-radius: 50%;
+      border: 2px dashed var(--accent); background: radial-gradient(circle, rgba(212,175,55,0.22), transparent 70%);
+      display: flex; align-items: center; justify-content: center; font-size: 40px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
     }
-    .couple-art img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
-    .couple-art img.photo-cover { object-fit: cover; }
+    .ganesh-text { font-family: var(--title-font); font-size: 16px; font-weight: 700; letter-spacing: 1px; color: var(--primary); margin-bottom: 8px; }
+    .hashtag-pill { display: inline-block; background: rgba(0, 0, 0, 0.05); color: var(--primary); border: 1px solid var(--accent); padding: 6px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 18px; }
 
-    .names { font-family: var(--title-font); font-size: clamp(28px, 6.5vw, 46px); color: var(--primary); font-weight: 700; line-height: 1.25; margin: 8px 0; }
-    .amp { color: var(--accent); font-size: 0.85em; display: inline-block; margin: 0 8px; }
-    .parents { font-size: 14px; color: var(--text-dark); opacity: 0.88; margin-bottom: 18px; line-height: 1.6; }
-    .welcome-msg { font-size: 15px; line-height: 1.7; max-width: 560px; margin: 0 auto 12px; color: var(--text-dark); }
+    /* Dual Photo Frames for Groom & Bride + Single Center Art */
+    .photos-row {
+      display: flex; align-items: center; justify-content: center; gap: 18px; margin: 14px auto 22px; flex-wrap: wrap;
+    }
+    .photo-frame-box { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .photo-circle {
+      width: 148px; height: 148px; border-radius: 50%;
+      border: 4px solid var(--accent); background: radial-gradient(circle, #fffdf8, #f2e5c9);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22); display: flex; align-items: center; justify-content: center;
+      overflow: hidden; position: relative;
+    }
+    .photo-circle img { width: 100%; height: 100%; object-fit: cover; }
+    .photo-circle img.contain-fit { object-fit: contain; padding: 6px; }
+    .photo-lbl { font-size: 12px; font-weight: 700; color: var(--primary); letter-spacing: 0.5px; }
+    .heart-connector { font-size: 28px; color: var(--primary); animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
 
-    .divider { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 24px 0; color: var(--primary); font-size: 14px; font-weight: bold; }
-    .divider::before, .divider::after { content: ''; height: 1px; flex: 1; max-width: 130px; background: linear-gradient(90deg, transparent, var(--accent), transparent); }
-    .date-badge { display: inline-block; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: var(--accent-light); padding: 10px 24px; border-radius: 999px; font-weight: 700; font-size: 15px; border: 1px solid var(--accent); margin-bottom: 18px; }
+    .names { font-family: var(--name-font); font-size: clamp(32px, 7vw, 52px); color: var(--primary); font-weight: 700; line-height: 1.25; margin: 6px 0; }
+    .amp { color: var(--accent); font-size: 0.8em; display: inline-block; margin: 0 10px; font-family: var(--title-font); }
+    .parents { font-size: 14px; color: var(--text-dark); opacity: 0.9; margin-bottom: 18px; line-height: 1.7; }
+    .welcome-msg { font-size: 15px; line-height: 1.7; max-width: 580px; margin: 0 auto 12px; color: var(--text-dark); }
+
+    .divider { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 24px 0; color: var(--primary); font-size: 15px; font-weight: bold; font-family: var(--title-font); }
+    .divider::before, .divider::after { content: ''; height: 1.5px; flex: 1; max-width: 130px; background: linear-gradient(90deg, transparent, var(--accent), transparent); }
+    .date-badge { display: inline-block; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: var(--accent-light); padding: 10px 26px; border-radius: 999px; font-weight: 700; font-size: 15px; border: 1.5px solid var(--accent); margin-bottom: 18px; }
 
     .countdown-wrap { margin: 0 auto 18px; }
     .countdown-label { font-size: 12px; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
@@ -135,29 +160,29 @@
     .cd-num { font-size: 22px; font-weight: 700; color: var(--primary); }
     .cd-lbl { font-size: 11px; color: var(--text-dark); opacity: 0.8; }
 
-    .rituals-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 20px; }
-    .ritual-card { background: rgba(255, 255, 255, 0.72); border: 1.5px solid var(--accent); border-radius: 18px; padding: 18px 14px; text-align: center; }
-    .ritual-title { font-size: 17px; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+    .rituals-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 20px; }
+    .ritual-card { background: rgba(255, 255, 255, 0.78); border: 1.5px solid var(--accent); border-radius: 18px; padding: 18px 14px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    .ritual-title { font-size: 17px; font-weight: 700; color: var(--primary); margin-bottom: 6px; font-family: var(--title-font); }
     .ritual-meta { font-size: 13px; color: var(--text-dark); line-height: 1.6; }
 
-    .info-box { background: rgba(0, 0, 0, 0.04); border: 1px dashed var(--accent); border-radius: 16px; padding: 16px; margin-top: 22px; font-size: 14px; color: var(--text-dark); line-height: 1.6; }
+    .info-box { background: rgba(0, 0, 0, 0.04); border: 1.5px dashed var(--accent); border-radius: 16px; padding: 16px; margin-top: 22px; font-size: 14px; color: var(--text-dark); line-height: 1.6; }
     .actions-bar { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 28px; }
 
     @media print {
       body:not(.unlocked) .container, body:not(.unlocked) .topbar, body:not(.unlocked) #petalsCanvas { display: none !important; }
-      body:not(.unlocked)::before { content: "UNPAID PREVIEW - PAYMENT REQUIRED (SR Royal Invitation Studio)"; display: block; color: #7a0014; font-size: 28px; font-weight: bold; text-align: center; padding: 120px 20px; }
+      body:not(.unlocked)::before { content: "UNPAID PREVIEW - PAYMENT REQUIRED"; display: block; color: #7a0014; font-size: 28px; font-weight: bold; text-align: center; padding: 120px 20px; }
     }
 
     /* Modals */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(18, 3, 7, 0.85); backdrop-filter: blur(4px); z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: #fdf8ee; color: #2c1317; width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto;
+      background: #fdf8ee; color: #2c1317; width: 100%; max-width: 620px; max-height: 90vh; overflow-y: auto;
       border-radius: 20px; border: 2px solid #d4af37; padding: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
       position: relative; text-align: left; font-family: 'Noto Sans Devanagari', sans-serif; user-select: text;
     }
-    .modal h2 { color: #580f1d; font-size: 20px; margin-bottom: 16px; text-align: center; }
-    .section-title { font-size: 13px; font-weight: 700; color: #580f1d; border-bottom: 1px solid #e2cfa1; padding-bottom: 4px; margin: 16px 0 10px; }
+    .modal h2 { color: #580f1d; font-size: 20px; margin-bottom: 14px; text-align: center; }
+    .section-title { font-size: 13px; font-weight: 700; color: #580f1d; border-bottom: 1.5px solid #e2cfa1; padding-bottom: 4px; margin: 16px 0 10px; display: flex; align-items: center; gap: 6px; }
     .modal-close { position: absolute; top: 14px; right: 14px; background: #580f1d; color: #f3e5ab; border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-weight: 700; }
 
     .field { margin-bottom: 12px; }
@@ -169,12 +194,13 @@
 
     .theme-swatches { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .swatch-btn { border: 1px solid #c9a76a; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; background: #fff; color: #2c1317; }
-    .swatch-dot { width: 12px; height: 12px; border-radius: 50%; }
+    .swatch-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.2); }
 
-    .png-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .png-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; margin-bottom: 12px; }
     .png-item { border: 1.5px solid #d8c292; border-radius: 12px; padding: 8px 4px; text-align: center; background: #fff; cursor: pointer; font-size: 11px; color: #580f1d; font-weight: 600; }
-    .png-item .emoji-big { font-size: 28px; display: block; margin-bottom: 2px; }
+    .png-item .emoji-big { font-size: 26px; display: block; margin-bottom: 2px; }
 
+    .translate-bar { background: rgba(88, 15, 29, 0.06); border: 1px solid #d4af37; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
     .range-box { background: rgba(88, 15, 29, 0.06); border: 1px solid #d4af37; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
     .range-box input[type="range"] { width: 100%; accent-color: #580f1d; margin: 8px 0; }
     .price-tag { font-size: 13px; font-weight: 700; color: #580f1d; }
@@ -192,7 +218,7 @@
 
   <div id="srWmGuard">
     <div class="wm-line">SR Royal Invitation Studio<span class="wm-price" id="wmPrice1">UNPAID VIDEO • ₹1999</span></div>
-    <div class="wm-line">UNPAID DEMO PREVIEW<span class="wm-price" id="wmPrice2">PAY TO REMOVE WATERMARK • ₹1999</span></div>
+    <div class="wm-line">DEMO PREVIEW<span class="wm-price" id="wmPrice2">PAY TO REMOVE WATERMARK • ₹1999</span></div>
     <div class="wm-line">SR Royal Invitation Studio<span class="wm-price" id="wmPrice3">UNPAID VIDEO • ₹1999</span></div>
   </div>
 
@@ -207,8 +233,9 @@
 
   <div class="container">
     <div class="occasion-bar" id="occasionBar">
-      <button class="occ-chip active" onclick="selectOccasion('wedding', this)">💍 शादी</button>
-      <button class="occ-chip" onclick="selectOccasion('birthday', this)">🎉 जन्मदिन</button>
+      <button class="occ-chip active" onclick="selectOccasion('wedding', this)">💍 शादी (Wedding)</button>
+      <button class="occ-chip" onclick="selectOccasion('engagement', this)">💐 सगाई (Engagement)</button>
+      <button class="occ-chip" onclick="selectOccasion('birthday', this)">🎉 जन्मदिन (Birthday)</button>
       <button class="occ-chip" onclick="selectOccasion('housewarming', this)">🏠 गृह प्रवेश</button>
       <button class="occ-chip" onclick="selectOccasion('naming', this)">👶 नामकरण / मुंडन</button>
       <button class="occ-chip" onclick="selectOccasion('anniversary', this)">🥂 सालगिरह</button>
@@ -218,9 +245,22 @@
 
     <div class="card">
       <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      <div class="mandala-top" id="mandalaIcon">ॐ</div>
       <div class="ganesh-text" id="displayMantra">॥ श्री गणेशाय नमः ॥</div>
       <div class="hashtag-pill" id="displayHashtag">#आरवकीअनन्या</div>
-      <div class="couple-art" id="heroArt"></div>
+
+      <!-- Dual Photo / Single Photo Container -->
+      <div class="photos-row" id="photosRow">
+        <div class="photo-frame-box" id="boxPhoto1">
+          <div class="photo-circle" id="heroArt1"></div>
+          <span class="photo-lbl" id="lblPhoto1">दूल्हा (Groom)</span>
+        </div>
+        <div class="heart-connector" id="heartConnector">❤️</div>
+        <div class="photo-frame-box" id="boxPhoto2">
+          <div class="photo-circle" id="heroArt2"></div>
+          <span class="photo-lbl" id="lblPhoto2">दुल्हन (Bride)</span>
+        </div>
+      </div>
 
       <div class="names">
         <span id="displayGroom">आरव</span>
@@ -236,16 +276,16 @@
       <div class="date-badge" id="displayDateBadge">14 फ़रवरी 2027 • 07:00 pm</div>
 
       <div class="countdown-wrap web-only">
-        <div class="countdown-label">⏳ कार्यक्रम में शेष समय (Live Countdown)</div>
+        <div class="countdown-label" id="lblCountdown">⏳ कार्यक्रम में शेष समय (Live Countdown)</div>
         <div class="countdown">
-          <div class="cd-box"><div class="cd-num" id="cdDays">00</div><div class="cd-lbl">दिन</div></div>
-          <div class="cd-box"><div class="cd-num" id="cdHours">00</div><div class="cd-lbl">घंटे</div></div>
-          <div class="cd-box"><div class="cd-num" id="cdMins">00</div><div class="cd-lbl">मिनट</div></div>
-          <div class="cd-box"><div class="cd-num" id="cdSecs">00</div><div class="cd-lbl">सेकंड</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdDays">00</div><div class="cd-lbl" id="lblDays">दिन</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdHours">00</div><div class="cd-lbl" id="lblHours">घंटे</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdMins">00</div><div class="cd-lbl" id="lblMins">मिनट</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdSecs">00</div><div class="cd-lbl" id="lblSecs">सेकंड</div></div>
         </div>
       </div>
 
-      <div class="divider"><span>सादर निमंत्रण</span></div>
+      <div class="divider"><span id="lblInviteHead">सादर निमंत्रण</span></div>
       <p class="welcome-msg" id="displayWelcome">
         ईश्वर की असीम अनुकंपा से हमारे परिवार में इस शुभ विवाह के पावन अवसर पर आप सपरिवार सादर आमंत्रित हैं।
       </p>
@@ -254,13 +294,13 @@
       <div class="rituals-grid" id="ritualsContainer"></div>
 
       <div class="info-box">
-        <strong style="color:var(--primary);">कार्यक्रम स्थल (Venue):</strong><br />
+        <strong style="color:var(--primary);" id="lblVenueHead">📍 कार्यक्रम स्थल (Venue):</strong><br />
         <span id="displayVenue">द रॉयल पैलेस गार्डन, विजय नगर, इंदौर</span><br />
         <a id="displayMapLink" href="https://maps.google.com" target="_blank" style="display:inline-block; margin-top:8px; color:var(--primary); font-weight:700; text-decoration:underline;">📍 Google Maps पर रास्ता देखें</a>
       </div>
 
       <div class="info-box">
-        <strong style="color:var(--primary);">दर्शनाभिलाषी / संपर्क सूत्र:</strong><br />
+        <strong style="color:var(--primary);" id="lblFamilyHead">🙏 दर्शनाभिलाषी / संपर्क सूत्र:</strong><br />
         <span id="displayFamily">समस्त शर्मा एवं वर्मा परिवार</span><br />
         <span id="displayContact" style="font-weight:700; color:var(--primary);">+91 98XXXXXXXX</span>
       </div>
@@ -276,43 +316,82 @@
   <div class="modal-backdrop" id="customizeModal">
     <div class="modal">
       <button class="modal-close" onclick="closeModal('customizeModal')">×</button>
-      <h2>कार्ड, PNG, कलर, फोटो और सॉन्ग कस्टमाइज़ करें</h2>
+      <h2>⚙️ पूरा कार्ड कस्टमाइज़ करें</h2>
 
-      <div class="section-title">🖼️ ओकेज़न PNG गैलरी और अपलोड</div>
-      <div class="png-gallery" id="pngGallery"></div>
-      <div class="grid-2">
-        <div class="field"><label>अपना PNG स्टिकर अपलोड (.png)</label><input id="inCustomPng" type="file" accept="image/png,image/*" onchange="handlePhotoUpload(event, false)" /></div>
-        <div class="field"><label>फोटो अपलोड (Full Circle)</label><input id="inPhoto" type="file" accept="image/*" onchange="handlePhotoUpload(event, true)" /></div>
+      <!-- Auto Translation -->
+      <div class="section-title">🌐 भाषा और ऑटो-ट्रांसलेशन (Language / Translate)</div>
+      <div class="translate-bar">
+        <div class="grid-2" style="margin-bottom:8px;">
+          <button class="btn" type="button" onclick="autoTranslateCard('hi')">🇮🇳 हिंदी में बदलें (Hindi)</button>
+          <button class="btn btn-gold" type="button" onclick="autoTranslateCard('en')">🇬🇧 English में बदलें</button>
+        </div>
+        <div id="google_translate_element" style="margin-top:6px; font-size:12px;"></div>
       </div>
 
-      <div class="section-title">🎨 कलर थीम और फॉन्ट</div>
+      <!-- Separate Photos for Groom / Bride / Occasion -->
+      <div class="section-title">📸 फोटो अपलोड (लड़का / लड़की / मुख्य फोटो)</div>
+      <div class="grid-2">
+        <div class="field"><label id="upLabel1">👦 लड़का (Groom) की फोटो</label><input id="inPhoto1" type="file" accept="image/*" onchange="handleDualPhotoUpload(event, 'heroArt1', true)" /></div>
+        <div class="field" id="upField2"><label id="upLabel2">👧 लड़की (Bride) की फोटो</label><input id="inPhoto2" type="file" accept="image/*" onchange="handleDualPhotoUpload(event, 'heroArt2', true)" /></div>
+      </div>
+
+      <div class="section-title">🖼️ रॉयल स्टिकर / इमोजी गैलरी</div>
+      <div class="png-gallery" id="pngGallery"></div>
+
+      <!-- Multiple Color Themes -->
+      <div class="section-title">🎨 मल्टीपल कलर थीम (Color Themes)</div>
       <div class="theme-swatches">
         <button class="swatch-btn" type="button" onclick="applyPresetTheme('#580f1d','#2b060d','#d4af37','#fdf8ee')"><span class="swatch-dot" style="background:#580f1d"></span>शाही मरून</button>
+        <button class="swatch-btn" type="button" onclick="applyPresetTheme('#2c5d87','#15314a','#d4af37','#f4f8fc')"><span class="swatch-dot" style="background:#2c5d87"></span>पेस्टल ब्लू-गोल्ड</button>
         <button class="swatch-btn" type="button" onclick="applyPresetTheme('#0f2c59','#06142b','#d4af37','#f8f6f0')"><span class="swatch-dot" style="background:#0f2c59"></span>नेवी ब्लू</button>
         <button class="swatch-btn" type="button" onclick="applyPresetTheme('#0c4a3c','#04241d','#d4af37','#f5fbf8')"><span class="swatch-dot" style="background:#0c4a3c"></span>एमरल्ड ग्रीन</button>
-        <button class="swatch-btn" type="button" onclick="applyPresetTheme('#6e2c44','#36121f','#e2a898','#fff5f6')"><span class="swatch-dot" style="background:#6e2c44"></span>रोज़ गोल्ड</button>
+        <button class="swatch-btn" type="button" onclick="applyPresetTheme('#8d3b5c','#4a1b2e','#e5b19d','#fff5f7')"><span class="swatch-dot" style="background:#8d3b5c"></span>रोज़ गोल्ड</button>
         <button class="swatch-btn" type="button" onclick="applyPresetTheme('#3c1a5b','#1b082b','#e3be58','#fbf6ff')"><span class="swatch-dot" style="background:#3c1a5b"></span>रॉयल पर्पल</button>
+        <button class="swatch-btn" type="button" onclick="applyPresetTheme('#a85124','#59270e','#e8c56b','#fff8f1')"><span class="swatch-dot" style="background:#a85124"></span>पीच-केसरिया</button>
+        <button class="swatch-btn" type="button" onclick="applyPresetTheme('#1f1f1f','#0a0a0a','#d4af37','#fdfaf2')"><span class="swatch-dot" style="background:#1f1f1f"></span>रॉयल ब्लैक-गोल्ड</button>
       </div>
       <div class="grid-3">
         <div class="field"><label>मुख्य कलर</label><input id="inPrimaryColor" type="color" value="#580f1d" oninput="updateLiveColors()" /></div>
         <div class="field"><label>बॉर्डर/गोल्ड</label><input id="inAccentColor" type="color" value="#d4af37" oninput="updateLiveColors()" /></div>
         <div class="field"><label>बैकग्राउंड</label><input id="inCardBg" type="color" value="#fdf8ee" oninput="updateLiveColors()" /></div>
       </div>
-      <div class="grid-2">
+
+      <!-- Fonts: Single Royal Font (All) + Individual Font Options -->
+      <div class="section-title">🔤 फॉन्ट सेटिंग (एक साथ या अलग-अलग)</div>
+      <div class="field">
+        <label>✨ सिंगल रॉयल फॉन्ट (पूरे कार्ड पर एक साथ लागू करें)</label>
+        <select id="inAllFont" onchange="applySingleFontToAll(this.value)">
+          <option value="">-- अलग-अलग चुनें (Custom) --</option>
+          <option value="'Cinzel Decorative', 'Yatra One', serif">Royal Classic (Cinzel + Yatra)</option>
+          <option value="'Playfair Display', 'Noto Sans Devanagari', serif">Modern Royal (Playfair + Hindi)</option>
+          <option value="'Great Vibes', 'Rozha One', cursive">Calligraphy Stylish (Script)</option>
+          <option value="'Cormorant Garamond', 'Noto Sans Devanagari', serif">Elegant Serif</option>
+          <option value="'Montserrat', 'Noto Sans Devanagari', sans-serif">Clean Modern Sans</option>
+        </select>
+      </div>
+      <div class="grid-3">
         <div class="field">
-          <label>मुख्य फॉन्ट</label>
+          <label>नाम का फॉन्ट</label>
+          <select id="inNameFont" onchange="updateLiveFonts()">
+            <option value="'Great Vibes', 'Rozha One', cursive">Calligraphy</option>
+            <option value="'Cinzel Decorative', 'Yatra One', serif">Royal Classic</option>
+            <option value="'Playfair Display', 'Noto Sans Devanagari', serif">Modern Royal</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>हेडिंग फॉन्ट</label>
           <select id="inTitleFont" onchange="updateLiveFonts()">
             <option value="'Cinzel Decorative', 'Yatra One', serif">Royal Classic</option>
-            <option value="'Great Vibes', 'Rozha One', cursive">Calligraphy Stylish</option>
+            <option value="'Playfair Display', 'Noto Sans Devanagari', serif">Playfair</option>
             <option value="'Cormorant Garamond', 'Noto Sans Devanagari', serif">Elegant Serif</option>
           </select>
         </div>
         <div class="field">
-          <label>टेक्स्ट फॉन्ट</label>
+          <label>सामान्य टेक्स्ट</label>
           <select id="inBodyFont" onchange="updateLiveFonts()">
             <option value="'Noto Sans Devanagari', 'Cormorant Garamond', serif">Clean Hindi + Serif</option>
             <option value="'Cormorant Garamond', 'Noto Sans Devanagari', serif">Classic Serif</option>
-            <option value="'Rozha One', 'Noto Sans Devanagari', serif">Bold Traditional</option>
+            <option value="'Montserrat', 'Noto Sans Devanagari', sans-serif">Modern Sans</option>
           </select>
         </div>
       </div>
@@ -328,8 +407,8 @@
       <div class="section-title">📝 कार्यक्रम विवरण</div>
       <div class="field"><label>शुभ मंत्र / हेडिंग</label><input id="inMantra" type="text" value="॥ श्री गणेशाय नमः ॥" /></div>
       <div class="grid-2">
-        <div class="field"><label>नाम 1</label><input id="inGroom" type="text" value="आरव" /></div>
-        <div class="field"><label>नाम 2 (वैकल्पिक)</label><input id="inBride" type="text" value="अनन्या" /></div>
+        <div class="field"><label>नाम 1 (दूल्हा / होस्ट)</label><input id="inGroom" type="text" value="आरव" /></div>
+        <div class="field"><label>नाम 2 (दुल्हन / वैकल्पिक)</label><input id="inBride" type="text" value="अनन्या" /></div>
       </div>
       <div class="grid-3">
         <div class="field"><label>हैशटैग</label><input id="inHashtag" type="text" value="#आरवकीअनन्या" /></div>
@@ -347,7 +426,7 @@
 
       <div class="section-title">📅 कार्यक्रम सूची</div>
       <div id="ritualsEditor"></div>
-      <button class="btn btn-gold" style="width:100%; margin-top:12px;" onclick="saveCustomization()">बदलाव सेव करें</button>
+      <button class="btn btn-gold" style="width:100%; margin-top:12px; padding:12px;" onclick="saveCustomization()">✅ बदलाव सेव करें</button>
     </div>
   </div>
 
@@ -362,7 +441,7 @@
     </div>
   </div>
 
-  <!-- Creator Admin Modal (Backup Unlock Code Generator) -->
+  <!-- Creator Admin Modal -->
   <div class="modal-backdrop" id="creatorLoginModal">
     <div class="modal" style="max-width:420px;">
       <button class="modal-close" onclick="closeModal('creatorLoginModal')">×</button>
@@ -386,19 +465,19 @@
         <div id="adminGeneratedCodeBox" style="margin-top:14px; padding:12px; background:#fff; border:2px dashed #580f1d; border-radius:12px; text-align:center; display:none;">
           <div style="font-size:12px; color:#5b333a;">कस्टमर को यह कोड भेजें:</div>
           <div id="adminGeneratedCode" style="font-size:26px; font-weight:700; color:#580f1d; letter-spacing:2px; margin:6px 0;"></div>
-          <button class="btn btn-wa" style="width:100%;" onclick="copyAdminCode()">📋 कोड कॉपी करें</button>
+          <button class="btn btn-gold" style="width:100%;" onclick="copyAdminCode()">📋 कोड कॉपी करें</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Payment Modal (Razorpay Automatic Unlock) -->
+  <!-- Payment Modal -->
   <div class="modal-backdrop" id="paymentModal">
     <div class="modal" style="text-align:center; max-width:440px;">
       <button class="modal-close" onclick="closeModal('paymentModal')">×</button>
       <h2 id="payTitle">पेमेंट करें</h2>
       <p style="font-size:13px; color:#5b333a; margin-bottom:16px;">
-        Razorpay से सुरक्षित पेमेंट करते ही **वॉटरमार्क अपने आप हट जाएगा** और आपका वीडियो व कार्ड तुरंत अनलॉक हो जाएगा।
+        Razorpay से सुरक्षित पेमेंट करते ही <strong>वॉटरमार्क अपने आप हट जाएगा</strong> और आपका वीडियो व कार्ड तुरंत अनलॉक हो जाएगा।
       </p>
       <button class="btn btn-gold" style="width:100%; padding:13px; font-size:15px;" onclick="startRazorpayPayment()">
         💳 अभी सुरक्षित पेमेंट करें (<span id="payBtnAmt">₹1999</span>)
@@ -407,8 +486,20 @@
     </div>
   </div>
 
+  <!-- Google Translate Script for Multiple Languages -->
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'hi',
+        includedLanguages: 'hi,en,gu,mr,pa,bn,ta,te,kn',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, 'google_translate_element');
+    }
+  </script>
+  <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
   <script>
-    const _PIN_B64 = 'QURNSU4xMjM0'; // Default Creator PIN: ADMIN1234
+    const _PIN_B64 = 'QURNSU4xMjM0';
     const _SALT = 7391;
 
     let selectedDuration = 30;
@@ -418,35 +509,17 @@
     let isMusicPlaying = false;
     let songStopTimer = null;
     let currentUser = null;
-    let currentOrderId = '';
     let currentOrderType = 'card';
     let currentAmount = 1999;
     let isUnlocked = false;
+    let currentOccasion = 'wedding';
 
-    // Anti-Right-Click & DevTools Shortcut Guard
     document.addEventListener('contextmenu', e => e.preventDefault());
     document.addEventListener('keydown', e => {
       if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(e.key.toUpperCase())) || (e.ctrlKey && e.key.toUpperCase() === 'U')) {
         e.preventDefault();
       }
     });
-
-    // Anti-Tamper MutationObserver for Watermark
-    const wmObserver = new MutationObserver(() => {
-      if (isUnlocked) return;
-      let wm = document.getElementById('srWmGuard');
-      if (!wm) {
-        wm = document.createElement('div');
-        wm.id = 'srWmGuard';
-        wm.innerHTML = `
-          <div class="wm-line">SR Royal Invitation Studio<span class="wm-price" id="wmPrice1">UNPAID VIDEO • ₹${videoPrice}</span></div>
-          <div class="wm-line">UNPAID DEMO PREVIEW<span class="wm-price" id="wmPrice2">PAY TO REMOVE WATERMARK • ₹${videoPrice}</span></div>
-          <div class="wm-line">SR Royal Invitation Studio<span class="wm-price" id="wmPrice3">UNPAID VIDEO • ₹${videoPrice}</span></div>
-        `;
-        document.body.prepend(wm);
-      }
-    });
-    wmObserver.observe(document.body, { childList: true, subtree: true, attributes: true });
 
     function updateWatermarkText() {
       const lbl = `UNPAID VIDEO (${selectedDuration}s) • ₹${videoPrice}`;
@@ -458,31 +531,34 @@
     function makeStickerSVG(emoji, label) {
       return `
         <svg viewBox="0 0 180 180" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="90" cy="90" r="84" fill="#fffaf0" stroke="#d4af37" stroke-width="3" stroke-dasharray="6,4"/>
+          <circle cx="90" cy="90" r="82" fill="#fffaf0" stroke="#d4af37" stroke-width="3" stroke-dasharray="6,4"/>
           <text x="90" y="98" text-anchor="middle" font-size="64">${emoji}</text>
           <text x="90" y="138" text-anchor="middle" font-family="serif" font-size="13" font-weight="bold" fill="#580f1d">${label}</text>
         </svg>`;
     }
 
     const builtInStickers = [
+      { emoji: '🤴', label: 'GROOM', name: 'दूल्हा' },
+      { emoji: '👰', label: 'BRIDE', name: 'दुल्हन' },
       { emoji: '💍', label: 'SHUBH VIVAH', name: 'शादी' },
-      { emoji: '🙏', label: 'GANESHAY NAMAH', name: 'गणेश' },
-      { emoji: '🎂', label: 'HAPPY BIRTHDAY', name: 'केक' },
+      { emoji: '🙏', label: 'GANESH', name: 'गणेश' },
+      { emoji: '🎂', label: 'BIRTHDAY', name: 'केक' },
       { emoji: '🏠', label: 'GRIH PRAVESH', name: 'गृह प्रवेश' },
       { emoji: '👶', label: 'NAMKARAN', name: 'नामकरण' },
       { emoji: '🥂', label: 'ANNIVERSARY', name: 'सालगिरह' },
       { emoji: '🪔', label: 'SHUBH PUJA', name: 'दीया/पूजा' },
-      { emoji: '🎉', label: 'CELEBRATION', name: 'पार्टी' },
+      { emoji: '🎉', label: 'PARTY', name: 'पार्टी' },
       { emoji: '💐', label: 'ENGAGEMENT', name: 'सगाई' },
       { emoji: '🥥', label: 'KALASH', name: 'कलश' }
     ];
 
     const occasionTemplates = {
       wedding: {
+        dual: true, mandala: 'ॐ', lbl1: 'दूल्हा (Groom)', lbl2: 'दुल्हन (Bride)', up1: '👦 लड़का (Groom) की फोटो', up2: '👧 लड़की (Bride) की फोटो',
         mantra: '॥ श्री गणेशाय नमः ॥', hashtag: '#आरवकीअनन्या', name1: 'आरव', name2: 'अनन्या', amp: '&',
         parents: 'सपुत्र श्री राजेश एवं श्रीमती सुनीता शर्मा\nसुपुत्री श्री विकास एवं श्रीमती मीना वर्मा',
         welcome: 'ईश्वर की असीम अनुकंपा से हमारे परिवार में इस शुभ विवाह के पावन अवसर पर आप सपरिवार सादर आमंत्रित हैं।',
-        programTitle: 'मांगलिक कार्यक्रम', sticker: ['💍', 'SHUBH VIVAH'],
+        programTitle: 'मांगलिक कार्यक्रम', s1: ['🤴', 'GROOM'], s2: ['👰', 'BRIDE'],
         theme: ['#580f1d', '#2b060d', '#d4af37', '#fdf8ee'],
         rituals: [
           { title: 'हल्दी रस्म', date: '12 फ़रवरी 2027', time: '10:00 AM', venue: 'पूल्स साइड लॉन' },
@@ -491,12 +567,25 @@
           { title: 'प्रीतिभोज', date: '15 फ़रवरी 2027', time: '08:00 PM', venue: 'ग्रैंड गार्डन' }
         ]
       },
+      engagement: {
+        dual: true, mandala: '💐', lbl1: 'लड़का (Groom)', lbl2: 'लड़की (Bride)', up1: '👦 लड़का की फोटो', up2: '👧 लड़की की फोटो',
+        mantra: '॥ श्री गणेशाय नमः ॥', hashtag: '#RingCeremony', name1: 'आरव', name2: 'अनन्या', amp: '&',
+        parents: 'सस्नेह निमंत्रण: शर्मा एवं वर्मा परिवार',
+        welcome: 'सगाई (Ring Ceremony) के इस खूबसूरत अवसर पर आप सपरिवार सादर आमंत्रित हैं।',
+        programTitle: 'सगाई कार्यक्रम', s1: ['🤵', 'GROOM'], s2: ['👰', 'BRIDE'],
+        theme: ['#8d3b5c', '#4a1b2e', '#e5b19d', '#fff5f7'],
+        rituals: [
+          { title: 'सगाई व रिंग सेरेमनी', date: '14 फ़रवरी 2027', time: '06:30 PM', venue: 'रॉयल हॉल' },
+          { title: 'डिनर और संगीत', date: '14 फ़रवरी 2027', time: '08:00 PM', venue: 'ग्रैंड लॉन' }
+        ]
+      },
       birthday: {
+        dual: false, mandala: '🎂', lbl1: 'बर्थडे स्टार (Photo)', up1: '🎉 बर्थडे फोटो अपलोड करें',
         mantra: '✨ You Are Invited ✨', hashtag: '#HappyBirthday', name1: 'आरव का जन्मदिन', name2: '', amp: '',
         parents: 'सस्नेह निमंत्रण: शर्मा परिवार की ओर से',
         welcome: 'खुशियों और मस्ती भरी इस खास शाम में जन्मदिन के जश्न में आप सपरिवार सादर आमंत्रित हैं।',
-        programTitle: 'पार्टी कार्यक्रम', sticker: ['🎂', 'HAPPY BIRTHDAY'],
-        theme: ['#0f2c59', '#06142b', '#d4af37', '#f8f6f0'],
+        programTitle: 'पार्टी कार्यक्रम', s1: ['🎂', 'BIRTHDAY'],
+        theme: ['#2c5d87', '#15314a', '#d4af37', '#f4f8fc'],
         rituals: [
           { title: 'वेलकम ड्रिंक्स व गेम्स', date: '14 फ़रवरी 2027', time: '06:30 PM', venue: 'मेन हॉल' },
           { title: 'केक कटिंग सेरेमनी', date: '14 फ़रवरी 2027', time: '07:30 PM', venue: 'स्टेज एरिया' },
@@ -504,10 +593,11 @@
         ]
       },
       housewarming: {
+        dual: false, mandala: '🪔', lbl1: 'गृह प्रवेश / परिवार फोटो', up1: '🏠 नया घर / परिवार की फोटो',
         mantra: '॥ श्री गणेशाय नमः ॥', hashtag: '#नूतनगृहप्रवेश', name1: 'गृह प्रवेश एवं पूजा', name2: '', amp: '',
         parents: 'निमंत्रक: श्री राजेश एवं श्रीमती सुनीता शर्मा',
         welcome: 'नये घर के इस शुभ गृह प्रवेश अवसर पर आपका आशीर्वाद प्राप्त करने हेतु सादर आमंत्रण।',
-        programTitle: 'पूजा कार्यक्रम', sticker: ['🏠', 'GRIH PRAVESH'],
+        programTitle: 'पूजा कार्यक्रम', s1: ['🏠', 'GRIH PRAVESH'],
         theme: ['#0c4a3c', '#04241d', '#d4af37', '#f5fbf8'],
         rituals: [
           { title: 'गणेश व वास्तु पूजा', date: '14 फ़रवरी 2027', time: '09:30 AM', venue: 'नवीन निवास' },
@@ -516,11 +606,12 @@
         ]
       },
       naming: {
+        dual: false, mandala: '👶', lbl1: 'नन्हें मेहमान की फोटो', up1: '👶 बच्चे की फोटो अपलोड करें',
         mantra: '॥ श्री गणेशाय नमः ॥', hashtag: '#नामकरणसंस्कार', name1: 'नामकरण / मुंडन', name2: '', amp: '',
         parents: 'सस्नेह निमंत्रण: दादा-दादी एवं माता-पिता',
         welcome: 'हमारे नन्हें मेहमान के नामकरण / मुंडन संस्कार के शुभ अवसर पर अपना आशीर्वाद देने जरूर पधारें।',
-        programTitle: 'संस्कार कार्यक्रम', sticker: ['👶', 'NAMKARAN'],
-        theme: ['#6e2c44', '#36121f', '#e2a898', '#fff5f6'],
+        programTitle: 'संस्कार कार्यक्रम', s1: ['👶', 'NAMKARAN'],
+        theme: ['#a85124', '#59270e', '#e8c56b', '#fff8f1'],
         rituals: [
           { title: 'शुभ पूजन', date: '14 फ़रवरी 2027', time: '10:30 AM', venue: 'पूजा स्थल' },
           { title: 'नामकरण संस्कार', date: '14 फ़रवरी 2027', time: '12:00 PM', venue: 'मुख्य मंच' },
@@ -528,38 +619,38 @@
         ]
       },
       anniversary: {
+        dual: true, mandala: '🥂', lbl1: 'पति (Husband)', lbl2: 'पत्नी (Wife)', up1: '👨 पति की फोटो', up2: '👩 पत्नी की फोटो',
         mantra: '❤️ Happy Anniversary ❤️', hashtag: '#25thAnniversary', name1: 'राजेश', name2: 'सुनीता', amp: '&',
         parents: 'स्नेही बच्चों एवं परिवार की ओर से हार्दिक निमंत्रण',
         welcome: 'साथ के खूबसूरत वर्षों का जश्न मनाने के लिए आप सभी सपरिवार सादर आमंत्रित हैं।',
-        programTitle: 'सेलिब्रेशन शेड्यूल', sticker: ['🥂', 'ANNIVERSARY'],
+        programTitle: 'सेलिब्रेशन शेड्यूल', s1: ['🤵', 'HUSBAND'], s2: ['👰', 'WIFE'],
         theme: ['#3c1a5b', '#1b082b', '#e3be58', '#fbf6ff'],
         rituals: [
-          { title: 'वेलकम एवं कॉकटेल', date: '14 फ़रवरी 2027', time: '07:00 PM', venue: 'बॉलरूम' },
-          { title: 'रिंग एक्सचेंज / केक', date: '14 फ़रवरी 2027', time: '08:00 PM', venue: 'मुख्य मंच' },
-          { title: 'गाला डिनर', date: '14 फ़रवरी 2027', time: '09:00 PM', venue: 'गार्डन लॉन' }
+          { title: 'वेलकम एवं केक कटिंग', date: '14 फ़रवरी 2027', time: '07:00 PM', venue: 'बॉलरूम' },
+          { title: 'गाला डिनर', date: '14 फ़रवरी 2027', time: '08:30 PM', venue: 'गार्डन लॉन' }
         ]
       },
       puja: {
+        dual: false, mandala: '🕉️', lbl1: 'भगवान / पूजा फोटो', up1: '🪔 पूजा / मुख्य फोटो',
         mantra: '॥ जय माता दी ॥', hashtag: '#शुभपूजानिमंत्रण', name1: 'धार्मिक अनुष्ठान एवं पूजा', name2: '', amp: '',
         parents: 'आयोजक: समस्त परिवार एवं मित्रगण',
         welcome: 'ईश्वर की भक्ति और शांति के इस पावन अवसर पर सपरिवार पधारकर प्रसाद ग्रहण करें।',
-        programTitle: 'पूजा समय-सारणी', sticker: ['🪔', 'SHUBH PUJA'],
+        programTitle: 'पूजा समय-सारणी', s1: ['🪔', 'SHUBH PUJA'],
         theme: ['#7a2308', '#380f03', '#e5b942', '#fff9ee'],
         rituals: [
           { title: 'कलश स्थापना व पाठ', date: '14 फ़रवरी 2027', time: '09:00 AM', venue: 'मंदिर प्रांगण' },
-          { title: 'भजन संध्या व आरती', date: '14 फ़रवरी 2027', time: '06:00 PM', venue: 'मुख्य हॉल' },
-          { title: 'महाप्रसाद', date: '14 फ़रवरी 2027', time: '08:00 PM', venue: 'भंडारा स्थल' }
+          { title: 'भजन संध्या व महाप्रसाद', date: '14 फ़रवरी 2027', time: '06:30 PM', venue: 'मुख्य हॉल' }
         ]
       },
       party: {
+        dual: false, mandala: '🎉', lbl1: 'इवेंट / ग्रुप फोटो', up1: '🎊 पार्टी बैनर / फोटो',
         mantra: '🎊 Let’s Celebrate 🎊', hashtag: '#GrandParty2027', name1: 'ग्रैंड सेलिब्रेशन नाइट', name2: '', amp: '',
         parents: 'होस्ट: SR Events & Family',
         welcome: 'शानदार संगीत, स्वादिष्ट भोजन और बेहतरीन यादों के लिए इस खास पार्टी में आपका इंतज़ार रहेगा।',
-        programTitle: 'इवेंट हाईलाइट्स', sticker: ['🎉', 'CELEBRATION'],
-        theme: ['#1b2a4a', '#091021', '#d4af37', '#f7f8fc'],
+        programTitle: 'इवेंट हाईलाइट्स', s1: ['🎉', 'CELEBRATION'],
+        theme: ['#1f1f1f', '#0a0a0a', '#d4af37', '#fdfaf2'],
         rituals: [
-          { title: 'एंट्री व वेलकम', date: '14 फ़रवरी 2027', time: '07:00 PM', venue: 'लाउंज' },
-          { title: 'DJ और डांस नाइट', date: '14 फ़रवरी 2027', time: '08:30 PM', venue: 'डांस फ्लोर' },
+          { title: 'DJ और डांस नाइट', date: '14 फ़रवरी 2027', time: '08:00 PM', venue: 'डांस फ्लोर' },
           { title: 'डिनर बुफे', date: '14 फ़रवरी 2027', time: '09:30 PM', venue: 'ओपन टेरेस' }
         ]
       }
@@ -567,12 +658,40 @@
 
     let rituals = JSON.parse(JSON.stringify(occasionTemplates.wedding.rituals));
 
+    function autoTranslateCard(lang) {
+      if (lang === 'en') {
+        document.getElementById('lblCountdown').textContent = '⏳ Time Remaining (Live Countdown)';
+        document.getElementById('lblDays').textContent = 'Days';
+        document.getElementById('lblHours').textContent = 'Hours';
+        document.getElementById('lblMins').textContent = 'Mins';
+        document.getElementById('lblSecs').textContent = 'Secs';
+        document.getElementById('lblInviteHead').textContent = 'Warm Invitation';
+        document.getElementById('lblVenueHead').textContent = '📍 Venue Location:';
+        document.getElementById('lblFamilyHead').textContent = '🙏 With Best Compliments / Contact:';
+        document.getElementById('displayMantra').textContent = '॥ Shree Ganeshay Namah ॥';
+        document.getElementById('displayProgramTitle').textContent = 'Wedding Events & Schedule';
+        document.getElementById('displayWelcome').textContent = 'With the blessings of Almighty and our elders, we cordially invite you and your family to grace this auspicious occasion with your presence.';
+      } else {
+        document.getElementById('lblCountdown').textContent = '⏳ कार्यक्रम में शेष समय (Live Countdown)';
+        document.getElementById('lblDays').textContent = 'दिन';
+        document.getElementById('lblHours').textContent = 'घंटे';
+        document.getElementById('lblMins').textContent = 'मिनट';
+        document.getElementById('lblSecs').textContent = 'सेकंड';
+        document.getElementById('lblInviteHead').textContent = 'सादर निमंत्रण';
+        document.getElementById('lblVenueHead').textContent = '📍 कार्यक्रम स्थल (Venue):';
+        document.getElementById('lblFamilyHead').textContent = '🙏 दर्शनाभिलाषी / संपर्क सूत्र:';
+        document.getElementById('displayMantra').textContent = occasionTemplates[currentOccasion].mantra;
+        document.getElementById('displayProgramTitle').textContent = occasionTemplates[currentOccasion].programTitle;
+        document.getElementById('displayWelcome').textContent = occasionTemplates[currentOccasion].welcome;
+      }
+    }
+
     function renderPngGallery() {
       const gal = document.getElementById('pngGallery'); gal.innerHTML = '';
       builtInStickers.forEach(s => {
         const div = document.createElement('div'); div.className = 'png-item';
         div.innerHTML = `<span class="emoji-big">${s.emoji}</span>${s.name}`;
-        div.onclick = () => { document.getElementById('heroArt').innerHTML = makeStickerSVG(s.emoji, s.label); };
+        div.onclick = () => { document.getElementById('heroArt1').innerHTML = makeStickerSVG(s.emoji, s.label); };
         gal.appendChild(div);
       });
     }
@@ -604,9 +723,12 @@
     }
 
     function selectOccasion(key, btnEl) {
+      currentOccasion = key;
       document.querySelectorAll('.occ-chip').forEach(c => c.classList.remove('active'));
       if (btnEl) btnEl.classList.add('active');
       const t = occasionTemplates[key];
+
+      document.getElementById('mandalaIcon').textContent = t.mandala;
       document.getElementById('displayMantra').textContent = t.mantra;
       document.getElementById('inMantra').value = t.mantra;
       document.getElementById('displayHashtag').textContent = t.hashtag;
@@ -621,10 +743,34 @@
       document.getElementById('displayWelcome').textContent = t.welcome;
       document.getElementById('inWelcome').value = t.welcome;
       document.getElementById('displayProgramTitle').textContent = t.programTitle;
-      document.getElementById('heroArt').innerHTML = makeStickerSVG(t.sticker[0], t.sticker[1]);
+
+      // Toggle Dual vs Single Photo Slot
+      document.getElementById('lblPhoto1').textContent = t.lbl1;
+      document.getElementById('upLabel1').textContent = t.up1;
+      document.getElementById('heroArt1').innerHTML = makeStickerSVG(t.s1[0], t.s1[1]);
+      if (t.dual) {
+        document.getElementById('boxPhoto2').style.display = 'flex';
+        document.getElementById('heartConnector').style.display = 'block';
+        document.getElementById('upField2').style.display = 'block';
+        document.getElementById('lblPhoto2').textContent = t.lbl2;
+        document.getElementById('upLabel2').textContent = t.up2;
+        document.getElementById('heroArt2').innerHTML = makeStickerSVG(t.s2[0], t.s2[1]);
+      } else {
+        document.getElementById('boxPhoto2').style.display = 'none';
+        document.getElementById('heartConnector').style.display = 'none';
+        document.getElementById('upField2').style.display = 'none';
+      }
+
       applyPresetTheme(t.theme[0], t.theme[1], t.theme[2], t.theme[3]);
       rituals = JSON.parse(JSON.stringify(t.rituals));
       renderRituals(); renderRitualsEditor();
+    }
+
+    function handleDualPhotoUpload(e, targetId, cover) {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => { document.getElementById(targetId).innerHTML = `<img class="${cover ? '' : 'contain-fit'}" src="${ev.target.result}" alt="Uploaded" />`; };
+      reader.readAsDataURL(file);
     }
 
     function toggleVideoMode() { document.body.classList.toggle('video-mode'); }
@@ -644,16 +790,19 @@
       const bg = document.getElementById('inCardBg').value;
       r.setProperty('--card-bg', bg); r.setProperty('--card-bg-2', bg);
     }
-    function updateLiveFonts() {
+    function applySingleFontToAll(fontVal) {
+      if (!fontVal) return;
       const r = document.documentElement.style;
+      r.setProperty('--name-font', fontVal);
+      r.setProperty('--title-font', fontVal);
+      r.setProperty('--body-font', fontVal);
+    }
+    function updateLiveFonts() {
+      document.getElementById('inAllFont').value = '';
+      const r = document.documentElement.style;
+      r.setProperty('--name-font', document.getElementById('inNameFont').value);
       r.setProperty('--title-font', document.getElementById('inTitleFont').value);
       r.setProperty('--body-font', document.getElementById('inBodyFont').value);
-    }
-    function handlePhotoUpload(e, cover) {
-      const file = e.target.files[0]; if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => { document.getElementById('heroArt').innerHTML = `<img class="${cover ? 'photo-cover' : ''}" src="${ev.target.result}" alt="Uploaded" />`; };
-      reader.readAsDataURL(file);
     }
     function handleSongUpload(e) {
       const file = e.target.files[0]; if (!file) return;
@@ -693,7 +842,7 @@
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
     function saveCustomization() {
-      updateLiveColors(); updateLiveFonts();
+      updateLiveColors();
       document.getElementById('displayMantra').textContent = document.getElementById('inMantra').value;
       const g = document.getElementById('inGroom').value.trim();
       const b = document.getElementById('inBride').value.trim();
@@ -800,12 +949,13 @@
         };
         new Razorpay(options).open();
       } catch (err) {
-        statusEl.textContent = '❌ सर्वर कनेक्शन एरर (Vercel पर डिप्लॉय होने के बाद ही काम करेगा)।';
+        statusEl.textContent = '❌ सर्वर कनेक्शन एरर।';
       }
     }
 
-    // Init
-    document.getElementById('heroArt').innerHTML = makeStickerSVG('💍', 'SHUBH VIVAH');
+    // Init Default Wedding View
+    document.getElementById('heroArt1').innerHTML = makeStickerSVG('🤴', 'GROOM');
+    document.getElementById('heroArt2').innerHTML = makeStickerSVG('👰', 'BRIDE');
     renderPngGallery(); renderRituals(); renderRitualsEditor(); updateCountdown(); updateWatermarkText();
 
     const pCanvas = document.getElementById('petalsCanvas');
@@ -813,12 +963,12 @@
     let bgPetals = [];
     function resizePetals() {
       pCanvas.width = window.innerWidth; pCanvas.height = window.innerHeight;
-      bgPetals = Array.from({ length: 26 }, () => ({ x: Math.random() * pCanvas.width, y: Math.random() * pCanvas.height, r: 4 + Math.random() * 5, vx: (Math.random() - 0.5) * 0.5, vy: 0.8 + Math.random() * 1.2 }));
+      bgPetals = Array.from({ length: 28 }, () => ({ x: Math.random() * pCanvas.width, y: Math.random() * pCanvas.height, r: 4 + Math.random() * 5, vx: (Math.random() - 0.5) * 0.5, vy: 0.8 + Math.random() * 1.2 }));
     }
     window.addEventListener('resize', resizePetals); resizePetals();
     function animatePetals() {
       pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
-      pCtx.fillStyle = 'rgba(243,210,130,0.32)';
+      pCtx.fillStyle = 'rgba(243,210,130,0.35)';
       bgPetals.forEach(p => {
         p.x += p.vx; p.y += p.vy;
         if (p.y > pCanvas.height) { p.y = -10; p.x = Math.random() * pCanvas.width; }
