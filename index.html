@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SR Royal Invitation — Royal Door &amp; Envelope Link Studio</title>
+  <title>Invitation — Link &amp; Video Studio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -53,13 +53,15 @@
       background: radial-gradient(circle, rgba(212,175,55,0.28), rgba(24,8,17,0.9));
       display: grid; place-items: center; font-family: 'Cinzel', serif; color: var(--gold-bright); font-weight: 800; font-size: 0.9rem;
     }
-    .brand h1 { font-family: 'Cinzel', serif; font-size: 1.15rem; color: var(--gold-bright); letter-spacing: 0.8px; }
+    .brand h1 { font-family: 'Cinzel', serif; font-size: 1.2rem; color: var(--gold-bright); letter-spacing: 0.8px; }
     .brand small { display: block; color: var(--text-secondary); font-size: 0.78rem; margin-top: 2px; }
+    .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .promo { background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: #16050b; padding: 6px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
 
-    .hero { text-align: center; padding: 34px 18px 16px; max-width: 940px; margin: 0 auto; }
+    .hero { text-align: center; padding: 34px 18px 16px; max-width: 960px; margin: 0 auto; }
     .hero h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.85rem, 4.2vw, 2.8rem); color: var(--gold-bright); margin-bottom: 10px; }
-    .hero p { color: var(--text-secondary); font-size: 0.95rem; max-width: 760px; margin: 0 auto; }
+    .hero p { color: var(--text-secondary); font-size: 0.95rem; max-width: 780px; margin: 0 auto 16px; }
+    .hero-cta { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
     .filters { max-width: 1120px; margin: 18px auto 16px; padding: 0 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
     .filter-btn { background: rgba(255,255,255,0.03); color: var(--text-secondary); border: 1px solid var(--gold-dim); padding: 7px 16px; border-radius: 999px; cursor: pointer; font-size: 0.85rem; }
@@ -72,33 +74,17 @@
     .card-body { padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; }
     .price { font-size: 1.22rem; font-weight: 700; color: var(--gold-bright); }
 
-    /* Video Showcase Section */
-    .video-showcase {
-      max-width: 1160px; margin: 0 auto 52px; padding: 0 16px;
-    }
-    .showcase-box {
-      background: rgba(23, 6, 16, 0.9); border: 1px solid var(--gold-dim); border-radius: 20px; padding: 20px;
-    }
-    .showcase-top {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;
-    }
+    /* Dedicated Video Invitation Section */
+    .video-showcase { max-width: 1160px; margin: 0 auto 52px; padding: 0 16px; }
+    .showcase-box { background: rgba(23, 6, 16, 0.92); border: 1.5px solid var(--gold-dim); border-radius: 20px; padding: 20px; }
+    .showcase-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
     .showcase-top h3 { font-family: 'Cinzel', serif; color: var(--gold-bright); font-size: 1.25rem; }
-    .showcase-grid {
-      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 18px; align-items: start;
-    }
+    .showcase-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; align-items: start; }
     @media (max-width: 860px) { .showcase-grid { grid-template-columns: 1fr; } }
-    .showcase-player {
-      position: relative; border-radius: 16px; overflow: hidden; border: 1.5px solid var(--gold-dim);
-      background: #0c0207; aspect-ratio: 16 / 9;
-    }
+    .showcase-player { position: relative; border-radius: 16px; overflow: hidden; border: 1.5px solid var(--gold-dim); background: #0c0207; aspect-ratio: 16 / 9; }
     .showcase-player video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .clip-list {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-height: 310px; overflow-y: auto; padding-right: 4px;
-    }
-    .clip-btn {
-      background: #0b0206; border: 1px solid var(--gold-dim); color: var(--text-primary);
-      padding: 8px 10px; border-radius: 10px; font-size: 0.78rem; text-align: left; cursor: pointer;
-    }
+    .clip-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-height: 310px; overflow-y: auto; padding-right: 4px; }
+    .clip-btn { background: #0b0206; border: 1px solid var(--gold-dim); color: var(--text-primary); padding: 8px 10px; border-radius: 10px; font-size: 0.78rem; text-align: left; cursor: pointer; }
     .clip-btn.active, .clip-btn:hover { border-color: var(--gold-bright); background: rgba(212,175,55,0.16); color: var(--gold-bright); }
 
     .btn-primary { background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: #16050b; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.88rem; }
@@ -131,12 +117,11 @@
     .phone-preview { position: relative; width: 100%; max-width: 360px; height: 610px; margin: 0 auto; border-radius: 28px; overflow: hidden; border: 3px solid var(--gold); background: #12040a; box-shadow: 0 24px 60px rgba(0,0,0,0.8); }
     .media-debug { margin-top: 8px; font-size: 0.75rem; color: var(--text-secondary); text-align: center; word-break: break-all; }
 
+    /* Shared Stage & Envelope Preview inside Video Builder */
     #inviteStage { display: none; position: fixed; inset: 0; z-index: 200; background: #080205; overflow: hidden; }
     #inviteStage.open { display: block; }
     .invite-inner { position: relative; width: 100%; height: 100%; overflow: hidden; }
-
     .royal-backdrop { position: absolute; inset: 0; z-index: 0; background: radial-gradient(circle at 50% 35%, rgba(212,175,55,0.28), transparent 52%), radial-gradient(circle at 50% 80%, rgba(190,28,74,0.45), transparent 65%), linear-gradient(165deg, #32091c 0%, #14030b 55%, #070104 100%); }
-
     .bg-video, .flower-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; display: none; }
     .bg-video { z-index: 1; opacity: 0.74; }
     .bg-video.ready { display: block; }
@@ -148,11 +133,9 @@
     .movable:active { cursor: grabbing; }
     .movable.is-locked { cursor: default; outline: 1px dashed rgba(248,113,113,0.45); }
     .movable.is-selected:not(.is-locked) { outline: 1.5px solid var(--gold-bright); }
-
     .layer-png { mix-blend-mode: screen; display: none; }
     .layer-png.ready { display: block; }
     .layer-png img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
-
     #layerMandala { left: 50%; top: 50%; width: min(76vw, 420px); aspect-ratio: 1; transform: translate(-50%, -50%); opacity: 0.42; z-index: 4; }
     #layerMandala.is-hidden { display: none !important; }
     #layerVine { left: 54%; top: 6%; width: clamp(130px, 34vw, 240px); aspect-ratio: 1; z-index: 5; }
@@ -160,13 +143,10 @@
 
     #layerCard {
       left: 50%; top: 52%; transform: translate(-50%, -50%);
-      width: min(92vw, 460px); z-index: 8;
-      padding: 24px 20px; border-radius: 22px; text-align: center;
+      width: min(92vw, 460px); z-index: 8; padding: 24px 20px; border-radius: 22px; text-align: center;
       border: 1.5px solid rgba(250, 230, 158, var(--card-border-alpha, 0.75));
-      background: rgba(16, 4, 10, var(--card-alpha));
-      backdrop-filter: blur(var(--card-blur, 8px));
+      background: rgba(16, 4, 10, var(--card-alpha)); backdrop-filter: blur(var(--card-blur, 8px));
       box-shadow: 0 18px 50px rgba(0, 0, 0, var(--card-shadow-alpha, 0.65));
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
     }
 
     .dual-photos { display: flex; justify-content: center; align-items: center; gap: 14px; margin: 0 auto 10px; }
@@ -176,16 +156,9 @@
     .dual-photo-slot.shape-rounded { border-radius: 16px; }
     .dual-photo-slot.shape-arch { width: 94px; height: 112px; border-radius: 50px 50px 12px 12px; }
     .dual-photo-slot img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
-
     .inv-hashtag { margin-top: 8px; font-size: 0.84rem; font-weight: 700; letter-spacing: 0.8px; color: var(--gold-bright); }
 
-    /* Compact & Subtle Side Brand Logo + QR */
-    .brand-qr-side {
-      position: fixed; right: 12px; bottom: 12px; z-index: 15;
-      width: 82px; padding: 6px; border-radius: 10px;
-      border: 1px solid var(--gold-dim); background: rgba(12, 3, 8, 0.78);
-      backdrop-filter: blur(6px); text-align: center;
-    }
+    .brand-qr-side { position: fixed; right: 12px; bottom: 12px; z-index: 15; width: 82px; padding: 6px; border-radius: 10px; border: 1px solid var(--gold-dim); background: rgba(12, 3, 8, 0.78); backdrop-filter: blur(6px); text-align: center; }
     .brand-qr-side .qr-head { display: flex; align-items: center; justify-content: center; gap: 4px; font-family: 'Cinzel', serif; font-size: 0.58rem; color: var(--gold-bright); margin-bottom: 4px; }
     .brand-qr-side .qr-logo { width: 15px; height: 15px; border-radius: 50%; border: 1px solid var(--gold); display: grid; place-items: center; font-weight: 800; font-size: 0.5rem; }
     .brand-qr-side .qr-caption { font-size: 0.54rem; color: var(--text-secondary); margin-top: 3px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -199,7 +172,6 @@
     .inv-msg { margin-top: 10px; font-family: 'Cormorant Garamond', serif; font-size: 1.02rem; color: var(--text-secondary); font-style: italic; }
     .inv-actions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 
-    /* Option 1: Royal Door */
     .door-overlay { position: absolute; inset: 0; z-index: 30; display: none; perspective: 1800px; cursor: pointer; background: #070104; transition: opacity 0.7s ease 1.15s; }
     .door-overlay.active { display: flex; }
     .door-panel { width: 50%; height: 100%; position: relative; overflow: hidden; transition: transform 1.75s cubic-bezier(0.2, 0.92, 0.25, 1); }
@@ -209,52 +181,36 @@
     .door-overlay.opened .door-left { transform: rotateY(-112deg); }
     .door-overlay.opened .door-right { transform: rotateY(112deg); }
     .door-overlay.opened { opacity: 0; pointer-events: none; }
-
     .door-png-layer { position: absolute; inset: 0; pointer-events: none; display: flex; align-items: center; justify-content: space-between; padding: 14px; }
     .door-png-layer img { width: 34%; max-height: 36%; object-fit: contain; mix-blend-mode: screen; opacity: 0.88; }
-
     .door-crest { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 35; width: 88px; height: 88px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff0b8, #d4af37 52%, #634207 100%); padding: 3px; box-shadow: 0 0 38px rgba(212,175,55,0.75); transition: transform 0.45s ease, opacity 0.45s ease; }
     .door-crest-inner { width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle, #5b112c, #140309); border: 1.5px solid rgba(250,230,158,0.8); display: flex; align-items: center; justify-content: center; }
     .door-overlay.opened .door-crest { opacity: 0; transform: translate(-50%, -50%) scale(1.3); }
 
-    /* Option 2: Royal Envelope (Card rises out on click) */
-    .envelope-overlay {
-      position: absolute; inset: 0; z-index: 31; display: none;
-      align-items: center; justify-content: center; padding: 20px;
-      background: radial-gradient(circle at 50% 45%, rgba(65,14,34,0.92), rgba(9,2,6,0.97));
-      cursor: pointer; transition: opacity 0.65s ease 0.55s;
-    }
+    .envelope-overlay { position: absolute; inset: 0; z-index: 31; display: none; align-items: center; justify-content: center; padding: 20px; background: radial-gradient(circle at 50% 45%, rgba(65,14,34,0.92), rgba(9,2,6,0.97)); cursor: pointer; transition: opacity 0.65s ease 0.55s; }
     .envelope-overlay.active { display: flex; }
     .envelope-wrap { position: relative; width: min(92vw, 390px); height: 265px; }
     .env-back { position: absolute; inset: 0; border-radius: 18px; background: linear-gradient(155deg, #6e0d2e, #2b0614); border: 2px solid var(--gold); box-shadow: 0 24px 60px rgba(0,0,0,0.75); }
-    .env-card-peek {
-      position: absolute; left: 7%; right: 7%; bottom: 16px; height: 210px; border-radius: 14px;
-      background: linear-gradient(180deg, #270816, #120309); border: 1.5px solid var(--gold-bright);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px; text-align: center;
-      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .env-flap {
-      position: absolute; top: 0; left: 0; right: 0; height: 145px; transform-origin: top center;
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      background: linear-gradient(180deg, #9e1b46, #560a22); border-top: 2px solid var(--gold-bright);
-      transition: transform 0.7s ease;
-    }
-    .env-pocket {
-      position: absolute; inset: 0; border-radius: 18px;
-      clip-path: polygon(0 38%, 50% 72%, 100% 38%, 100% 100%, 0 100%);
-      background: linear-gradient(160deg, #821338, #360718); border: 1.5px solid var(--gold);
-    }
-    .env-seal {
-      position: absolute; left: 50%; top: 56%; transform: translate(-50%, -50%);
-      width: 66px; height: 66px; border-radius: 50%;
-      background: radial-gradient(circle, #fff0b8, #d4af37); color: #1a050d;
-      display: grid; place-items: center; font-family: 'Cinzel', serif; font-weight: 800; font-size: 0.78rem;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.55); transition: opacity 0.35s ease;
-    }
+    .env-card-peek { position: absolute; left: 7%; right: 7%; bottom: 16px; height: 210px; border-radius: 14px; background: linear-gradient(180deg, #270816, #120309); border: 1.5px solid var(--gold-bright); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px; text-align: center; transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1); }
+    .env-flap { position: absolute; top: 0; left: 0; right: 0; height: 145px; transform-origin: top center; clip-path: polygon(0 0, 100% 0, 50% 100%); background: linear-gradient(180deg, #9e1b46, #560a22); border-top: 2px solid var(--gold-bright); transition: transform 0.7s ease; }
+    .env-pocket { position: absolute; inset: 0; border-radius: 18px; clip-path: polygon(0 38%, 50% 72%, 100% 38%, 100% 100%, 0 100%); background: linear-gradient(160deg, #821338, #360718); border: 1.5px solid var(--gold); }
+    .env-seal { position: absolute; left: 50%; top: 56%; transform: translate(-50%, -50%); width: 66px; height: 66px; border-radius: 50%; background: radial-gradient(circle, #fff0b8, #d4af37); color: #1a050d; display: grid; place-items: center; font-family: 'Cinzel', serif; font-weight: 800; font-size: 0.78rem; box-shadow: 0 8px 24px rgba(0,0,0,0.55); transition: opacity 0.35s ease; }
     .envelope-overlay.opened .env-flap { transform: rotateX(175deg); }
     .envelope-overlay.opened .env-seal { opacity: 0; }
     .envelope-overlay.opened .env-card-peek { transform: translateY(-195px) scale(1.04); }
     .envelope-overlay.opened { opacity: 0; pointer-events: none; }
+
+    /* Video Envelope Live Preview inside Video Studio Modal */
+    .vid-env-box {
+      position: relative; border-radius: 20px; overflow: hidden; border: 2px solid var(--gold);
+      background: #100309; min-height: 430px; display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .vid-env-box video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.65; }
+    .vid-env-card {
+      position: relative; z-index: 2; width: 100%; max-width: 320px; border-radius: 16px;
+      padding: 18px 14px; text-align: center; background: rgba(16, 4, 10, 0.78);
+      border: 1.5px solid var(--gold-bright); backdrop-filter: blur(6px);
+    }
 
     .petal { position: fixed; top: -36px; z-index: 5; pointer-events: none; font-size: 22px; animation: petalFall linear forwards; }
     @keyframes petalFall { to { transform: translateY(110vh) rotate(360deg); opacity: 0.65; } }
@@ -270,16 +226,23 @@
       <div class="brand">
         <div class="brand-badge">SR</div>
         <div>
-          <h1>SR Royal Invitation</h1>
-          <small>शाही दरवाज़ा या लिफ़ाफ़ा एंट्रेंस • लाइव वीडियो प्रीव्यू • 0–100% ग्लास कार्ड, दो फ़ोटो और शेयर करने योग्य लिंक</small>
+          <h1>Invitation</h1>
+          <small>शाही दरवाज़ा या लिफ़ाफ़ा एंट्रेंस, लाइव वीडियो प्रीव्यू और 0–100% ग्लास कार्ड के साथ अपना डिजिटल निमंत्रण बनाएं।</small>
         </div>
       </div>
-      <div class="promo">Code: ROYAL2027 (40% OFF)</div>
+      <div class="header-actions">
+        <button class="btn-secondary" onclick="openVideoStudio()">Video Invitation Studio</button>
+        <div class="promo">Code: ROYAL2027 (40% OFF)</div>
+      </div>
     </header>
 
     <section class="hero">
-      <h2>Royal Link Invitations With Door &amp; Envelope Opening</h2>
-      <p>अपनी पसंद का एंट्रेंस (Door या Envelope), बैकग्राउंड वीडियो, 0–100% ट्रांसपेरेंसी और दो फ़ोटो चुनें—और मेहमानों के लिए लाइव लिंक तैयार करें।</p>
+      <h2>Royal Link &amp; Video Invitations</h2>
+      <p>लिंक इनविटेशन (Door / Envelope) या अलग से <strong>Video Invitation</strong> (Cloudinary वीडियो + WhatsApp सॉन्ग ऑर्डर) चुनें।</p>
+      <div class="hero-cta">
+        <button class="btn-primary" onclick="openBuilder(1)">Create Link Invitation</button>
+        <button class="btn-secondary" onclick="openVideoStudio()">Create Video Invitation (WhatsApp Song Order)</button>
+      </div>
     </section>
 
     <div class="filters" id="religionFilters">
@@ -293,35 +256,36 @@
 
     <main class="grid" id="templateGrid"></main>
 
-    <!-- Video Showcase & Preview Section -->
+    <!-- Dedicated Video Invitation Section -->
     <section class="video-showcase" id="videoShowcase">
       <div class="showcase-box">
         <div class="showcase-top">
           <div>
-            <h3>Video Gallery &amp; Live Preview</h3>
-            <small style="color:var(--text-secondary);">यहाँ क्लिक करके देखें कि कौन-सी वीडियो बैकग्राउंड में कैसी दिखेगी।</small>
+            <h3>Video Invitation Gallery &amp; Live Preview</h3>
+            <small style="color:var(--text-secondary);">Cloudinary के सभी वीडियो यहाँ प्रीव्यू करें और WhatsApp पर गाने के साथ वीडियो ऑर्डर करें।</small>
           </div>
-          <button class="btn-secondary" onclick="openBuilder(activeTpl.id)">Use Selected Video in Builder</button>
+          <button class="btn-primary" onclick="openVideoStudio()">Open Video Invitation Builder</button>
         </div>
         <div class="showcase-grid">
           <div class="showcase-player">
             <video id="showcaseVideo" autoplay muted loop playsinline></video>
           </div>
           <div>
-            <div style="font-size:0.78rem; color:var(--gold-bright); margin-bottom:8px; font-weight:700;">19 Normal + 5 Hindu Clips</div>
+            <div style="font-size:0.78rem; color:var(--gold-bright); margin-bottom:8px; font-weight:700;">5 Hindu + 19 Normal Clips</div>
             <div class="clip-list" id="showcaseClipList"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <footer>WhatsApp Video Orders &amp; Support: +91 9399657405 | © 2027 SR Royal Invitation</footer>
+    <footer>WhatsApp Video Orders &amp; Support: +91 9399657405 | © 2027 Invitation</footer>
   </div>
 
+  <!-- LINK INVITATION BUILDER MODAL -->
   <div class="modal-overlay" id="builderModal">
     <div class="modal">
       <div class="modal-header">
-        <h3 id="modalTitle" style="color:var(--gold-bright);">Royal Link Studio</h3>
+        <h3 id="modalTitle" style="color:var(--gold-bright);">Link Invitation Studio</h3>
         <button onclick="closeBuilder()" style="background:none; border:none; color:#fff; font-size:1.7rem; cursor:pointer;">&times;</button>
       </div>
 
@@ -390,14 +354,8 @@
           <div class="section-card">
             <div class="section-title">Left &amp; Right Photos + Couple Hashtag</div>
             <div class="form-row">
-              <div class="form-group">
-                <label>Left Photo</label>
-                <input type="file" id="inPhotoLeft" accept="image/*" onchange="handleDualPhoto(event, 'left')" />
-              </div>
-              <div class="form-group">
-                <label>Right Photo</label>
-                <input type="file" id="inPhotoRight" accept="image/*" onchange="handleDualPhoto(event, 'right')" />
-              </div>
+              <div class="form-group"><label>Left Photo</label><input type="file" id="inPhotoLeft" accept="image/*" onchange="handleDualPhoto(event, 'left')" /></div>
+              <div class="form-group"><label>Right Photo</label><input type="file" id="inPhotoRight" accept="image/*" onchange="handleDualPhoto(event, 'right')" /></div>
             </div>
             <div class="form-row">
               <div class="form-group">
@@ -408,10 +366,7 @@
                   <option value="rounded">Rounded</option>
                 </select>
               </div>
-              <div class="form-group">
-                <label>Couple Hashtag (Auto + Editable)</label>
-                <input id="inHashtag" placeholder="#AaravAnanya2027" oninput="hashtagManual = true; syncStudio();" />
-              </div>
+              <div class="form-group"><label>Couple Hashtag (Auto + Editable)</label><input id="inHashtag" placeholder="#AaravAnanya2027" oninput="hashtagManual = true; syncStudio();" /></div>
             </div>
             <div class="toggle-grid">
               <label class="toggle-chip"><input type="checkbox" id="optPhotoLeft" onchange="syncStudio()" /> Show Left Photo</label>
@@ -478,7 +433,7 @@
 
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn-primary" id="payBtn" style="flex:1;" onclick="payRazorpay()">Pay &amp; Unlock Link</button>
-            <button class="btn-secondary" style="flex:1;" onclick="orderVideoWhatsApp()">Video + Song on WhatsApp</button>
+            <button class="btn-secondary" style="flex:1;" onclick="openVideoStudio()">Switch to Video Studio</button>
           </div>
 
           <div class="unlocked-box" id="unlockedBox">
@@ -488,6 +443,77 @@
               <button class="btn-success" onclick="copyShareLink()">Copy</button>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEDICATED VIDEO INVITATION STUDIO MODAL (Same Envelope + Dual Photo + Hashtag + WhatsApp Song Order) -->
+  <div class="modal-overlay" id="videoStudioModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="color:var(--gold-bright);">Video Invitation Studio (WhatsApp Song Order)</h3>
+        <button onclick="closeVideoStudio()" style="background:none; border:none; color:#fff; font-size:1.7rem; cursor:pointer;">&times;</button>
+      </div>
+
+      <div class="modal-grid">
+        <div>
+          <div class="vid-env-box">
+            <video id="vidStudioPreview" autoplay muted loop playsinline></video>
+            <div class="vid-env-card">
+              <div style="font-family:'Cinzel',serif; color:var(--gold-bright); font-size:0.72rem; letter-spacing:1.4px; margin-bottom:6px;">ENVELOPE VIDEO PREVIEW</div>
+              <div class="dual-photos" style="gap:10px; margin-bottom:8px;">
+                <div class="dual-photo-slot" id="vSlotL" style="width:68px; height:68px;"><img id="vImgL" alt="Left" /></div>
+                <div class="dual-photo-slot" id="vSlotR" style="width:68px; height:68px;"><img id="vImgR" alt="Right" /></div>
+              </div>
+              <div id="vNames" style="font-family:var(--accent-font); font-size:2rem; color:#fff9eb;">Aarav &amp; Ananya</div>
+              <div id="vDate" style="font-size:0.84rem; color:#f7ebd9; margin-top:4px;">25 November 2027 • 7:00 PM</div>
+              <div id="vVenue" style="font-size:0.8rem; color:var(--text-secondary); margin-top:2px;">Royal Palace Garden, Indore</div>
+              <div id="vTag" style="font-size:0.78rem; color:var(--gold-bright); font-weight:700; margin-top:8px;">#AaravAnanya2027</div>
+              <div id="vSongNote" style="font-size:0.72rem; color:#6ee7b7; margin-top:6px;">Song Request: Custom Song on WhatsApp</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-card">
+            <div class="section-title">Cloudinary Video Selection</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Theme Clip (All Cloudinary Videos)</label>
+                <select id="vClipSelect" onchange="syncVideoStudio()"></select>
+              </div>
+              <div class="form-group">
+                <label>Envelope Style</label>
+                <select id="vEnvStyle" onchange="syncVideoStudio()">
+                  <option value="Royal Crimson Envelope">Royal Crimson Envelope</option>
+                  <option value="Golden Lotus Envelope">Golden Lotus Envelope</option>
+                  <option value="Emerald Nikah Envelope">Emerald Nikah Envelope</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-title">Dual Photos (Left &amp; Right) + Hashtag</div>
+            <div class="form-row">
+              <div class="form-group"><label>Left Photo</label><input type="file" accept="image/*" onchange="handleDualPhoto(event, 'left')" /></div>
+              <div class="form-group"><label>Right Photo</label><input type="file" accept="image/*" onchange="handleDualPhoto(event, 'right')" /></div>
+            </div>
+            <div class="form-group" style="margin-bottom:0;"><label>Couple Hashtag</label><input id="vHashtagIn" placeholder="#AaravAnanya2027" oninput="hashtagManual = true; syncVideoStudio();" /></div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-title">Name, Address &amp; Song Request</div>
+            <div class="form-row">
+              <div class="form-group"><label>Couple / Host Names</label><input id="vNamesIn" value="Aarav & Ananya" oninput="hashtagManual = false; syncVideoStudio();" /></div>
+              <div class="form-group"><label>Date &amp; Time</label><input id="vDateIn" value="25 November 2027 • 7:00 PM" oninput="syncVideoStudio();" /></div>
+            </div>
+            <div class="form-group"><label>Address / Venue</label><input id="vVenueIn" value="Royal Palace Garden, Indore" oninput="syncVideoStudio();" /></div>
+            <div class="form-group" style="margin-bottom:0;"><label>Song Name / WhatsApp Song Note</label><input id="vSongIn" placeholder="e.g. Kesariya / Din Shagna Da (will send on WhatsApp)" oninput="syncVideoStudio();" /></div>
+          </div>
+
+          <button class="btn-success" style="width:100%; padding:12px;" onclick="sendVideoOrderWhatsApp()">Order Video + Song on WhatsApp (+91 9399657405)</button>
         </div>
       </div>
     </div>
@@ -538,14 +564,10 @@
         <div class="qr-caption" id="qrHostLabel">SR Royal Link</div>
       </aside>
 
-      <!-- Option 1: Royal Door -->
       <div class="door-overlay active" id="royalDoor" onclick="openEntrance()">
         <div class="door-panel door-left" id="doorLeft"></div>
         <div class="door-panel door-right" id="doorRight"></div>
-        <div class="door-png-layer">
-          <img id="doorPngLeft" alt="" />
-          <img id="doorPngRight" alt="" />
-        </div>
+        <div class="door-png-layer"><img id="doorPngLeft" alt="" /><img id="doorPngRight" alt="" /></div>
         <div class="door-crest" aria-label="Open Royal Invitation">
           <div class="door-crest-inner">
             <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
@@ -556,7 +578,6 @@
         </div>
       </div>
 
-      <!-- Option 2: Royal Envelope -->
       <div class="envelope-overlay" id="royalEnvelope" onclick="openEntrance()">
         <div class="envelope-wrap">
           <div class="env-back"></div>
@@ -598,7 +619,6 @@
       ivory:    { c1: "#6e2b42", c2: "#4d3826", c3: "#1f1410", trim: "#fae6b8" }
     };
 
-    // PRICE YAHAN SE BADHAEIN
     const TEMPLATES = [
       { id: 1, religion: "hindu",     title: "Maharaja Color Gate",   price: 249, door: "maharaja", blessing: "✦ SHRI GANESHAYA NAMAH ✦", bg: "linear-gradient(145deg,#6e0d2e,#0d5c5c)" },
       { id: 2, religion: "hindu",     title: "Saffron & Brass Arch",  price: 249, door: "temple",   blessing: "✦ SHUBH VIVAH ✦",          bg: "linear-gradient(145deg,#b84a14,#6b0f26)" },
@@ -630,8 +650,10 @@
           c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
           c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
           dualPhotos[side] = c.toDataURL("image/jpeg", 0.7);
-          document.getElementById(side === "left" ? "optPhotoLeft" : "optPhotoRight").checked = true;
+          const cb = document.getElementById(side === "left" ? "optPhotoLeft" : "optPhotoRight");
+          if (cb) cb.checked = true;
           syncStudio();
+          syncVideoStudio();
         };
         img.src = ev.target.result;
       };
@@ -655,8 +677,8 @@
       document.getElementById("stHashtag").textContent = tag ? (tag.startsWith("#") ? tag : "#" + tag) : "";
 
       const shape = d.photoShape || "circle";
-      const showL = Boolean(d.optPhotoLeft && (d.photoLeft || dualPhotos.left));
-      const showR = Boolean(d.optPhotoRight && (d.photoRight || dualPhotos.right));
+      const showL = Boolean((d.optPhotoLeft || dualPhotos.left) && (d.photoLeft || dualPhotos.left));
+      const showR = Boolean((d.optPhotoRight || dualPhotos.right) && (d.photoRight || dualPhotos.right));
       const slotL = document.getElementById("photoSlotLeft"), slotR = document.getElementById("photoSlotRight");
       document.getElementById("photoImgLeft").src = d.photoLeft || dualPhotos.left || "";
       document.getElementById("photoImgRight").src = d.photoRight || dualPhotos.right || "";
@@ -669,12 +691,6 @@
       if (qrLabel) qrLabel.textContent = names || "SR Royal Link";
       const envNames = document.getElementById("envNames");
       if (envNames) envNames.textContent = names || "Aarav & Ananya";
-    }
-
-    function buildDoorSvg(side, key) {
-      const p = DOOR_PALETTES[key] || DOOR_PALETTES.maharaja;
-      const flip = side === "right" ? `transform="translate(300,0) scale(-1,1)"` : "";
-      return `<svg class="door-svg" viewBox="0 0 300 600" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg_${side}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${p.c1}"/><stop offset="55%" stop-color="${p.c2}"/><stop offset="100%" stop-color="${p.c3}"/></linearGradient></defs><g ${flip}><rect width="300" height="600" fill="url(#bg_${side})"/><rect x="16" y="18" width="268" height="564" rx="10" fill="none" stroke="${p.trim}" stroke-width="3"/><path d="M44 235 C44 95, 165 56, 272 56 L272 235 Z" fill="rgba(0,0,0,0.22)" stroke="${p.trim}" stroke-width="2"/><rect x="48" y="268" width="222" height="278" rx="6" fill="rgba(0,0,0,0.25)" stroke="${p.trim}" stroke-width="2"/><circle cx="72" cy="76" r="14" fill="none" stroke="${p.trim}" stroke-width="1.6"/><circle cx="72" cy="544" r="14" fill="none" stroke="${p.trim}" stroke-width="1.6"/><rect x="278" y="255" width="8" height="90" rx="4" fill="${p.trim}"/></g></svg>`;
     }
 
     function assetUrls(filename, type = "image") {
@@ -698,6 +714,12 @@
       next();
     }
 
+    function buildDoorSvg(side, key) {
+      const p = DOOR_PALETTES[key] || DOOR_PALETTES.maharaja;
+      const flip = side === "right" ? `transform="translate(300,0) scale(-1,1)"` : "";
+      return `<svg class="door-svg" viewBox="0 0 300 600" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg_${side}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${p.c1}"/><stop offset="55%" stop-color="${p.c2}"/><stop offset="100%" stop-color="${p.c3}"/></linearGradient></defs><g ${flip}><rect width="300" height="600" fill="url(#bg_${side})"/><rect x="16" y="18" width="268" height="564" rx="10" fill="none" stroke="${p.trim}" stroke-width="3"/><path d="M44 235 C44 95, 165 56, 272 56 L272 235 Z" fill="rgba(0,0,0,0.22)" stroke="${p.trim}" stroke-width="2"/><rect x="48" y="268" width="222" height="278" rx="6" fill="rgba(0,0,0,0.25)" stroke="${p.trim}" stroke-width="2"/><circle cx="72" cy="76" r="14" fill="none" stroke="${p.trim}" stroke-width="1.6"/><circle cx="72" cy="544" r="14" fill="none" stroke="${p.trim}" stroke-width="1.6"/><rect x="278" y="255" width="8" height="90" rx="4" fill="${p.trim}"/></g></svg>`;
+    }
+
     function applyDoorPalette(key) {
       document.getElementById("doorLeft").innerHTML = buildDoorSvg("left", key);
       document.getElementById("doorRight").innerHTML = buildDoorSvg("right", key);
@@ -718,6 +740,13 @@
       next();
     }
 
+    function populateDropdowns() {
+      const allClips = [...ASSETS.hinduVideos, ...ASSETS.normalVideos];
+      document.getElementById("inBgVideo").innerHTML = allClips.map(v => `<option value="${v}">${v}</option>`).join("");
+      document.getElementById("vClipSelect").innerHTML = allClips.map(v => `<option value="${v}">${v}</option>`).join("");
+      document.getElementById("inFlowerVideo").innerHTML = ASSETS.flowerVideos.map(v => `<option value="${v}">${v} (Petals)</option>`).join("");
+    }
+
     function populateShowcase() {
       const clips = [...ASSETS.hinduVideos, ...ASSETS.normalVideos];
       const list = document.getElementById("showcaseClipList");
@@ -729,16 +758,77 @@
       document.querySelectorAll("#showcaseClipList .clip-btn").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
       const v = document.getElementById("showcaseVideo");
-      const urls = assetUrls(filename, "video");
-      let i = 0;
+      const urls = assetUrls(filename, "video"); let i = 0;
       const tryPlay = () => {
         if (i >= urls.length) return;
         v.onerror = () => { i++; tryPlay(); };
         v.src = urls[i]; v.load(); v.play().catch(() => {});
       };
       tryPlay();
-      const sel = document.getElementById("inBgVideo");
-      if (sel) sel.value = filename;
+      const sel = document.getElementById("inBgVideo"); if (sel) sel.value = filename;
+      const vsel = document.getElementById("vClipSelect"); if (vsel) vsel.value = filename;
+    }
+
+    function openVideoStudio() {
+      document.getElementById("builderModal").classList.remove("open");
+      const names = document.getElementById("inNames")?.value || "Aarav & Ananya";
+      document.getElementById("vNamesIn").value = names;
+      document.getElementById("vDateIn").value = document.getElementById("inDate")?.value || "25 November 2027 • 7:00 PM";
+      document.getElementById("vVenueIn").value = document.getElementById("inVenue")?.value || "Royal Palace Garden, Indore";
+      document.getElementById("vHashtagIn").value = document.getElementById("inHashtag")?.value || buildCoupleHashtag(names);
+      document.getElementById("vClipSelect").value = document.getElementById("inBgVideo")?.value || ASSETS.hinduVideos[0];
+      syncVideoStudio();
+      document.getElementById("videoStudioModal").classList.add("open");
+    }
+
+    function closeVideoStudio() {
+      document.getElementById("vidStudioPreview").pause();
+      document.getElementById("videoStudioModal").classList.remove("open");
+    }
+
+    function syncVideoStudio() {
+      const names = document.getElementById("vNamesIn").value.trim() || "Aarav & Ananya";
+      const date = document.getElementById("vDateIn").value.trim();
+      const venue = document.getElementById("vVenueIn").value.trim();
+      const tagRaw = document.getElementById("vHashtagIn").value.trim() || buildCoupleHashtag(names);
+      const tag = tagRaw.startsWith("#") ? tagRaw : "#" + tagRaw;
+      const song = document.getElementById("vSongIn").value.trim();
+      const clip = document.getElementById("vClipSelect").value || ASSETS.hinduVideos[0];
+      const shape = document.getElementById("inPhotoShape")?.value || "circle";
+
+      document.getElementById("vNames").textContent = names;
+      document.getElementById("vDate").textContent = date;
+      document.getElementById("vVenue").textContent = venue;
+      document.getElementById("vTag").textContent = tag;
+      document.getElementById("vSongNote").textContent = `Song Request: ${song || "Custom Song on WhatsApp"}`;
+
+      const slotL = document.getElementById("vSlotL"), slotR = document.getElementById("vSlotR");
+      document.getElementById("vImgL").src = dualPhotos.left || "";
+      document.getElementById("vImgR").src = dualPhotos.right || "";
+      slotL.className = `dual-photo-slot shape-${shape}${dualPhotos.left ? " show" : ""}`;
+      slotR.className = `dual-photo-slot shape-${shape}${dualPhotos.right ? " show" : ""}`;
+
+      const pv = document.getElementById("vidStudioPreview");
+      const urls = assetUrls(clip, "video"); let i = 0;
+      const playClip = () => {
+        if (i >= urls.length) return;
+        pv.onerror = () => { i++; playClip(); };
+        if (!pv.src.includes(clip)) { pv.src = urls[i]; pv.load(); }
+        pv.play().catch(() => {});
+      };
+      playClip();
+    }
+
+    function sendVideoOrderWhatsApp() {
+      const names = document.getElementById("vNamesIn").value.trim();
+      const date = document.getElementById("vDateIn").value.trim();
+      const venue = document.getElementById("vVenueIn").value.trim();
+      const tag = document.getElementById("vHashtagIn").value.trim() || buildCoupleHashtag(names);
+      const env = document.getElementById("vEnvStyle").value;
+      const clip = document.getElementById("vClipSelect").value;
+      const song = document.getElementById("vSongIn").value.trim() || "Will send song on WhatsApp";
+      const msg = `*Video Invitation Order (Song Request)*\n• Envelope: ${env}\n• Clip: ${clip}\n• Names: ${names}\n• Date: ${date}\n• Address: ${venue}\n• Hashtag: ${tag}\n• Left/Right Photos: ${dualPhotos.left || dualPhotos.right ? "Selected (will share)" : "No"}\n• Song: ${song}`;
+      window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
     function toggleLock(id, btn) {
@@ -774,12 +864,6 @@
         });
         el.addEventListener("pointerup", () => { dragging = false; });
       });
-    }
-
-    function populateDropdowns() {
-      const allBg = [...ASSETS.hinduVideos, ...ASSETS.normalVideos];
-      document.getElementById("inBgVideo").innerHTML = allBg.map(v => `<option value="${v}">${v}</option>`).join("");
-      document.getElementById("inFlowerVideo").innerHTML = ASSETS.flowerVideos.map(v => `<option value="${v}">${v} (Petals)</option>`).join("");
     }
 
     function setReligion(rel, btn) { activeFilter = rel; document.querySelectorAll("#religionFilters .filter-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); renderGrid(); }
@@ -866,8 +950,7 @@
     }
 
     function applyEntranceMode(mode) {
-      const door = document.getElementById("royalDoor");
-      const env = document.getElementById("royalEnvelope");
+      const door = document.getElementById("royalDoor"), env = document.getElementById("royalEnvelope");
       door.classList.remove("opened"); env.classList.remove("opened");
       if (mode === "envelope") { door.classList.remove("active"); env.classList.add("active"); }
       else { env.classList.remove("active"); door.classList.add("active"); }
@@ -919,11 +1002,23 @@
       document.getElementById("unlockedBox").classList.remove("show");
       document.getElementById("modalTitle").textContent = `${activeTpl.title} (₹${activeTpl.price})`;
       document.getElementById("inDoorStyle").value = activeTpl.door; document.getElementById("inReligion").value = activeTpl.religion; document.getElementById("inBlessing").value = activeTpl.blessing;
-      updatePayBtn(); autoPickVideo(); document.getElementById("builderModal").classList.add("open");
+      updatePayBtn(); autoPickVideo();
+      const modal = document.getElementById("builderModal");
+      modal.classList.add("open"); modal.style.display = "flex";
     }
 
-    function closeBuilder() { mediaEpoch++; lastBg = ""; lastFl = ""; document.getElementById("builderModal").classList.remove("open"); mountStage(document.body, true); document.getElementById("inviteStage").classList.remove("open"); }
-    function openStageFromBuilder() { document.getElementById("builderModal").classList.remove("open"); renderInvite(gatherData(true), document.body, true, true); }
+    function closeBuilder() {
+      mediaEpoch++; lastBg = ""; lastFl = "";
+      const modal = document.getElementById("builderModal");
+      modal.classList.remove("open"); modal.style.display = "none";
+      mountStage(document.body, true); document.getElementById("inviteStage").classList.remove("open");
+    }
+
+    function openStageFromBuilder() {
+      const modal = document.getElementById("builderModal");
+      modal.classList.remove("open"); modal.style.display = "none";
+      renderInvite(gatherData(true), document.body, true, true);
+    }
 
     function openEntrance() {
       const mode = document.getElementById("inEntranceMode")?.value || "door";
@@ -936,7 +1031,13 @@
     }
 
     function replayEntrance() { applyEntranceMode(document.getElementById("inEntranceMode")?.value || "door"); }
-    function closeStage() { if (isShared) return; document.getElementById("inviteStage").classList.remove("open"); document.getElementById("builderModal").classList.add("open"); syncStudio(); }
+    function closeStage() {
+      if (isShared) return;
+      document.getElementById("inviteStage").classList.remove("open");
+      const modal = document.getElementById("builderModal");
+      modal.classList.add("open"); modal.style.display = "flex";
+      syncStudio();
+    }
 
     function triggerPetalShower(count = 35) {
       const icons = ["🌸", "🌺", "🌹", "🌼", "💐", "🪷"]; if (petalTimer) clearInterval(petalTimer); let n = 0;
@@ -958,17 +1059,13 @@
       const phone = document.getElementById("inPhone").value.replace(/\D/g, "");
       new Razorpay({
         key: CONFIG.razorpayKey, amount: finalPrice() * 100, currency: "INR",
-        name: "SR Royal Invitation", description: `${activeTpl.title} (Royal Link)`,
+        name: "Invitation", description: `${activeTpl.title} (Royal Link)`,
         prefill: { contact: phone.length === 10 ? phone : "" }, theme: { color: "#d4af37" },
         handler: res => {
           const link = buildShareLink(); document.getElementById("shareLinkOut").value = link; document.getElementById("unlockedBox").classList.add("show");
           window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`*Link Invite Paid ₹${finalPrice()}* (${res.razorpay_payment_id})\n• ${document.getElementById("inNames").value}\n• Link: ${link}`)}`, "_blank");
         }
       }).open();
-    }
-    function orderVideoWhatsApp() {
-      const d = gatherData(false);
-      window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`*Video + Custom Song Order*\n• Theme: ${activeTpl.title}\n• Entrance: ${d.entranceMode}\n• Names: ${d.names}\n• Date: ${d.date}\n• Venue: ${d.venue}\n• BG Video: ${d.bgVid}\n• Flower Video: ${d.flVid}`)}`, "_blank");
     }
 
     (function init() {
