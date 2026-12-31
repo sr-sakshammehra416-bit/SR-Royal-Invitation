@@ -74,18 +74,11 @@
     .card-body { padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; }
     .price { font-size: 1.22rem; font-weight: 700; color: var(--gold-bright); }
 
-    /* Dedicated Video Invitation Section */
+    /* Dedicated Video Demo & WhatsApp Order Section */
     .video-showcase { max-width: 1160px; margin: 0 auto 52px; padding: 0 16px; }
     .showcase-box { background: rgba(23, 6, 16, 0.92); border: 1.5px solid var(--gold-dim); border-radius: 20px; padding: 20px; }
     .showcase-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
     .showcase-top h3 { font-family: 'Cinzel', serif; color: var(--gold-bright); font-size: 1.25rem; }
-    .showcase-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; align-items: start; }
-    @media (max-width: 860px) { .showcase-grid { grid-template-columns: 1fr; } }
-    .showcase-player { position: relative; border-radius: 16px; overflow: hidden; border: 1.5px solid var(--gold-dim); background: #0c0207; aspect-ratio: 16 / 9; }
-    .showcase-player video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .clip-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-height: 310px; overflow-y: auto; padding-right: 4px; }
-    .clip-btn { background: #0b0206; border: 1px solid var(--gold-dim); color: var(--text-primary); padding: 8px 10px; border-radius: 10px; font-size: 0.78rem; text-align: left; cursor: pointer; }
-    .clip-btn.active, .clip-btn:hover { border-color: var(--gold-bright); background: rgba(212,175,55,0.16); color: var(--gold-bright); }
 
     .btn-primary { background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: #16050b; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.88rem; }
     .btn-secondary { background: rgba(212,175,55,0.12); color: var(--gold-bright); border: 1px solid var(--gold); padding: 8px 12px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 0.82rem; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
@@ -117,7 +110,6 @@
     .phone-preview { position: relative; width: 100%; max-width: 360px; height: 610px; margin: 0 auto; border-radius: 28px; overflow: hidden; border: 3px solid var(--gold); background: #12040a; box-shadow: 0 24px 60px rgba(0,0,0,0.8); }
     .media-debug { margin-top: 8px; font-size: 0.75rem; color: var(--text-secondary); text-align: center; word-break: break-all; }
 
-    /* Shared Stage & Envelope Preview inside Video Builder */
     #inviteStage { display: none; position: fixed; inset: 0; z-index: 200; background: #080205; overflow: hidden; }
     #inviteStage.open { display: block; }
     .invite-inner { position: relative; width: 100%; height: 100%; overflow: hidden; }
@@ -200,18 +192,6 @@
     .envelope-overlay.opened .env-card-peek { transform: translateY(-195px) scale(1.04); }
     .envelope-overlay.opened { opacity: 0; pointer-events: none; }
 
-    /* Video Envelope Live Preview inside Video Studio Modal */
-    .vid-env-box {
-      position: relative; border-radius: 20px; overflow: hidden; border: 2px solid var(--gold);
-      background: #100309; min-height: 430px; display: flex; align-items: center; justify-content: center; padding: 16px;
-    }
-    .vid-env-box video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.65; }
-    .vid-env-card {
-      position: relative; z-index: 2; width: 100%; max-width: 320px; border-radius: 16px;
-      padding: 18px 14px; text-align: center; background: rgba(16, 4, 10, 0.78);
-      border: 1.5px solid var(--gold-bright); backdrop-filter: blur(6px);
-    }
-
     .petal { position: fixed; top: -36px; z-index: 5; pointer-events: none; font-size: 22px; animation: petalFall linear forwards; }
     @keyframes petalFall { to { transform: translateY(110vh) rotate(360deg); opacity: 0.65; } }
     .unlocked-box { display: none; margin-top: 10px; padding: 12px; border-radius: 12px; background: rgba(39,174,96,0.14); border: 1px solid #2ecc71; }
@@ -226,22 +206,22 @@
       <div class="brand">
         <div class="brand-badge">SR</div>
         <div>
-          <h1>Invitation</h1>
-          <small>शाही दरवाज़ा या लिफ़ाफ़ा एंट्रेंस, लाइव वीडियो प्रीव्यू और 0–100% ग्लास कार्ड के साथ अपना डिजिटल निमंत्रण बनाएं।</small>
+          <h1>SR ROYAL INVITATION</h1>
+          <small>हर रिश्ते की शुरुआत एक शाही मुस्कान से — यादगार पलों का डिजिटल निमंत्रण।</small>
         </div>
       </div>
       <div class="header-actions">
-        <button class="btn-secondary" onclick="openVideoStudio()">Video Invitation Studio</button>
+        <a class="btn-secondary" href="#videoShowcase">Video Demo &amp; WhatsApp</a>
         <div class="promo">Code: ROYAL2027 (40% OFF)</div>
       </div>
     </header>
 
     <section class="hero">
       <h2>Royal Link &amp; Video Invitations</h2>
-      <p>लिंक इनविटेशन (Door / Envelope) या अलग से <strong>Video Invitation</strong> (Cloudinary वीडियो + WhatsApp सॉन्ग ऑर्डर) चुनें।</p>
+      <p>लिंक इनविटेशन (Door / Envelope) या डेमो वीडियो चुनकर सीधे WhatsApp पर ऑर्डर करें।</p>
       <div class="hero-cta">
         <button class="btn-primary" onclick="openBuilder(1)">Create Link Invitation</button>
-        <button class="btn-secondary" onclick="openVideoStudio()">Create Video Invitation (WhatsApp Song Order)</button>
+        <a class="btn-secondary" href="#videoShowcase">Order Video on WhatsApp</a>
       </div>
     </section>
 
@@ -256,24 +236,40 @@
 
     <main class="grid" id="templateGrid"></main>
 
-    <!-- Dedicated Video Invitation Section -->
+    <!-- Video Demo + WhatsApp Order Box -->
     <section class="video-showcase" id="videoShowcase">
       <div class="showcase-box">
         <div class="showcase-top">
           <div>
-            <h3>Video Invitation Gallery &amp; Live Preview</h3>
-            <small style="color:var(--text-secondary);">Cloudinary के सभी वीडियो यहाँ प्रीव्यू करें और WhatsApp पर गाने के साथ वीडियो ऑर्डर करें।</small>
+            <h3>Video Invitation — Demo Select &amp; WhatsApp Order</h3>
+            <small style="color:var(--text-secondary);">अपना पसंदीदा डेमो चुनें, प्राइस देखें और नाम-पता-गाना सीधे WhatsApp पर भेजें।</small>
           </div>
-          <button class="btn-primary" onclick="openVideoStudio()">Open Video Invitation Builder</button>
         </div>
-        <div class="showcase-grid">
-          <div class="showcase-player">
-            <video id="showcaseVideo" autoplay muted loop playsinline></video>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Demo Video Select</label>
+            <select id="demoVideoSelect" onchange="updateDemoPrice()">
+              <option value="Demo 1 — Royal Rajasthani" data-price="499">Demo 1 — Royal Rajasthani (₹499)</option>
+              <option value="Demo 2 — Floral Mandap" data-price="699">Demo 2 — Floral Mandap (₹699)</option>
+              <option value="Demo 3 — Nikah Emerald" data-price="799">Demo 3 — Nikah Emerald (₹799)</option>
+              <option value="Demo 4 — Grand Palace" data-price="999">Demo 4 — Grand Palace (₹999)</option>
+            </select>
           </div>
-          <div>
-            <div style="font-size:0.78rem; color:var(--gold-bright); margin-bottom:8px; font-weight:700;">5 Hindu + 19 Normal Clips</div>
-            <div class="clip-list" id="showcaseClipList"></div>
+          <div class="form-group">
+            <label>Your Names &amp; City</label>
+            <input id="demoClientInfo" placeholder="Aarav & Ananya • Indore" />
           </div>
+        </div>
+
+        <div class="form-group">
+          <label>Song / Address Note</label>
+          <input id="demoSongNote" placeholder="Song name + venue/date details" />
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div class="price" id="demoPriceLabel">Selected Price: ₹499</div>
+          <button type="button" class="btn-success" onclick="sendDemoWhatsApp()">Chat on WhatsApp for Video</button>
         </div>
       </div>
     </section>
@@ -433,7 +429,7 @@
 
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn-primary" id="payBtn" style="flex:1;" onclick="payRazorpay()">Pay &amp; Unlock Link</button>
-            <button class="btn-secondary" style="flex:1;" onclick="openVideoStudio()">Switch to Video Studio</button>
+            <a class="btn-secondary" style="flex:1;" href="#videoShowcase" onclick="closeBuilder()">Order Video on WhatsApp</a>
           </div>
 
           <div class="unlocked-box" id="unlockedBox">
@@ -443,77 +439,6 @@
               <button class="btn-success" onclick="copyShareLink()">Copy</button>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- DEDICATED VIDEO INVITATION STUDIO MODAL (Same Envelope + Dual Photo + Hashtag + WhatsApp Song Order) -->
-  <div class="modal-overlay" id="videoStudioModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h3 style="color:var(--gold-bright);">Video Invitation Studio (WhatsApp Song Order)</h3>
-        <button onclick="closeVideoStudio()" style="background:none; border:none; color:#fff; font-size:1.7rem; cursor:pointer;">&times;</button>
-      </div>
-
-      <div class="modal-grid">
-        <div>
-          <div class="vid-env-box">
-            <video id="vidStudioPreview" autoplay muted loop playsinline></video>
-            <div class="vid-env-card">
-              <div style="font-family:'Cinzel',serif; color:var(--gold-bright); font-size:0.72rem; letter-spacing:1.4px; margin-bottom:6px;">ENVELOPE VIDEO PREVIEW</div>
-              <div class="dual-photos" style="gap:10px; margin-bottom:8px;">
-                <div class="dual-photo-slot" id="vSlotL" style="width:68px; height:68px;"><img id="vImgL" alt="Left" /></div>
-                <div class="dual-photo-slot" id="vSlotR" style="width:68px; height:68px;"><img id="vImgR" alt="Right" /></div>
-              </div>
-              <div id="vNames" style="font-family:var(--accent-font); font-size:2rem; color:#fff9eb;">Aarav &amp; Ananya</div>
-              <div id="vDate" style="font-size:0.84rem; color:#f7ebd9; margin-top:4px;">25 November 2027 • 7:00 PM</div>
-              <div id="vVenue" style="font-size:0.8rem; color:var(--text-secondary); margin-top:2px;">Royal Palace Garden, Indore</div>
-              <div id="vTag" style="font-size:0.78rem; color:var(--gold-bright); font-weight:700; margin-top:8px;">#AaravAnanya2027</div>
-              <div id="vSongNote" style="font-size:0.72rem; color:#6ee7b7; margin-top:6px;">Song Request: Custom Song on WhatsApp</div>
-            </div>
-          </div>
-        </div>
-
-        <div>
-          <div class="section-card">
-            <div class="section-title">Cloudinary Video Selection</div>
-            <div class="form-row">
-              <div class="form-group">
-                <label>Theme Clip (All Cloudinary Videos)</label>
-                <select id="vClipSelect" onchange="syncVideoStudio()"></select>
-              </div>
-              <div class="form-group">
-                <label>Envelope Style</label>
-                <select id="vEnvStyle" onchange="syncVideoStudio()">
-                  <option value="Royal Crimson Envelope">Royal Crimson Envelope</option>
-                  <option value="Golden Lotus Envelope">Golden Lotus Envelope</option>
-                  <option value="Emerald Nikah Envelope">Emerald Nikah Envelope</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <div class="section-card">
-            <div class="section-title">Dual Photos (Left &amp; Right) + Hashtag</div>
-            <div class="form-row">
-              <div class="form-group"><label>Left Photo</label><input type="file" accept="image/*" onchange="handleDualPhoto(event, 'left')" /></div>
-              <div class="form-group"><label>Right Photo</label><input type="file" accept="image/*" onchange="handleDualPhoto(event, 'right')" /></div>
-            </div>
-            <div class="form-group" style="margin-bottom:0;"><label>Couple Hashtag</label><input id="vHashtagIn" placeholder="#AaravAnanya2027" oninput="hashtagManual = true; syncVideoStudio();" /></div>
-          </div>
-
-          <div class="section-card">
-            <div class="section-title">Name, Address &amp; Song Request</div>
-            <div class="form-row">
-              <div class="form-group"><label>Couple / Host Names</label><input id="vNamesIn" value="Aarav & Ananya" oninput="hashtagManual = false; syncVideoStudio();" /></div>
-              <div class="form-group"><label>Date &amp; Time</label><input id="vDateIn" value="25 November 2027 • 7:00 PM" oninput="syncVideoStudio();" /></div>
-            </div>
-            <div class="form-group"><label>Address / Venue</label><input id="vVenueIn" value="Royal Palace Garden, Indore" oninput="syncVideoStudio();" /></div>
-            <div class="form-group" style="margin-bottom:0;"><label>Song Name / WhatsApp Song Note</label><input id="vSongIn" placeholder="e.g. Kesariya / Din Shagna Da (will send on WhatsApp)" oninput="syncVideoStudio();" /></div>
-          </div>
-
-          <button class="btn-success" style="width:100%; padding:12px;" onclick="sendVideoOrderWhatsApp()">Order Video + Song on WhatsApp (+91 9399657405)</button>
         </div>
       </div>
     </div>
@@ -653,7 +578,6 @@
           const cb = document.getElementById(side === "left" ? "optPhotoLeft" : "optPhotoRight");
           if (cb) cb.checked = true;
           syncStudio();
-          syncVideoStudio();
         };
         img.src = ev.target.result;
       };
@@ -740,97 +664,6 @@
       next();
     }
 
-    function populateDropdowns() {
-      const allClips = [...ASSETS.hinduVideos, ...ASSETS.normalVideos];
-      document.getElementById("inBgVideo").innerHTML = allClips.map(v => `<option value="${v}">${v}</option>`).join("");
-      document.getElementById("vClipSelect").innerHTML = allClips.map(v => `<option value="${v}">${v}</option>`).join("");
-      document.getElementById("inFlowerVideo").innerHTML = ASSETS.flowerVideos.map(v => `<option value="${v}">${v} (Petals)</option>`).join("");
-    }
-
-    function populateShowcase() {
-      const clips = [...ASSETS.hinduVideos, ...ASSETS.normalVideos];
-      const list = document.getElementById("showcaseClipList");
-      list.innerHTML = clips.map((c, i) => `<button type="button" class="clip-btn ${i === 0 ? "active" : ""}" onclick="selectShowcaseClip('${c}', this)">${c}</button>`).join("");
-      if (clips[0]) selectShowcaseClip(clips[0], list.firstElementChild);
-    }
-
-    function selectShowcaseClip(filename, btn) {
-      document.querySelectorAll("#showcaseClipList .clip-btn").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      const v = document.getElementById("showcaseVideo");
-      const urls = assetUrls(filename, "video"); let i = 0;
-      const tryPlay = () => {
-        if (i >= urls.length) return;
-        v.onerror = () => { i++; tryPlay(); };
-        v.src = urls[i]; v.load(); v.play().catch(() => {});
-      };
-      tryPlay();
-      const sel = document.getElementById("inBgVideo"); if (sel) sel.value = filename;
-      const vsel = document.getElementById("vClipSelect"); if (vsel) vsel.value = filename;
-    }
-
-    function openVideoStudio() {
-      document.getElementById("builderModal").classList.remove("open");
-      const names = document.getElementById("inNames")?.value || "Aarav & Ananya";
-      document.getElementById("vNamesIn").value = names;
-      document.getElementById("vDateIn").value = document.getElementById("inDate")?.value || "25 November 2027 • 7:00 PM";
-      document.getElementById("vVenueIn").value = document.getElementById("inVenue")?.value || "Royal Palace Garden, Indore";
-      document.getElementById("vHashtagIn").value = document.getElementById("inHashtag")?.value || buildCoupleHashtag(names);
-      document.getElementById("vClipSelect").value = document.getElementById("inBgVideo")?.value || ASSETS.hinduVideos[0];
-      syncVideoStudio();
-      document.getElementById("videoStudioModal").classList.add("open");
-    }
-
-    function closeVideoStudio() {
-      document.getElementById("vidStudioPreview").pause();
-      document.getElementById("videoStudioModal").classList.remove("open");
-    }
-
-    function syncVideoStudio() {
-      const names = document.getElementById("vNamesIn").value.trim() || "Aarav & Ananya";
-      const date = document.getElementById("vDateIn").value.trim();
-      const venue = document.getElementById("vVenueIn").value.trim();
-      const tagRaw = document.getElementById("vHashtagIn").value.trim() || buildCoupleHashtag(names);
-      const tag = tagRaw.startsWith("#") ? tagRaw : "#" + tagRaw;
-      const song = document.getElementById("vSongIn").value.trim();
-      const clip = document.getElementById("vClipSelect").value || ASSETS.hinduVideos[0];
-      const shape = document.getElementById("inPhotoShape")?.value || "circle";
-
-      document.getElementById("vNames").textContent = names;
-      document.getElementById("vDate").textContent = date;
-      document.getElementById("vVenue").textContent = venue;
-      document.getElementById("vTag").textContent = tag;
-      document.getElementById("vSongNote").textContent = `Song Request: ${song || "Custom Song on WhatsApp"}`;
-
-      const slotL = document.getElementById("vSlotL"), slotR = document.getElementById("vSlotR");
-      document.getElementById("vImgL").src = dualPhotos.left || "";
-      document.getElementById("vImgR").src = dualPhotos.right || "";
-      slotL.className = `dual-photo-slot shape-${shape}${dualPhotos.left ? " show" : ""}`;
-      slotR.className = `dual-photo-slot shape-${shape}${dualPhotos.right ? " show" : ""}`;
-
-      const pv = document.getElementById("vidStudioPreview");
-      const urls = assetUrls(clip, "video"); let i = 0;
-      const playClip = () => {
-        if (i >= urls.length) return;
-        pv.onerror = () => { i++; playClip(); };
-        if (!pv.src.includes(clip)) { pv.src = urls[i]; pv.load(); }
-        pv.play().catch(() => {});
-      };
-      playClip();
-    }
-
-    function sendVideoOrderWhatsApp() {
-      const names = document.getElementById("vNamesIn").value.trim();
-      const date = document.getElementById("vDateIn").value.trim();
-      const venue = document.getElementById("vVenueIn").value.trim();
-      const tag = document.getElementById("vHashtagIn").value.trim() || buildCoupleHashtag(names);
-      const env = document.getElementById("vEnvStyle").value;
-      const clip = document.getElementById("vClipSelect").value;
-      const song = document.getElementById("vSongIn").value.trim() || "Will send song on WhatsApp";
-      const msg = `*Video Invitation Order (Song Request)*\n• Envelope: ${env}\n• Clip: ${clip}\n• Names: ${names}\n• Date: ${date}\n• Address: ${venue}\n• Hashtag: ${tag}\n• Left/Right Photos: ${dualPhotos.left || dualPhotos.right ? "Selected (will share)" : "No"}\n• Song: ${song}`;
-      window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
-    }
-
     function toggleLock(id, btn) {
       lockedLayers[id] = !lockedLayers[id];
       const el = document.getElementById(id);
@@ -864,6 +697,12 @@
         });
         el.addEventListener("pointerup", () => { dragging = false; });
       });
+    }
+
+    function populateDropdowns() {
+      const allClips = [...ASSETS.hinduVideos, ...ASSETS.normalVideos];
+      document.getElementById("inBgVideo").innerHTML = allClips.map(v => `<option value="${v}">${v}</option>`).join("");
+      document.getElementById("inFlowerVideo").innerHTML = ASSETS.flowerVideos.map(v => `<option value="${v}">${v} (Petals)</option>`).join("");
     }
 
     function setReligion(rel, btn) { activeFilter = rel; document.querySelectorAll("#religionFilters .filter-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); renderGrid(); }
@@ -902,7 +741,7 @@
         optVine: document.getElementById("optVine").checked,
         optStars: document.getElementById("optStars").checked,
         optMandala: document.getElementById("optMandala").checked,
-        optPetals: document.getElementById("optPetals").checked,
+        optPetals: document.getElementById("optPetals")?.checked ?? true,
         optBrandQr: document.getElementById("optBrandQr")?.checked ?? true,
         optPhotoLeft: document.getElementById("optPhotoLeft")?.checked ?? false,
         optPhotoRight: document.getElementById("optPhotoRight")?.checked ?? false,
@@ -1027,7 +866,7 @@
       activeEl.classList.add("opened");
       document.getElementById("stageBgVideo").play().catch(() => {});
       document.getElementById("stageFlowerVideo").play().catch(() => {});
-      if (document.getElementById("optPetals").checked) triggerPetalShower(36);
+      triggerPetalShower(36);
     }
 
     function replayEntrance() { applyEntranceMode(document.getElementById("inEntranceMode")?.value || "door"); }
@@ -1059,7 +898,7 @@
       const phone = document.getElementById("inPhone").value.replace(/\D/g, "");
       new Razorpay({
         key: CONFIG.razorpayKey, amount: finalPrice() * 100, currency: "INR",
-        name: "Invitation", description: `${activeTpl.title} (Royal Link)`,
+        name: "SR ROYAL INVITATION", description: `${activeTpl.title} (Royal Link)`,
         prefill: { contact: phone.length === 10 ? phone : "" }, theme: { color: "#d4af37" },
         handler: res => {
           const link = buildShareLink(); document.getElementById("shareLinkOut").value = link; document.getElementById("unlockedBox").classList.add("show");
@@ -1069,66 +908,43 @@
     }
 
     (function init() {
-      populateDropdowns(); populateShowcase(); renderGrid(); enableDragLayers();
+      populateDropdowns(); renderGrid(); enableDragLayers();
       const inv = new URLSearchParams(location.search).get("invite"); if (!inv) return;
       try { const d = JSON.parse(decodeURIComponent(escape(atob(inv)))); isShared = true; document.getElementById("mainSite").style.display = "none"; renderInvite(d, document.body, false, true); } catch {}
     })();
   </script>
+
   <script>
-(function () {
-  const h1 = document.querySelector("header .brand h1");
-  if (h1) h1.textContent = "SR ROYAL INVITATION";
+  (function () {
+    const WA_NUMBER = "919399657405";
 
-  const modal = document.getElementById("builderModal");
-  const closeBtn = modal ? modal.querySelector(".modal-header button") : null;
+    window.updateDemoPrice = function () {
+      const sel = document.getElementById("demoVideoSelect");
+      const lbl = document.getElementById("demoPriceLabel");
+      if (!sel || !lbl) return;
+      const price = sel.options[sel.selectedIndex]?.dataset?.price || "499";
+      lbl.textContent = `Selected Price: ₹${price}`;
+    };
 
-  function openModalSafe(card) {
-    if (!modal) return;
-    const titleEl = card ? card.querySelector(".card-thumb h3") : null;
-    const modalTitle = document.getElementById("modalTitle");
-    if (titleEl && modalTitle) modalTitle.textContent = titleEl.textContent.trim();
-    modal.classList.add("open");
-    modal.style.display = "flex";
-  }
+    window.sendDemoWhatsApp = function () {
+      const sel = document.getElementById("demoVideoSelect");
+      const demoName = sel ? sel.value : "Demo Video";
+      const price = sel?.options[sel.selectedIndex]?.dataset?.price || "499";
+      const info = (document.getElementById("demoClientInfo")?.value || "").trim();
+      const note = (document.getElementById("demoSongNote")?.value || "").trim();
 
-  document.addEventListener("click", function (e) {
-    const btn = e.target.closest("#templateGrid .btn-primary, #templateGrid button");
-    if (btn) {
-      e.preventDefault();
-      openModalSafe(btn.closest(".card"));
-      return;
-    }
-    if (closeBtn && (e.target === closeBtn || closeBtn.contains(e.target))) {
-      modal.classList.remove("open");
-      modal.style.display = "none";
-    }
-  });
+      const text =
+        `Namaste SR Royal Invitation, mujhe Video Invitation banwana hai:\n` +
+        `• Demo: ${demoName}\n` +
+        `• Price: ₹${price}\n` +
+        `• Names/City: ${info || "Not filled"}\n` +
+        `• Song/Details: ${note || "Will share in chat"}`;
 
-  // Video section theme + envelope live preview sync
-  const clipSel = document.getElementById("vClipSelect");
-  const envSel = document.getElementById("vEnvStyle");
-  const vidPreview = document.getElementById("vidStudioPreview");
-  const vSongNote = document.getElementById("vSongNote");
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`, "_blank");
+    };
 
-  function syncVideoCard() {
-    if (!vSongNote) return;
-    const clip = clipSel ? clipSel.value : "";
-    const env = envSel ? envSel.value : "Envelope Style";
-    const song = (document.getElementById("vSongIn")?.value || "").trim();
-    vSongNote.textContent = `Theme: ${clip || "Default"} • ${env} • Song: ${song || "WhatsApp"}`;
-    if (vidPreview && clip && typeof assetUrls === "function") {
-      const urls = assetUrls(clip, "video");
-      if (urls && urls[0] && vidPreview.src !== urls[0]) {
-        vidPreview.src = urls[0];
-        vidPreview.load();
-        vidPreview.play().catch(() => {});
-      }
-    }
-  }
-
-  if (clipSel) clipSel.addEventListener("change", syncVideoCard);
-  if (envSel) envSel.addEventListener("change", syncVideoCard);
-})();
-</script>
+    updateDemoPrice();
+  })();
+  </script>
 </body>
 </html>
