@@ -23,6 +23,9 @@
       --accent-font: 'Great Vibes', cursive;
       --body-font: 'Playfair Display', serif;
       --card-alpha: 0.72;
+      --card-border-alpha: 0.75;
+      --card-shadow-alpha: 0.65;
+      --card-blur: 8px;
       --shade-alpha: 0.45;
       --flower-alpha: 0.9;
     }
@@ -122,25 +125,89 @@
     .layer-png img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
 
     #layerMandala { left: 50%; top: 50%; width: min(76vw, 420px); aspect-ratio: 1; transform: translate(-50%, -50%); opacity: 0.42; z-index: 4; }
+    #layerMandala.is-hidden { display: none !important; }
     #layerVine { left: 54%; top: 6%; width: clamp(130px, 34vw, 240px); aspect-ratio: 1; z-index: 5; }
     #layerStars { left: 56%; top: 0%; width: clamp(140px, 36vw, 250px); aspect-ratio: 1; z-index: 7; }
 
+    /* True 0-100% card transparency (0 = no bg, no border, no shadow) */
     #layerCard {
       left: 50%; top: 52%; transform: translate(-50%, -50%);
       width: min(92vw, 460px); z-index: 8;
       padding: 24px 20px; border-radius: 22px; text-align: center;
-      border: 1.5px solid rgba(250,230,158,0.75);
+      border: 1.5px solid rgba(250, 230, 158, var(--card-border-alpha, 0.75));
       background: rgba(16, 4, 10, var(--card-alpha));
-      backdrop-filter: blur(8px);
-      box-shadow: 0 18px 50px rgba(0,0,0,0.65);
+      backdrop-filter: blur(var(--card-blur, 8px));
+      box-shadow: 0 18px 50px rgba(0, 0, 0, var(--card-shadow-alpha, 0.65));
     }
 
-    .host-photo-wrap { display: none; margin: 0 auto 12px; width: 112px; height: 112px; overflow: hidden; border: 2px solid var(--gold-bright); }
-    .host-photo-wrap.show { display: block; }
-    .host-photo-wrap.shape-circle { border-radius: 50%; }
-    .host-photo-wrap.shape-rounded { border-radius: 18px; }
-    .host-photo-wrap.shape-arch { width: 116px; height: 136px; border-radius: 60px 60px 14px 14px; }
-    .host-photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+    /* Dual Left / Right Photos + Auto Hashtag */
+    .dual-photos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin: 0 auto 10px;
+    }
+    .dual-photo-slot {
+      display: none;
+      width: 92px;
+      height: 92px;
+      overflow: hidden;
+      border: 2px solid var(--gold-bright);
+      background: rgba(0, 0, 0, 0.25);
+    }
+    .dual-photo-slot.show { display: block; }
+    .dual-photo-slot.shape-circle { border-radius: 50%; }
+    .dual-photo-slot.shape-rounded { border-radius: 16px; }
+    .dual-photo-slot.shape-arch { width: 94px; height: 112px; border-radius: 50px 50px 12px 12px; }
+    .dual-photo-slot img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+
+    .inv-hashtag {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--gold-bright);
+    }
+
+    /* Side Brand Logo + QR + Website Name */
+    .brand-qr-side {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 15;
+      width: 116px;
+      padding: 9px;
+      border-radius: 14px;
+      border: 1px solid var(--gold-dim);
+      background: rgba(12, 3, 8, 0.82);
+      backdrop-filter: blur(8px);
+      text-align: center;
+    }
+    .brand-qr-side .qr-head {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+    }
+    .brand-qr-side .qr-logo {
+      width: 20px; height: 20px; border-radius: 50%;
+      border: 1px solid var(--gold);
+      display: grid; place-items: center; font-weight: 800;
+    }
+    .brand-qr-side .qr-caption {
+      font-size: 0.64rem;
+      color: var(--text-secondary);
+      margin-top: 5px;
+      line-height: 1.25;
+    }
+    @media (max-width: 640px) {
+      .brand-qr-side { right: 8px; bottom: 8px; width: 92px; padding: 6px; }
+    }
 
     .inv-blessing { color: var(--gold-bright); font-family: 'Cinzel', serif; font-size: 0.86rem; letter-spacing: 2px; margin-bottom: 5px; }
     .inv-occ { color: var(--gold); font-size: 0.78rem; letter-spacing: 2.2px; text-transform: uppercase; margin-bottom: 6px; }
@@ -191,7 +258,7 @@
 
     <section class="hero">
       <h2>Colorful Royal Door &amp; Movable Link Invitations</h2>
-      <p>0–100% transparency controls, movable PNG overlays (vine, stars, mandala), optional photo, and lock/unlock controls before sharing.</p>
+      <p>0–100% transparency controls, movable PNG overlays (vine, stars, mandala), dual photos, and lock/unlock controls before sharing.</p>
     </section>
 
     <div class="filters" id="religionFilters">
@@ -250,13 +317,14 @@
                 </select>
               </div>
             </div>
+
             <div class="toggle-grid">
               <label class="toggle-chip"><input type="checkbox" id="optBgVideo" checked onchange="syncStudio()" /> BG Video Layer</label>
               <label class="toggle-chip"><input type="checkbox" id="optFlowerVideo" checked onchange="syncStudio()" /> Flower Video Layer</label>
-              <label class="toggle-chip"><input type="checkbox" id="optVine" checked onchange="syncStudio()" /> Vine PNG</label>
-              <label class="toggle-chip"><input type="checkbox" id="optStars" checked onchange="syncStudio()" /> Hanging Stars PNG</label>
-              <label class="toggle-chip"><input type="checkbox" id="optMandala" checked onchange="syncStudio()" /> Mandala PNG</label>
-              <label class="toggle-chip"><input type="checkbox" id="optPetals" checked onchange="syncStudio()" /> Falling Petals</label>
+              <label class="toggle-chip"><input type="checkbox" id="optMandala" checked onchange="syncStudio()" /> Bottom Mandala (Optional)</label>
+              <label class="toggle-chip"><input type="checkbox" id="optVine" onchange="syncStudio()" /> Top Vine (Off)</label>
+              <label class="toggle-chip"><input type="checkbox" id="optStars" onchange="syncStudio()" /> Top Stars (Off)</label>
+              <label class="toggle-chip"><input type="checkbox" id="optBrandQr" checked onchange="syncStudio()" /> Side Logo + QR</label>
             </div>
 
             <div class="layer-bar" id="lockBar">
@@ -269,24 +337,34 @@
           </div>
 
           <div class="section-card">
-            <div class="section-title">Optional Photo (Above Invite Text)</div>
+            <div class="section-title">Left &amp; Right Photos + Couple Hashtag</div>
             <div class="form-row">
               <div class="form-group">
-                <label>Add Couple / Host Photo</label>
-                <input type="file" id="inPhotoFile" accept="image/*" onchange="handlePhotoChange(event)" />
+                <label>Left Photo</label>
+                <input type="file" id="inPhotoLeft" accept="image/*" onchange="handleDualPhoto(event, 'left')" />
               </div>
               <div class="form-group">
-                <label>Photo Frame Shape</label>
+                <label>Right Photo</label>
+                <input type="file" id="inPhotoRight" accept="image/*" onchange="handleDualPhoto(event, 'right')" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Photo Shape</label>
                 <select id="inPhotoShape" onchange="syncStudio()">
                   <option value="circle">Circle</option>
                   <option value="arch">Royal Arch</option>
                   <option value="rounded">Rounded</option>
                 </select>
               </div>
+              <div class="form-group">
+                <label>Couple Hashtag (Auto + Editable)</label>
+                <input id="inHashtag" placeholder="#AaravAnanya2026" oninput="hashtagManual = true; syncStudio();" />
+              </div>
             </div>
-            <div style="display:flex; gap:8px; align-items:center; justify-content:space-between;">
-              <label class="toggle-chip" style="flex:1;"><input type="checkbox" id="optPhoto" onchange="syncStudio()" /> Show Photo on Card</label>
-              <button type="button" class="btn-secondary" onclick="clearPhoto()">Remove Photo</button>
+            <div class="toggle-grid">
+              <label class="toggle-chip"><input type="checkbox" id="optPhotoLeft" onchange="syncStudio()" /> Show Left Photo</label>
+              <label class="toggle-chip"><input type="checkbox" id="optPhotoRight" onchange="syncStudio()" /> Show Right Photo</label>
             </div>
           </div>
 
@@ -378,7 +456,10 @@
 
       <!-- Movable Invitation Card -->
       <div class="movable" id="layerCard" data-layer="layerCard">
-        <div class="host-photo-wrap" id="hostPhotoWrap"><img id="hostPhotoImg" alt="Host Photo" /></div>
+        <div class="dual-photos">
+          <div class="dual-photo-slot" id="photoSlotLeft"><img id="photoImgLeft" alt="Left Photo" /></div>
+          <div class="dual-photo-slot" id="photoSlotRight"><img id="photoImgRight" alt="Right Photo" /></div>
+        </div>
         <div class="inv-blessing" id="stBlessing"></div>
         <div class="inv-occ" id="stOcc"></div>
         <div class="inv-names" id="stNames"></div>
@@ -387,6 +468,7 @@
         <div class="inv-detail" id="stVenue"></div>
         <div class="inv-events" id="stEvents"></div>
         <div class="inv-msg" id="stMsg"></div>
+        <div class="inv-hashtag" id="stHashtag"></div>
         <div class="inv-actions">
           <button class="btn-success" id="btnRsvp" onclick="triggerPetalShower(45)">Yes, I'll Attend (RSVP)</button>
           <a class="btn-secondary" id="stMapBtn" href="#" target="_blank" style="display:none;">Open Map</a>
@@ -394,6 +476,19 @@
           <button class="btn-secondary" id="btnCloseStage" onclick="closeStage()">Close</button>
         </div>
       </div>
+
+      <!-- Side Brand Logo + QR + Website Name -->
+      <aside class="brand-qr-side" id="brandQrSide">
+        <div class="qr-head"><span class="qr-logo">SR</span><span>SR Royal</span></div>
+        <svg id="inviteQrSvg" viewBox="0 0 64 64" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect width="64" height="64" rx="6" fill="#fff"/>
+          <rect x="6" y="6" width="18" height="18" fill="#140309"/><rect x="9" y="9" width="12" height="12" fill="#fff"/><rect x="12" y="12" width="6" height="6" fill="#140309"/>
+          <rect x="40" y="6" width="18" height="18" fill="#140309"/><rect x="43" y="9" width="12" height="12" fill="#fff"/><rect x="46" y="12" width="6" height="6" fill="#140309"/>
+          <rect x="6" y="40" width="18" height="18" fill="#140309"/><rect x="9" y="43" width="12" height="12" fill="#fff"/><rect x="12" y="46" width="6" height="6" fill="#140309"/>
+          <rect x="30" y="10" width="6" height="6" fill="#140309"/><rect x="30" y="22" width="6" height="12" fill="#140309"/><rect x="12" y="30" width="14" height="6" fill="#140309"/><rect x="34" y="34" width="10" height="6" fill="#140309"/><rect x="48" y="36" width="10" height="10" fill="#140309"/><rect x="30" y="48" width="14" height="10" fill="#140309"/>
+        </svg>
+        <div class="qr-caption">SR Royal Invitation<br><span id="qrHostLabel">Scan / Open Link</span></div>
+      </aside>
 
       <!-- Colorful Royal Door -->
       <div class="door-overlay" id="royalDoor" onclick="openRoyalDoor()">
@@ -440,19 +535,78 @@
       ivory:    { c1: "#6e2b42", c2: "#4d3826", c3: "#1f1410", trim: "#fae6b8" }
     };
 
+    // PRICE YAHAN SE BADHAEIN (Example: 99 -> 249 / 399)
     const TEMPLATES = [
-      { id: 1, religion: "hindu",     title: "Maharaja Color Gate",   price: 99, door: "maharaja", blessing: "✦ SHRI GANESHAYA NAMAH ✦", bg: "linear-gradient(145deg,#6e0d2e,#0d5c5c)" },
-      { id: 2, religion: "hindu",     title: "Saffron & Brass Arch",  price: 99, door: "temple",   blessing: "✦ SHUBH VIVAH ✦",          bg: "linear-gradient(145deg,#b84a14,#6b0f26)" },
-      { id: 3, religion: "muslim",    title: "Peacock Emerald Gate",  price: 99, door: "mughal",   blessing: "✦ BISMILLAH-IR-RAHMAN ✦",  bg: "linear-gradient(145deg,#0c6b52,#163b7a)" },
-      { id: 4, religion: "sikh",      title: "Royal Darbar Arch",     price: 99, door: "temple",   blessing: "✦ IK ONKAR SATNAM ✦",      bg: "linear-gradient(145deg,#122452,#6e0d2e)" },
-      { id: 5, religion: "christian", title: "Rosewood Manor Doors",  price: 99, door: "ivory",    blessing: "✦ WITH GOD'S BLESSINGS ✦", bg: "linear-gradient(145deg,#6e2b42,#2b1c15)" },
-      { id: 6, religion: "jain",      title: "Swarna Mandap Gate",    price: 79, door: "maharaja", blessing: "✦ NAMO ARIHANTANAM ✦",     bg: "linear-gradient(145deg,#7a1c1c,#19050b)" }
+      { id: 1, religion: "hindu",     title: "Maharaja Color Gate",   price: 249, door: "maharaja", blessing: "✦ SHRI GANESHAYA NAMAH ✦", bg: "linear-gradient(145deg,#6e0d2e,#0d5c5c)" },
+      { id: 2, religion: "hindu",     title: "Saffron & Brass Arch",  price: 249, door: "temple",   blessing: "✦ SHUBH VIVAH ✦",          bg: "linear-gradient(145deg,#b84a14,#6b0f26)" },
+      { id: 3, religion: "muslim",    title: "Peacock Emerald Gate",  price: 249, door: "mughal",   blessing: "✦ BISMILLAH-IR-RAHMAN ✦",  bg: "linear-gradient(145deg,#0c6b52,#163b7a)" },
+      { id: 4, religion: "sikh",      title: "Royal Darbar Arch",     price: 249, door: "temple",   blessing: "✦ IK ONKAR SATNAM ✦",      bg: "linear-gradient(145deg,#122452,#6e0d2e)" },
+      { id: 5, religion: "christian", title: "Rosewood Manor Doors",  price: 249, door: "ivory",    blessing: "✦ WITH GOD'S BLESSINGS ✦", bg: "linear-gradient(145deg,#6e2b42,#2b1c15)" },
+      { id: 6, religion: "jain",      title: "Swarna Mandap Gate",    price: 199, door: "maharaja", blessing: "✦ NAMO ARIHANTANAM ✦",     bg: "linear-gradient(145deg,#7a1c1c,#19050b)" }
     ];
 
     let activeFilter = "all", activeTpl = TEMPLATES[0], discountPct = 0, isShared = false;
-    let photoDataUrl = "", mediaEpoch = 0, petalTimer = null, lastBg = "", lastFl = "";
+    let dualPhotos = { left: "", right: "" };
+    let hashtagManual = false;
+    let mediaEpoch = 0, petalTimer = null, lastBg = "", lastFl = "";
     const lockedLayers = { layerCard: false, layerVine: false, layerStars: false, layerMandala: false };
     const layerOffsets = {};
+
+    function buildCoupleHashtag(names) {
+      const clean = (names || "RoyalWedding").replace(/[^a-zA-Z0-9\s]/g, "").trim().split(/\s+/).filter(Boolean);
+      const joined = clean.slice(0, 3).map(w => w[0].toUpperCase() + w.slice(1).toLowerCase()).join("");
+      return `#${joined || "RoyalInvite"}2026`;
+    }
+
+    function handleDualPhoto(e, side) {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement("canvas"), max = 200, k = Math.min(1, max / Math.max(img.width, img.height));
+          c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          dualPhotos[side] = c.toDataURL("image/jpeg", 0.7);
+          document.getElementById(side === "left" ? "optPhotoLeft" : "optPhotoRight").checked = true;
+          syncStudio();
+        };
+        img.src = ev.target.result;
+      };
+      r.readAsDataURL(f);
+    }
+
+    function applyTrueCardTransparency(cardPct) {
+      const t = Math.max(0, Math.min(100, Number(cardPct ?? 72))) / 100;
+      const root = document.documentElement.style;
+      root.setProperty("--card-alpha", t.toFixed(2));
+      root.setProperty("--card-border-alpha", (t * 0.75).toFixed(2));
+      root.setProperty("--card-shadow-alpha", (t * 0.65).toFixed(2));
+      root.setProperty("--card-blur", `${Math.round(t * 8)}px`);
+    }
+
+    function syncDualPhotosAndTag(d) {
+      const names = document.getElementById("inNames")?.value || d.names || "";
+      const tagInput = document.getElementById("inHashtag");
+      if (tagInput && !hashtagManual) tagInput.value = buildCoupleHashtag(names);
+      const tag = (tagInput?.value || d.hashtag || buildCoupleHashtag(names)).trim();
+      document.getElementById("stHashtag").textContent = tag ? (tag.startsWith("#") ? tag : "#" + tag) : "";
+
+      const shape = d.photoShape || "circle";
+      const showL = Boolean(d.optPhotoLeft && (d.photoLeft || dualPhotos.left));
+      const showR = Boolean(d.optPhotoRight && (d.photoRight || dualPhotos.right));
+      const slotL = document.getElementById("photoSlotLeft"), slotR = document.getElementById("photoSlotRight");
+      document.getElementById("photoImgLeft").src = d.photoLeft || dualPhotos.left || "";
+      document.getElementById("photoImgRight").src = d.photoRight || dualPhotos.right || "";
+      slotL.className = `dual-photo-slot shape-${shape}${showL ? " show" : ""}`;
+      slotR.className = `dual-photo-slot shape-${shape}${showR ? " show" : ""}`;
+
+      const qrBox = document.getElementById("brandQrSide");
+      if (qrBox) qrBox.style.display = d.optBrandQr === false ? "none" : "block";
+      const qrLabel = document.getElementById("qrHostLabel");
+      if (qrLabel) qrLabel.textContent = names || "SR Royal Link";
+    }
 
     function buildDoorSvg(side, key) {
       const p = DOOR_PALETTES[key] || DOOR_PALETTES.maharaja;
@@ -543,26 +697,6 @@
       });
     }
 
-    function handlePhotoChange(e) {
-      const f = e.target.files?.[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = ev => {
-        const img = new Image();
-        img.onload = () => {
-          const c = document.createElement("canvas"), max = 240, k = Math.min(1, max / Math.max(img.width, img.height));
-          c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-          photoDataUrl = c.toDataURL("image/jpeg", 0.72);
-          document.getElementById("optPhoto").checked = true;
-          syncStudio();
-        };
-        img.src = ev.target.result;
-      };
-      r.readAsDataURL(f);
-    }
-
-    function clearPhoto() { photoDataUrl = ""; document.getElementById("inPhotoFile").value = ""; document.getElementById("optPhoto").checked = false; syncStudio(); }
-
     function populateDropdowns() {
       const allBg = [...ASSETS.hinduVideos, ...ASSETS.normalVideos];
       document.getElementById("inBgVideo").innerHTML = allBg.map(v => `<option value="${v}">${v}</option>`).join("");
@@ -605,9 +739,13 @@
         optStars: document.getElementById("optStars").checked,
         optMandala: document.getElementById("optMandala").checked,
         optPetals: document.getElementById("optPetals").checked,
-        optPhoto: document.getElementById("optPhoto").checked,
+        optBrandQr: document.getElementById("optBrandQr")?.checked ?? true,
+        optPhotoLeft: document.getElementById("optPhotoLeft")?.checked ?? false,
+        optPhotoRight: document.getElementById("optPhotoRight")?.checked ?? false,
         photoShape: document.getElementById("inPhotoShape").value,
-        photo: includePhoto && document.getElementById("optPhoto").checked ? photoDataUrl : "",
+        photoLeft: includePhoto && document.getElementById("optPhotoLeft")?.checked ? dualPhotos.left : "",
+        photoRight: includePhoto && document.getElementById("optPhotoRight")?.checked ? dualPhotos.right : "",
+        hashtag: document.getElementById("inHashtag")?.value || "",
         bgVid: document.getElementById("inBgVideo").value,
         flVid: document.getElementById("inFlowerVideo").value,
         blessing: document.getElementById("inBlessing").value.trim(),
@@ -625,7 +763,6 @@
     function applyVisuals(d) {
       const root = document.documentElement.style;
       const cp = d.cardPct ?? 72, sp = d.shadePct ?? 45, fp = d.flowerPct ?? 90;
-      root.setProperty("--card-alpha", (cp / 100).toFixed(2));
       root.setProperty("--shade-alpha", (sp / 100).toFixed(2));
       root.setProperty("--flower-alpha", (fp / 100).toFixed(2));
       if (document.getElementById("lblCardPct")) {
@@ -651,6 +788,8 @@
     function renderInvite(d, container, showClose, forceMedia = false) {
       mountStage(container, showClose);
       applyVisuals(d);
+      applyTrueCardTransparency(d.cardPct);
+      syncDualPhotosAndTag(d);
       applyDoorPalette(d.doorStyle || "maharaja");
 
       document.getElementById("stBlessing").textContent = d.blessing || "";
@@ -662,13 +801,10 @@
       const ev = document.getElementById("stEvents"); ev.textContent = d.events || ""; ev.style.display = d.events ? "block" : "none";
       const mb = document.getElementById("stMapBtn"); if (d.map) { mb.href = d.map; mb.style.display = "inline-flex"; } else { mb.style.display = "none"; }
 
-      const pWrap = document.getElementById("hostPhotoWrap"), pImg = document.getElementById("hostPhotoImg"), activePhoto = d.photo || photoDataUrl;
-      if (d.optPhoto && activePhoto) { pImg.src = activePhoto; pWrap.className = `host-photo-wrap show shape-${d.photoShape || "circle"}`; } else { pWrap.className = "host-photo-wrap"; }
-
       const vine = document.getElementById("layerVine"), stars = document.getElementById("layerStars"), mandala = document.getElementById("layerMandala");
-      vine.style.display = d.optVine === false ? "none" : "";
-      stars.style.display = d.optStars === false ? "none" : "";
-      mandala.style.display = d.optMandala === false ? "none" : "";
+      vine.style.display = d.optVine ? "" : "none";
+      stars.style.display = d.optStars ? "" : "none";
+      mandala.classList.toggle("is-hidden", d.optMandala === false);
       loadAssetImg(document.getElementById("imgVine"), ASSETS.vine, vine);
       loadAssetImg(document.getElementById("imgStars"), ASSETS.stars, stars);
       loadAssetImg(document.getElementById("imgMandala"), ASSETS.mandala, mandala);
@@ -695,7 +831,7 @@
 
     function syncStudio() { renderInvite(gatherData(true), document.getElementById("miniPhoneFrame"), false, false); }
     function openBuilder(id) {
-      activeTpl = TEMPLATES.find(t => t.id === id) || TEMPLATES[0]; discountPct = 0; lastBg = ""; lastFl = "";
+      activeTpl = TEMPLATES.find(t => t.id === id) || TEMPLATES[0]; discountPct = 0; lastBg = ""; lastFl = ""; hashtagManual = false;
       document.getElementById("inCoupon").value = ""; document.getElementById("couponMsg").textContent = "";
       document.getElementById("unlockedBox").classList.remove("show");
       document.getElementById("modalTitle").textContent = `${activeTpl.title} (₹${activeTpl.price})`;
@@ -720,7 +856,9 @@
       }, 90);
     }
     function buildShareLink() {
-      const d = gatherData(true); if (d.photo && d.photo.length > 18000) delete d.photo;
+      const d = gatherData(true);
+      if (d.photoLeft && d.photoLeft.length > 14000) delete d.photoLeft;
+      if (d.photoRight && d.photoRight.length > 14000) delete d.photoRight;
       return `${location.origin}${location.pathname}?invite=${btoa(unescape(encodeURIComponent(JSON.stringify(d))))}`;
     }
     function copyShareLink() { const el = document.getElementById("shareLinkOut"); el.select(); navigator.clipboard.writeText(el.value); alert("Link copied!"); }
