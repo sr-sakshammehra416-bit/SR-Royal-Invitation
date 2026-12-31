@@ -1074,5 +1074,61 @@
       try { const d = JSON.parse(decodeURIComponent(escape(atob(inv)))); isShared = true; document.getElementById("mainSite").style.display = "none"; renderInvite(d, document.body, false, true); } catch {}
     })();
   </script>
+  <script>
+(function () {
+  const h1 = document.querySelector("header .brand h1");
+  if (h1) h1.textContent = "SR ROYAL INVITATION";
+
+  const modal = document.getElementById("builderModal");
+  const closeBtn = modal ? modal.querySelector(".modal-header button") : null;
+
+  function openModalSafe(card) {
+    if (!modal) return;
+    const titleEl = card ? card.querySelector(".card-thumb h3") : null;
+    const modalTitle = document.getElementById("modalTitle");
+    if (titleEl && modalTitle) modalTitle.textContent = titleEl.textContent.trim();
+    modal.classList.add("open");
+    modal.style.display = "flex";
+  }
+
+  document.addEventListener("click", function (e) {
+    const btn = e.target.closest("#templateGrid .btn-primary, #templateGrid button");
+    if (btn) {
+      e.preventDefault();
+      openModalSafe(btn.closest(".card"));
+      return;
+    }
+    if (closeBtn && (e.target === closeBtn || closeBtn.contains(e.target))) {
+      modal.classList.remove("open");
+      modal.style.display = "none";
+    }
+  });
+
+  // Video section theme + envelope live preview sync
+  const clipSel = document.getElementById("vClipSelect");
+  const envSel = document.getElementById("vEnvStyle");
+  const vidPreview = document.getElementById("vidStudioPreview");
+  const vSongNote = document.getElementById("vSongNote");
+
+  function syncVideoCard() {
+    if (!vSongNote) return;
+    const clip = clipSel ? clipSel.value : "";
+    const env = envSel ? envSel.value : "Envelope Style";
+    const song = (document.getElementById("vSongIn")?.value || "").trim();
+    vSongNote.textContent = `Theme: ${clip || "Default"} • ${env} • Song: ${song || "WhatsApp"}`;
+    if (vidPreview && clip && typeof assetUrls === "function") {
+      const urls = assetUrls(clip, "video");
+      if (urls && urls[0] && vidPreview.src !== urls[0]) {
+        vidPreview.src = urls[0];
+        vidPreview.load();
+        vidPreview.play().catch(() => {});
+      }
+    }
+  }
+
+  if (clipSel) clipSel.addEventListener("change", syncVideoCard);
+  if (envSel) envSel.addEventListener("change", syncVideoCard);
+})();
+</script>
 </body>
 </html>
