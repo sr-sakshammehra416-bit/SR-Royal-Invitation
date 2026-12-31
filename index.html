@@ -3,18 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SR Royal Invitation — Luxury Digital Cards &amp; Video Studio</title>
+  <title>SR Royal Invitation — Live Link Invitation Studio</title>
 
-  <meta property="og:title" content="SR Royal Invitation — Luxury Digital Invites &amp; Videos" />
-  <meta property="og:description" content="Create royal digital invitation cards, live links, and custom animated MP4 videos in minutes." />
-  <meta property="og:image" content="https://res.cloudinary.com/eh5cnzmk/image/upload/f_auto,q_auto/images/png1.png" />
+  <meta property="og:title" content="SR Royal Invitation — Royal Digital Link Invite" />
+  <meta property="og:description" content="Open your royal invitation with 3D door animation, falling flower petals, RSVP & Google Maps." />
   <meta property="og:type" content="website" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
   <style>
@@ -29,971 +27,681 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       font-family: 'Inter', sans-serif;
-      background: radial-gradient(circle at 50% 0%, #300e20 0%, var(--bg-main) 65%);
+      background: radial-gradient(circle at 50% 0%, #300e20 0%, var(--bg-main) 70%);
       color: var(--text-primary);
       min-height: 100vh;
-      line-height: 1.55;
       overflow-x: hidden;
     }
 
     /* Header */
     header {
-      position: sticky; top: 0; z-index: 50;
+      position: sticky; top: 0; z-index: 40;
       background: rgba(11, 4, 8, 0.94);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--gold-dim);
-      padding: 14px 24px;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      padding: 12px 20px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-monogram {
-      width: 44px; height: 44px; border-radius: 50%;
-      border: 2px solid var(--gold);
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'Cinzel', serif; color: var(--gold-bright); font-weight: 800; font-size: 1.05rem;
-      background: radial-gradient(circle, rgba(212,175,55,0.22), transparent);
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--gold);
+      display: grid; place-items: center; font-family: 'Cinzel', serif; color: var(--gold-bright); font-weight: 800;
     }
-    .brand h1 { font-family: 'Cinzel', serif; font-size: 1.25rem; color: var(--gold-bright); letter-spacing: 1.5px; }
-    .brand small { display: block; font-size: 0.72rem; color: var(--text-secondary); }
-    .promo-tag {
+    .brand h1 { font-family: 'Cinzel', serif; font-size: 1.15rem; color: var(--gold-bright); }
+    .promo {
       background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #14060c; padding: 6px 14px; border-radius: 999px;
-      font-size: 0.8rem; font-weight: 700;
+      color: #14060c; padding: 6px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
     }
 
     /* Hero */
-    .hero { text-align: center; padding: 48px 20px 26px; max-width: 980px; margin: 0 auto; }
-    .hero-eyebrow {
-      display: inline-block; padding: 5px 18px; border: 1px solid var(--gold-dim);
-      border-radius: 999px; color: var(--gold-bright); font-size: 0.82rem;
-      margin-bottom: 14px; background: rgba(212, 175, 55, 0.08);
-    }
-    .hero h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2rem, 4.5vw, 3.1rem); color: var(--gold-bright);
-      margin-bottom: 12px; line-height: 1.2;
-    }
-    .hero p { color: var(--text-secondary); font-size: 1rem; max-width: 720px; margin: 0 auto 26px; }
-
-    /* Mode Switcher */
-    .mode-switcher {
-      display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 10px;
-      background: rgba(255, 255, 255, 0.03); padding: 8px;
-      border-radius: 16px; border: 1px solid var(--gold-dim);
-    }
-    .mode-btn {
-      background: transparent; color: var(--text-primary); border: none;
-      padding: 12px 22px; border-radius: 12px; font-size: 0.94rem; font-weight: 700;
-      cursor: pointer; transition: 0.25s;
-    }
-    .mode-btn.active {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #14060c; box-shadow: 0 4px 18px rgba(212, 175, 55, 0.35);
-    }
-
-    /* Trust Bar */
-    .trust-bar {
-      max-width: 1080px; margin: 22px auto 30px; padding: 16px 20px;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px;
-      background: var(--bg-surface); border: 1px solid var(--gold-dim);
-      border-radius: 16px; text-align: center;
-    }
-    .trust-item strong { display: block; color: var(--gold-bright); font-size: 1rem; }
-    .trust-item span { font-size: 0.8rem; color: var(--text-secondary); }
+    .hero { text-align: center; padding: 42px 16px 22px; max-width: 900px; margin: 0 auto; }
+    .hero h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 4.2vw, 2.9rem); color: var(--gold-bright); margin-bottom: 10px; }
+    .hero p { color: var(--text-secondary); font-size: 0.96rem; margin-bottom: 20px; }
 
     /* Filters */
-    .filter-section { max-width: 1160px; margin: 0 auto 24px; padding: 0 20px; text-align: center; }
-    .filter-label { font-size: 0.76rem; color: var(--gold); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1.5px; }
-    .filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .filters { max-width: 1100px; margin: 0 auto 20px; padding: 0 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
     .filter-btn {
-      background: rgba(255, 255, 255, 0.03); color: var(--text-secondary);
-      border: 1px solid var(--gold-dim); padding: 7px 16px;
-      border-radius: 999px; cursor: pointer; font-size: 0.85rem; transition: 0.2s;
+      background: rgba(255,255,255,0.03); color: var(--text-secondary);
+      border: 1px solid var(--gold-dim); padding: 7px 15px; border-radius: 999px; cursor: pointer; font-size: 0.85rem;
     }
-    .filter-btn.active, .filter-btn:hover {
-      background: var(--gold); color: #14060c; font-weight: 700; border-color: var(--gold);
-    }
+    .filter-btn.active, .filter-btn:hover { background: var(--gold); color: #14060c; font-weight: 700; }
 
     /* Template Grid */
-    .grid {
-      max-width: 1180px; margin: 0 auto; padding: 0 20px 60px;
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 24px;
-    }
-    .card {
-      background: var(--bg-surface); border: 1px solid var(--gold-dim);
-      border-radius: 18px; overflow: hidden; transition: 0.3s;
-      display: flex; flex-direction: column;
-    }
-    .card:hover { transform: translateY(-6px); box-shadow: 0 18px 36px rgba(0,0,0,0.6); border-color: var(--gold); }
-    .card-thumb {
-      height: 210px; padding: 24px; display: flex; flex-direction: column;
-      justify-content: center; align-items: center; text-align: center;
-      position: relative; border-bottom: 1px solid var(--gold-dim);
-    }
-    .card-thumb::after {
-      content: ""; position: absolute; inset: 12px;
-      border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 10px; pointer-events: none;
-    }
-    .card-badge {
-      position: absolute; top: 18px; right: 18px;
-      background: rgba(11, 4, 8, 0.8); color: var(--gold-bright);
-      border: 1px solid var(--gold); padding: 3px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 600;
-    }
-    .royal-flourish {
-      width: 60px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
-      margin: 8px auto;
-    }
-    .card-thumb h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--gold-bright); }
-    .card-thumb span { font-size: 0.82rem; color: var(--text-secondary); }
-    .card-body { padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; }
-    .price-wrap { display: flex; flex-direction: column; }
-    .price { font-size: 1.28rem; font-weight: 700; color: var(--gold-bright); line-height: 1.1; }
-    .price-strike { font-size: 0.78rem; color: var(--text-secondary); text-decoration: line-through; }
+    .grid { max-width: 1140px; margin: 0 auto; padding: 0 16px 50px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+    .card { background: var(--bg-surface); border: 1px solid var(--gold-dim); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+    .card-thumb { height: 195px; padding: 20px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border-bottom: 1px solid var(--gold-dim); }
+    .card-thumb h3 { font-family: 'Playfair Display', serif; color: var(--gold-bright); font-size: 1.2rem; }
+    .card-body { padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; }
+    .price { font-size: 1.22rem; font-weight: 700; color: var(--gold-bright); }
 
     /* Buttons */
     .btn-primary {
       background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: #14060c;
-      border: none; padding: 10px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.9rem;
+      border: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.88rem;
     }
-    .btn-primary:hover { filter: brightness(1.08); }
     .btn-secondary {
-      background: rgba(212, 175, 55, 0.12); color: var(--gold-bright);
-      border: 1px solid var(--gold); padding: 10px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 0.88rem;
-    }
-    .btn-demo {
-      width: 100%; background: linear-gradient(135deg, #3a1226, #5e1d3d); color: var(--gold-bright);
-      border: 1.5px solid var(--gold); padding: 11px 16px; border-radius: 12px;
-      font-weight: 700; cursor: pointer; font-size: 0.92rem; margin-top: 12px;
+      background: rgba(212,175,55,0.12); color: var(--gold-bright);
+      border: 1px solid var(--gold); padding: 9px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 0.86rem; text-decoration: none; display: inline-block; text-align: center;
     }
     .btn-success {
       background: linear-gradient(135deg, #27ae60, #1e8449); color: #fff;
-      border: none; padding: 10px 14px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.88rem;
-      text-decoration: none; display: inline-block; text-align: center;
+      border: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.88rem;
     }
 
-    /* Modal */
+    /* Builder Modal */
     .modal-overlay {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.88);
-      display: none; justify-content: center; align-items: center;
-      z-index: 100; padding: 14px; overflow-y: auto;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.88);
+      display: none; justify-content: center; align-items: center; z-index: 60; padding: 12px; overflow-y: auto;
     }
     .modal-overlay.open { display: flex; }
     .modal {
-      background: var(--bg-surface); border: 1.5px solid var(--gold); border-radius: 20px;
-      width: 100%; max-width: 1140px; max-height: 94vh; overflow-y: auto; padding: 24px;
+      background: var(--bg-surface); border: 1.5px solid var(--gold); border-radius: 18px;
+      width: 100%; max-width: 1060px; max-height: 94vh; overflow-y: auto; padding: 20px;
     }
-    .modal-header {
-      display: flex; justify-content: space-between; align-items: center;
-      border-bottom: 1px solid var(--gold-dim); padding-bottom: 12px; margin-bottom: 18px;
-    }
-    .modal-header h3 { color: var(--gold-bright); font-size: 1.2rem; }
-    .close-btn { background: transparent; border: none; color: var(--text-secondary); font-size: 1.9rem; cursor: pointer; }
-    .modal-grid { display: grid; grid-template-columns: 1fr 1.22fr; gap: 24px; align-items: start; }
-    @media (max-width: 860px) { .modal-grid { grid-template-columns: 1fr; } }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--gold-dim); padding-bottom: 10px; margin-bottom: 16px; }
+    .modal-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 22px; align-items: start; }
+    @media (max-width: 820px) { .modal-grid { grid-template-columns: 1fr; } }
 
-    /* Interactive Mini-Editor Canvas */
-    .editor-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
-    .editor-tab-btn {
-      flex: 1; padding: 9px; border-radius: 10px; border: 1px solid var(--gold-dim);
-      background: rgba(255,255,255,0.03); color: var(--text-secondary); font-weight: 600; cursor: pointer;
-    }
-    .editor-tab-btn.active { background: var(--gold); color: #14060c; border-color: var(--gold); }
-
-    .preview-card {
-      border-radius: 14px; padding: 28px 20px; text-align: center; min-height: 490px;
-      display: flex; flex-direction: column; justify-content: center; align-items: center;
-      position: relative; border: 2px solid var(--gold); overflow: hidden;
-      box-shadow: inset 0 0 0 6px rgba(11, 4, 8, 0.72), inset 0 0 0 7px rgba(212, 175, 55, 0.5);
-      user-select: none; touch-action: none;
-    }
-    .preview-top-symbol { font-size: 1.05rem; color: var(--gold-bright); margin-bottom: 6px; font-weight: 600; pointer-events: none; }
-    .preview-occasion { font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; pointer-events: none; }
-    .preview-names { font-family: 'Playfair Display', serif; font-size: 1.75rem; color: #fff8e7; margin-bottom: 8px; pointer-events: none; }
-    .preview-divider { width: 90px; height: 1.5px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 4px auto 12px; pointer-events: none; }
-    .preview-detail { font-size: 0.92rem; color: #f3e6d3; margin-bottom: 5px; pointer-events: none; }
-    .preview-events {
-      margin-top: 8px; padding: 6px 12px; border-radius: 8px;
-      background: rgba(212, 175, 55, 0.1); border: 1px solid var(--gold-dim);
-      font-size: 0.82rem; color: var(--gold-bright); display: none; max-width: 92%; pointer-events: none;
-    }
-    .preview-message { font-size: 0.84rem; color: var(--text-secondary); margin-top: 10px; font-style: italic; max-width: 90%; pointer-events: none; }
-    .preview-watermark { position: absolute; bottom: 10px; font-size: 0.68rem; color: rgba(212, 175, 55, 0.55); letter-spacing: 1.5px; pointer-events: none; }
-    .preview-lock-overlay {
-      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-      pointer-events: none; font-size: 1.65rem; font-weight: 800; color: rgba(212, 175, 55, 0.18);
-      transform: rotate(-25deg); letter-spacing: 3px; z-index: 20;
-    }
-
-    /* Draggable Elements (PNG Stickers & Uploaded Photo) */
-    .draggable-item {
-      position: absolute; cursor: grab; z-index: 10;
-      border: 1.5px dashed transparent; border-radius: 8px; padding: 2px;
-      transition: border-color 0.15s;
-    }
-    .draggable-item:hover, .draggable-item.selected {
-      border-color: var(--gold-bright);
-      background: rgba(212, 175, 55, 0.1);
-    }
-    .draggable-item:active { cursor: grabbing; }
-    .draggable-item img { display: block; width: 100%; height: 100%; pointer-events: none; object-fit: contain; }
-    .draggable-item.is-photo img { border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); }
-    .drag-delete-btn {
-      position: absolute; top: -10px; right: -10px;
-      width: 22px; height: 22px; border-radius: 50%;
-      background: #e11d48; color: #fff; border: none; font-size: 13px; font-weight: 700;
-      cursor: pointer; display: none; align-items: center; justify-content: center;
-    }
-    .draggable-item.selected .drag-delete-btn { display: flex; }
-
-    /* Selected Element Controls */
-    .element-toolbar {
-      display: none; align-items: center; justify-content: space-between; gap: 10px;
-      margin-top: 10px; padding: 8px 12px; border-radius: 10px;
-      background: rgba(212, 175, 55, 0.12); border: 1px solid var(--gold);
-      font-size: 0.82rem; color: var(--gold-bright);
-    }
-    .element-toolbar.show { display: flex; }
-    .element-toolbar input[type="range"] { flex: 1; accent-color: var(--gold); }
-
-    /* PNG Picker Strip */
-    .png-picker-box {
-      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--gold-dim);
-      border-radius: 10px; padding: 10px; margin-bottom: 12px;
-    }
-    .png-grid {
-      display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px;
-      scrollbar-width: thin; scrollbar-color: var(--gold) #0e0409;
-    }
-    .png-thumb-btn {
-      flex: 0 0 58px; height: 58px; border-radius: 8px;
-      background: #0e0409; border: 1px solid var(--gold-dim);
-      padding: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center;
-    }
-    .png-thumb-btn:hover { border-color: var(--gold-bright); transform: scale(1.06); }
-    .png-thumb-btn img { max-width: 100%; max-height: 100%; object-fit: contain; }
-
-    /* Cloudinary Video Preview Box */
-    .video-preview-wrap {
-      display: none; text-align: center; background: #0e0409;
-      border: 2px solid var(--gold); border-radius: 14px; padding: 14px;
-    }
-    .video-preview-wrap video {
-      width: 100%; max-height: 460px; border-radius: 10px; background: #000;
-    }
-    .video-status-note { font-size: 0.8rem; color: var(--text-secondary); margin-top: 8px; }
-
-    /* Form Controls */
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     @media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } }
     .form-group { margin-bottom: 10px; }
     .form-group label { display: block; font-size: 0.8rem; color: var(--gold-bright); margin-bottom: 4px; font-weight: 600; }
     .form-group input, .form-group select, .form-group textarea {
       width: 100%; padding: 8px 10px; border-radius: 8px;
-      border: 1px solid var(--gold-dim); background: #0e0409;
-      color: var(--text-primary); font-family: inherit; font-size: 0.88rem;
+      border: 1px solid var(--gold-dim); background: #0c0308; color: var(--text-primary); font-size: 0.86rem;
     }
-    .timing-box {
-      background: rgba(212, 175, 55, 0.08); border: 1px solid var(--gold-dim);
-      border-radius: 10px; padding: 10px 12px; margin-bottom: 12px;
-    }
-    .timing-row { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 8px; align-items: center; margin-top: 6px; font-size: 0.78rem; }
-    .coupon-box {
-      background: rgba(39, 174, 96, 0.1); border: 1px solid rgba(39, 174, 96, 0.45);
-      border-radius: 10px; padding: 10px 12px; margin: 12px 0;
-    }
-    .coupon-row { display: flex; gap: 8px; margin-top: 5px; }
-    .coupon-msg { font-size: 0.8rem; margin-top: 5px; font-weight: 600; }
 
-    /* Lock & Unlocked Boxes */
-    .lock-notice {
-      margin-top: 12px; padding: 10px; border-radius: 10px;
-      background: rgba(212, 175, 55, 0.08); border: 1px dashed var(--gold-dim);
-      font-size: 0.82rem; color: var(--gold-bright); text-align: center;
-    }
-    .unlocked-box {
-      display: none; margin-top: 12px; padding: 14px; border-radius: 12px;
-      background: rgba(39, 174, 96, 0.14); border: 1px solid #27ae60;
-    }
+    .coupon-box { background: rgba(39,174,96,0.1); border: 1px solid rgba(39,174,96,0.45); border-radius: 10px; padding: 10px; margin: 10px 0; }
+    .unlocked-box { display: none; margin-top: 12px; padding: 12px; border-radius: 10px; background: rgba(39,174,96,0.14); border: 1px solid #27ae60; }
     .unlocked-box.show { display: block; }
-    .unlocked-box h4 { color: #6ee7b7; font-size: 0.9rem; margin-bottom: 10px; text-align: center; }
-    .share-link-box { display: flex; gap: 6px; margin-top: 10px; }
-    .share-link-box input {
-      flex: 1; padding: 7px; border-radius: 8px; border: 1px solid #27ae60;
-      background: #0d1f15; color: #a7f3d0; font-size: 0.78rem;
-    }
-    .modal-footer-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .modal-footer-btns button, .modal-footer-btns a { flex: 1 1 140px; }
 
-    /* Footer */
-    footer {
-      background: #080205; text-align: center; padding: 32px 16px;
-      border-top: 1px solid var(--gold-dim); color: var(--text-secondary); font-size: 0.86rem;
+    /* Live Preview Phone Frame */
+    .phone-preview {
+      position: relative; width: 100%; max-width: 340px; height: 580px; margin: 0 auto;
+      border-radius: 26px; overflow: hidden; border: 3px solid var(--gold);
+      background: #14060c; box-shadow: 0 20px 50px rgba(0,0,0,0.75);
     }
-    .legal-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; margin-bottom: 14px; }
-    .legal-links button {
-      background: transparent; border: none; color: var(--gold-bright);
-      cursor: pointer; font-size: 0.88rem; text-decoration: underline; font-weight: 600;
+
+    /* Full-Screen Invite Viewer (Shared Link) */
+    #inviteStage {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: #090206; overflow: hidden;
     }
-    .legal-modal-content { font-size: 0.92rem; color: var(--text-primary); line-height: 1.8; white-space: pre-line; }
+    #inviteStage.open { display: block; }
+
+    .invite-inner {
+      position: relative; width: 100%; height: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 24px 18px;
+    }
+    .bg-video, .flower-video {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none;
+    }
+    .bg-video { z-index: 1; opacity: 0.55; }
+    .flower-video { z-index: 3; mix-blend-mode: screen; opacity: 0.85; }
+    .shade-overlay { position: absolute; inset: 0; z-index: 2; background: radial-gradient(circle, rgba(18,4,12,0.35), rgba(8,2,5,0.8)); pointer-events: none; }
+
+    .floral-corner {
+      position: absolute; width: 135px; max-width: 36%; z-index: 4;
+      pointer-events: none; mix-blend-mode: screen; opacity: 0.9;
+    }
+    .floral-tl { top: 0; left: 0; }
+    .floral-tr { top: 0; right: 0; transform: scaleX(-1); }
+
+    .invite-card-content {
+      position: relative; z-index: 6; max-width: 460px; width: 100%;
+      padding: 28px 22px; border-radius: 18px;
+      border: 1.5px solid rgba(212,175,55,0.75);
+      background: rgba(14, 4, 10, 0.52); backdrop-filter: blur(6px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+    }
+    .inv-blessing { color: var(--gold-bright); font-family: 'Cinzel', serif; font-size: 0.9rem; letter-spacing: 1.8px; margin-bottom: 6px; }
+    .inv-occ { color: var(--gold); font-size: 0.82rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+    .inv-names { font-family: 'Great Vibes', cursive; font-size: clamp(2.3rem, 7vw, 3.4rem); color: #fff8e7; line-height: 1.15; margin: 6px 0 10px; }
+    .inv-divider { width: 90px; height: 1.5px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 0 auto 12px; }
+    .inv-detail { font-size: 0.94rem; color: #f5e8d6; margin-bottom: 5px; }
+    .inv-events { margin-top: 8px; padding: 6px 10px; border-radius: 8px; background: rgba(212,175,55,0.12); border: 1px solid var(--gold-dim); color: var(--gold-bright); font-size: 0.8rem; display: none; }
+    .inv-msg { margin-top: 10px; font-size: 0.85rem; color: var(--text-secondary); font-style: italic; }
+
+    .inv-actions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+    /* 3D ROYAL DOOR ANIMATION */
+    .door-overlay {
+      position: absolute; inset: 0; z-index: 30; display: flex;
+      perspective: 1400px; cursor: pointer;
+    }
+    .door-panel {
+      width: 50%; height: 100%;
+      background:
+        repeating-linear-gradient(45deg, rgba(212,175,55,0.08) 0 12px, transparent 12px 24px),
+        linear-gradient(160deg, #3c1222 0%, #1d0710 55%, #12040a 100%);
+      border: 3px solid var(--gold);
+      box-shadow: inset 0 0 40px rgba(212,175,55,0.28);
+      transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+    .door-left { transform-origin: left center; border-right: 2px solid var(--gold-bright); }
+    .door-right { transform-origin: right center; border-left: 2px solid var(--gold-bright); }
+    .door-panel::before {
+      content: ""; position: absolute; inset: 18px;
+      border: 1.5px solid rgba(247,223,138,0.45); border-radius: 6px;
+    }
+    .door-panel::after {
+      content: ""; position: absolute; top: 50%; width: 16px; height: 64px;
+      transform: translateY(-50%); border-radius: 999px;
+      background: linear-gradient(180deg, var(--gold-bright), #a67c00);
+      box-shadow: 0 0 14px rgba(247,223,138,0.65);
+    }
+    .door-left::after { right: 16px; }
+    .door-right::after { left: 16px; }
+
+    .door-overlay.opened .door-left { transform: rotateY(-108deg); }
+    .door-overlay.opened .door-right { transform: rotateY(108deg); }
+    .door-overlay.opened { pointer-events: none; }
+
+    .door-center-seal {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      z-index: 35; text-align: center; transition: opacity 0.5s ease;
+    }
+    .door-overlay.opened .door-center-seal { opacity: 0; }
+    .seal-circle {
+      width: 112px; height: 112px; border-radius: 50%;
+      border: 2.5px solid var(--gold-bright);
+      background: radial-gradient(circle, #5b1d35, #1e0710);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 0 32px rgba(212,175,55,0.6);
+      font-family: 'Cinzel', serif; color: var(--gold-bright);
+      animation: pulseGlow 2.2s infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 22px rgba(212,175,55,0.45); }
+      50% { box-shadow: 0 0 42px rgba(247,223,138,0.9); }
+    }
+
+    /* CSS Backup Falling Petals */
+    .petal {
+      position: fixed; top: -36px; z-index: 5; pointer-events: none; font-size: 22px;
+      animation: petalFall linear forwards;
+    }
+    @keyframes petalFall {
+      to { transform: translateY(110vh) rotate(360deg); opacity: 0.65; }
+    }
+
+    footer { text-align: center; padding: 26px 14px; border-top: 1px solid var(--gold-dim); color: var(--text-secondary); font-size: 0.84rem; }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="brand">
-      <div class="brand-monogram">SR</div>
-      <div>
-        <h1>SR Royal Invitation</h1>
-        <small>Luxury Digital Card &amp; Cloud Video Studio</small>
+  <!-- MAIN WEBSITE -->
+  <div id="mainSite">
+    <header>
+      <div class="brand">
+        <div class="brand-badge">SR</div>
+        <div>
+          <h1>SR Royal Invitation</h1>
+          <small style="color:var(--text-secondary);">Live Link Invitation • 3D Royal Door • Flower Video Overlay</small>
+        </div>
       </div>
+      <div class="promo">Code: Royal2027 (40% OFF)</div>
+    </header>
+
+    <section class="hero">
+      <h2>Royal Link Invitations That Open Like a Palace Door</h2>
+      <p>Choose a theme, customize names, venue, maps &amp; background video, and get an instant shareable invitation link with falling flower petals. Need custom song mixing? Order the video directly on WhatsApp.</p>
+    </section>
+
+    <div class="filters" id="religionFilters">
+      <button class="filter-btn active" onclick="setReligion('all', this)">All Themes</button>
+      <button class="filter-btn" onclick="setReligion('hindu', this)">Hindu</button>
+      <button class="filter-btn" onclick="setReligion('muslim', this)">Muslim (Nikah)</button>
+      <button class="filter-btn" onclick="setReligion('sikh', this)">Sikh</button>
+      <button class="filter-btn" onclick="setReligion('christian', this)">Christian</button>
+      <button class="filter-btn" onclick="setReligion('jain', this)">Jain</button>
     </div>
-    <div class="promo-tag">Code: Royal2027 (40% OFF)</div>
-  </header>
 
-  <section class="hero">
-    <div class="hero-eyebrow">Drag &amp; Drop Card Studio • Instant Cloud MP4 Videos • Royal Combo</div>
-    <h2>Make Your Special Celebration Truly Royal</h2>
-    <p>Design your digital invitation with draggable PNG elements or generate an instant HD MP4 video with your custom text timed automatically on our animated templates.</p>
+    <main class="grid" id="templateGrid"></main>
 
-    <div class="mode-switcher">
-      <button class="mode-btn active" id="modeCardBtn" onclick="switchMode('card')">Digital Card &amp; Link</button>
-      <button class="mode-btn" id="modeVideoBtn" onclick="switchMode('video')">Animated MP4 Video</button>
-      <button class="mode-btn" id="modeComboBtn" onclick="switchMode('combo')">Royal Combo (Card + Video)</button>
-    </div>
-  </section>
-
-  <div class="trust-bar">
-    <div class="trust-item"><strong>Drag &amp; Drop Studio</strong><span>Place 31+ Royal PNGs &amp; Photos Anywhere</span></div>
-    <div class="trust-item"><strong>Cloud MP4 Engine</strong><span>Auto-Timed Text on Animated Templates</span></div>
-    <div class="trust-item"><strong>40% OFF Launch Offer</strong><span>Apply Code: Royal2027 at Checkout</span></div>
-    <div class="trust-item"><strong>100% Secure Payment</strong><span>Instant Unlock via Razorpay UPI &amp; Cards</span></div>
+    <footer>
+      WhatsApp Video Orders &amp; Support: +91 9399657405 | © 2026 SR Royal Invitation
+    </footer>
   </div>
 
-  <div class="filter-section">
-    <div class="filter-label">Filter by Theme</div>
-    <div class="filters" id="religionFilterBar">
-      <button class="filter-btn active" onclick="filterReligion('all', this)">All Themes</button>
-      <button class="filter-btn" onclick="filterReligion('hindu', this)">Hindu</button>
-      <button class="filter-btn" onclick="filterReligion('muslim', this)">Muslim (Nikah)</button>
-      <button class="filter-btn" onclick="filterReligion('sikh', this)">Sikh (Anand Karaj)</button>
-      <button class="filter-btn" onclick="filterReligion('christian', this)">Christian</button>
-      <button class="filter-btn" onclick="filterReligion('jain', this)">Jain</button>
-    </div>
-
-    <div class="filter-label">Filter by Occasion</div>
-    <div class="filters" id="occasionFilterBar">
-      <button class="filter-btn active" onclick="filterOccasion('all', this)">All</button>
-      <button class="filter-btn" onclick="filterOccasion('wedding', this)">Wedding</button>
-      <button class="filter-btn" onclick="filterOccasion('engagement', this)">Engagement</button>
-      <button class="filter-btn" onclick="filterOccasion('haldi', this)">Haldi / Mehndi</button>
-      <button class="filter-btn" onclick="filterOccasion('reception', this)">Reception</button>
-      <button class="filter-btn" onclick="filterOccasion('birthday', this)">Birthday</button>
-      <button class="filter-btn" onclick="filterOccasion('anniversary', this)">Anniversary</button>
-    </div>
-  </div>
-
-  <main class="grid" id="templateGrid"></main>
-
-  <footer>
-    <div class="legal-links">
-      <button onclick="openLegalModal('privacy')">Privacy Policy</button>
-      <button onclick="openLegalModal('terms')">Terms &amp; Conditions</button>
-      <button onclick="openLegalModal('refund')">Refund &amp; Cancellation Policy</button>
-      <button onclick="openLegalModal('contact')">Contact Us</button>
-    </div>
-    <div>WhatsApp Support: +91 9399657405 | &copy; 2026 SR Royal Invitation. All Rights Reserved.</div>
-  </footer>
-
-  <!-- STUDIO MODAL -->
-  <div class="modal-overlay" id="customizeModal">
+  <!-- BUILDER MODAL -->
+  <div class="modal-overlay" id="builderModal">
     <div class="modal">
       <div class="modal-header">
-        <h3 id="modalTitle">Customize Invitation Studio</h3>
-        <button class="close-btn" onclick="closeModal()">&times;</button>
+        <h3 id="modalTitle" style="color:var(--gold-bright);">Customize Link Invitation</h3>
+        <button onclick="closeBuilder()" style="background:none; border:none; color:#fff; font-size:1.7rem; cursor:pointer;">&times;</button>
       </div>
 
       <div class="modal-grid">
-        <!-- LEFT COLUMN: Interactive Card Editor & Cloud Video Player -->
+        <!-- Left: Live Preview Card inside Phone -->
         <div>
-          <div class="editor-tabs">
-            <button class="editor-tab-btn active" id="tabCardBtn" onclick="switchEditorTab('card')">Card Studio (Drag &amp; Drop)</button>
-            <button class="editor-tab-btn" id="tabVideoBtn" onclick="switchEditorTab('video')">Animated Video Preview</button>
-          </div>
-
-          <!-- 1. DRAG & DROP CARD CANVAS -->
-          <div id="cardEditorWrap">
-            <div class="preview-card" id="cardPreview" onclick="deselectAllDraggables(event)">
-              <div class="preview-lock-overlay" id="previewWatermarkOverlay">PREVIEW ONLY</div>
-              <div class="preview-top-symbol" id="prevTopSymbol">✦ Shri Ganeshaya Namah ✦</div>
-              <div class="preview-occasion" id="prevOccasion">Wedding Invitation</div>
-              <div class="preview-names" id="prevNames">Aarav &amp; Ananya</div>
-              <div class="preview-divider"></div>
-              <div class="preview-detail" id="prevDate">25 November 2026 | 7:00 PM</div>
-              <div class="preview-detail" id="prevVenue">Royal Palace Garden, Indore</div>
-              <div class="preview-events" id="prevEvents"></div>
-              <div class="preview-message" id="prevMessage">Your gracious presence will make our celebration complete.</div>
-              <div class="preview-watermark">SR ROYAL INVITATION</div>
-            </div>
-
-            <!-- Selected PNG / Photo Resize Bar -->
-            <div class="element-toolbar" id="elementToolbar">
-              <span>Resize Selected Item:</span>
-              <input type="range" id="elemSizeSlider" min="40" max="240" value="90" oninput="resizeSelectedElement(this.value)" />
-              <button class="btn-secondary" style="padding:4px 10px; font-size:0.78rem;" onclick="deleteSelectedElement()">Remove</button>
+          <div class="phone-preview">
+            <div class="invite-inner" id="miniPreviewBox">
+              <video id="miniBgVideo" class="bg-video" autoplay muted loop playsinline></video>
+              <video id="miniFlowerVideo" class="flower-video" autoplay muted loop playsinline></video>
+              <div class="shade-overlay"></div>
+              <div class="invite-card-content" style="padding:18px 14px;">
+                <div class="inv-blessing" id="mpBlessing">✦ SHRI GANESHAYA NAMAH ✦</div>
+                <div class="inv-occ" id="mpOcc">Wedding Invitation</div>
+                <div class="inv-names" id="mpNames" style="font-size:2.1rem;">Aarav &amp; Ananya</div>
+                <div class="inv-divider"></div>
+                <div class="inv-detail" id="mpDate">25 November 2026 • 7:00 PM</div>
+                <div class="inv-detail" id="mpVenue">Royal Palace Garden, Indore</div>
+                <div class="inv-events" id="mpEvents"></div>
+                <div class="inv-msg" id="mpMsg">Your gracious presence will make our celebration complete.</div>
+              </div>
             </div>
           </div>
-
-          <!-- 2. CLOUDINARY SERVER-SIDE VIDEO PLAYER -->
-          <div class="video-preview-wrap" id="videoPreviewWrap">
-            <video id="cloudVideoPlayer" controls playsinline></video>
-            <div class="video-status-note" id="videoStatusNote">
-              Click "Render Preview Video" below to burn your text onto the animated template via Cloudinary.
-            </div>
-          </div>
-
-          <button type="button" class="btn-demo" onclick="renderCloudVideo(false)">
-            ▶ Render Preview Video (With Watermark)
-          </button>
-
-          <div class="lock-notice" id="lockNotice">
-            Clean HD Card (no watermark) and Clean HD MP4 Video unlock immediately after <strong>Pay &amp; Order Now</strong>.
-          </div>
-
-          <div class="unlocked-box" id="unlockedDownloads">
-            <h4>Payment Successful! Download your clean HD files:</h4>
-            <div class="modal-footer-btns" style="margin-top:0;">
-              <button class="btn-success" onclick="saveCardImage()">Download HD Card (PNG)</button>
-              <a class="btn-primary" id="btnDownloadCleanVideo" href="#" target="_blank" style="text-align:center; text-decoration:none;">Download Clean HD MP4</a>
-            </div>
+          <div style="text-align:center; margin-top:10px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+            <button class="btn-secondary" onclick="openLiveStageFromBuilder()">Preview Fullscreen + Royal Door</button>
           </div>
         </div>
 
-        <!-- RIGHT COLUMN: Editor Controls & Form -->
+        <!-- Right: Form -->
         <div>
-          <!-- Visual PNG Picker (Auto-loaded png1 to png31) -->
-          <div class="png-picker-box">
-            <label style="display:block; font-size:0.8rem; color:var(--gold-bright); font-weight:600; margin-bottom:4px;">
-              Add Royal PNG Elements (Click to add, then drag anywhere on card):
-            </label>
-            <div class="png-grid" id="pngPickerGrid"></div>
-          </div>
-
-          <!-- Upload Photo (Draggable) -->
           <div class="form-row">
             <div class="form-group">
-              <label>Upload Couple / Portrait Photo (Draggable)</label>
-              <input type="file" id="inputUserPhoto" accept="image/*" onchange="handlePhotoUpload(event)" />
+              <label>Religion / Theme</label>
+              <select id="inReligion" onchange="autoPickVideoForReligion()">
+                <option value="hindu">Hindu</option>
+                <option value="muslim">Muslim</option>
+                <option value="sikh">Sikh</option>
+                <option value="christian">Christian</option>
+                <option value="jain">Jain</option>
+              </select>
             </div>
             <div class="form-group">
-              <label>Select Animated Video Template</label>
-              <select id="inputVideoTemplate" onchange="if(document.getElementById('videoPreviewWrap').style.display==='block') renderCloudVideo(false)"></select>
+              <label>Occasion</label>
+              <input id="inOcc" value="Wedding Invitation" oninput="syncPreview()" />
             </div>
           </div>
 
           <div class="form-row">
             <div class="form-group">
-              <label>Occasion Title</label>
-              <input type="text" id="inputOccasion" value="Wedding Invitation" oninput="updatePreview()" />
+              <label>Background Video (Auto-Selected / Changeable)</label>
+              <select id="inBgVideo" onchange="updateMiniVideos()"></select>
             </div>
             <div class="form-group">
-              <label>Top Blessing / Header</label>
-              <input type="text" id="inputBlessing" value="✦ Shri Ganeshaya Namah ✦" oninput="updatePreview()" />
+              <label>Falling Flower Overlay Video</label>
+              <select id="inFlowerVideo" onchange="updateMiniVideos()"></select>
             </div>
           </div>
 
           <div class="form-group">
+            <label>Top Blessing</label>
+            <input id="inBlessing" value="✦ SHRI GANESHAYA NAMAH ✦" oninput="syncPreview()" />
+          </div>
+
+          <div class="form-group">
             <label>Couple / Host Names</label>
-            <input type="text" id="inputNames" value="Aarav & Ananya" oninput="updatePreview()" />
+            <input id="inNames" value="Aarav & Ananya" oninput="syncPreview()" />
           </div>
 
           <div class="form-row">
             <div class="form-group">
               <label>Date &amp; Time</label>
-              <input type="text" id="inputDate" value="25 November 2026 | 7:00 PM" oninput="updatePreview()" />
+              <input id="inDate" value="25 November 2026 • 7:00 PM" oninput="syncPreview()" />
             </div>
             <div class="form-group">
-              <label>Your Mobile Number (Razorpay)</label>
-              <input type="tel" id="inputPhone" placeholder="10-digit number" maxlength="10" />
+              <label>Phone (Razorpay)</label>
+              <input id="inPhone" maxlength="10" placeholder="10-digit number" />
             </div>
           </div>
 
           <div class="form-group">
             <label>Venue / Address</label>
-            <input type="text" id="inputVenue" value="Royal Palace Garden, Indore" oninput="updatePreview()" />
+            <input id="inVenue" value="Royal Palace Garden, Indore" oninput="syncPreview()" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Google Maps Link (Optional)</label>
+              <input id="inMap" placeholder="https://maps.google.com/..." />
+            </div>
+            <div class="form-group">
+              <label>Sub-Events (Optional)</label>
+              <input id="inEvents" placeholder="Haldi: 23 Nov | Wedding: 25 Nov" oninput="syncPreview()" />
+            </div>
           </div>
 
           <div class="form-group">
-            <label>Sub-Events (Optional)</label>
-            <input type="text" id="inputEvents" placeholder="Haldi: 23 Nov | Sangeet: 24 Nov | Wedding: 25 Nov" oninput="updatePreview()" />
+            <label>Message</label>
+            <textarea id="inMsg" rows="2" oninput="syncPreview()">Your gracious presence will make our celebration complete.</textarea>
           </div>
 
-          <div class="form-group">
-            <label>Invitation Message</label>
-            <textarea id="inputMessage" rows="2" oninput="updatePreview()">Your gracious presence will make our celebration complete.</textarea>
-          </div>
-
-          <!-- Video Text Timing Controls (Auto-timed on Cloudinary MP4) -->
-          <div class="timing-box">
-            <label style="font-size:0.8rem; color:var(--gold-bright); font-weight:700;">Video Text Timing (Seconds on Animated Template)</label>
-            <div class="timing-row">
-              <span>1. Occasion:</span>
-              <input type="number" id="t1Start" value="1" min="0" max="55" title="Start sec" />
-              <input type="number" id="t1End" value="5" min="1" max="60" title="End sec" />
-            </div>
-            <div class="timing-row">
-              <span>2. Names:</span>
-              <input type="number" id="t2Start" value="5" min="0" max="55" title="Start sec" />
-              <input type="number" id="t2End" value="11" min="1" max="60" title="End sec" />
-            </div>
-            <div class="timing-row">
-              <span>3. Date &amp; Venue:</span>
-              <input type="number" id="t3Start" value="11" min="0" max="55" title="Start sec" />
-              <input type="number" id="t3End" value="18" min="1" max="60" title="End sec" />
-            </div>
-          </div>
-
-          <!-- Coupon -->
           <div class="coupon-box">
-            <label style="color:#6ee7b7; font-size:0.82rem; font-weight:700;">Discount Coupon (Use: Royal2027 for 40% OFF)</label>
-            <div class="coupon-row">
-              <input type="text" id="inputCoupon" placeholder="Enter Royal2027" style="text-transform:uppercase;" />
-              <button type="button" class="btn-success" style="padding:8px 14px;" onclick="applyCoupon()">Apply</button>
+            <label style="color:#6ee7b7; font-size:0.8rem; font-weight:700;">Coupon Code (Royal2027 = 40% OFF)</label>
+            <div style="display:flex; gap:8px; margin-top:5px;">
+              <input id="inCoupon" placeholder="ROYAL2027" style="text-transform:uppercase;" />
+              <button type="button" class="btn-success" onclick="applyCoupon()">Apply</button>
             </div>
-            <div class="coupon-msg" id="couponMsg"></div>
+            <div id="couponMsg" style="font-size:0.78rem; margin-top:4px;"></div>
           </div>
 
-          <div class="modal-footer-btns">
-            <button class="btn-primary" id="payNowBtn" onclick="payWithRazorpay()">Pay &amp; Order Now</button>
-            <button class="btn-secondary" onclick="orderOnWhatsApp()">Order on WhatsApp</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <button class="btn-primary" id="payBtn" style="flex:1;" onclick="payRazorpay()">Pay &amp; Unlock Link</button>
+            <button class="btn-secondary" style="flex:1;" onclick="orderVideoWhatsApp()">Video + Song on WhatsApp</button>
+          </div>
+
+          <div class="unlocked-box" id="unlockedBox">
+            <div style="color:#6ee7b7; font-weight:700; font-size:0.86rem; margin-bottom:6px;">Payment Done! Your Live Invite Link:</div>
+            <div style="display:flex; gap:6px;">
+              <input id="shareLinkOut" readonly style="font-size:0.76rem;" />
+              <button class="btn-success" onclick="copyShareLink()">Copy</button>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- LEGAL MODAL -->
-  <div class="modal-overlay" id="legalModal">
-    <div class="modal" style="max-width:650px;">
-      <div class="modal-header">
-        <h3 id="legalModalTitle">Policy</h3>
-        <button class="close-btn" onclick="document.getElementById('legalModal').classList.remove('open')">&times;</button>
+  <!-- FULLSCREEN LIVE INVITATION + 3D ROYAL DOOR -->
+  <div id="inviteStage">
+    <div class="invite-inner">
+      <video id="stageBgVideo" class="bg-video" autoplay muted loop playsinline></video>
+      <video id="stageFlowerVideo" class="flower-video" autoplay muted loop playsinline></video>
+      <div class="shade-overlay"></div>
+
+      <!-- Floral corner overlays (blend screen hides black background) -->
+      <img id="stageFloralTL" class="floral-corner floral-tl" alt="" />
+      <img id="stageFloralTR" class="floral-corner floral-tr" alt="" />
+
+      <div class="invite-card-content">
+        <div class="inv-blessing" id="stBlessing"></div>
+        <div class="inv-occ" id="stOcc"></div>
+        <div class="inv-names" id="stNames"></div>
+        <div class="inv-divider"></div>
+        <div class="inv-detail" id="stDate"></div>
+        <div class="inv-detail" id="stVenue"></div>
+        <div class="inv-events" id="stEvents"></div>
+        <div class="inv-msg" id="stMsg"></div>
+
+        <div class="inv-actions">
+          <button class="btn-success" id="btnRsvp" onclick="triggerPetalShower()">Yes, I'll Attend (RSVP)</button>
+          <a class="btn-secondary" id="stMapBtn" href="#" target="_blank" style="display:none;">Open Map</a>
+          <button class="btn-secondary" id="btnCloseStage" onclick="closeStage()">Close Preview</button>
+        </div>
       </div>
-      <div class="legal-modal-content" id="legalModalBody"></div>
+
+      <!-- 3D ROYAL DOOR -->
+      <div class="door-overlay" id="royalDoor" onclick="openRoyalDoor()">
+        <div class="door-panel door-left"></div>
+        <div class="door-panel door-right"></div>
+        <div class="door-center-seal">
+          <div class="seal-circle">
+            <span style="font-size:1.3rem; font-weight:800;">SR</span>
+            <span style="font-size:0.62rem; letter-spacing:1.4px; margin-top:2px;">TAP TO OPEN</span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
   <script>
-    // =========================================================================
-    // 1. CLOUDINARY & BUSINESS CONFIG
-    // =========================================================================
-    const SITE_CONFIG = {
-      whatsappNumber: "919399657405",
-      contactEmail: "support@srroyal.in",
-      razorpayKeyId: "rzp_live_UIcxRK2VppUHQx",
-      cloudinaryCloudName: "eh5cnzmk"
+    const CONFIG = {
+      cloudName: "eh5cnzmk",
+      videoFolder: "videos",
+      imageFolder: "images",
+      whatsapp: "919399657405",
+      razorpayKey: "rzp_live_UIcxRK2VppUHQx"
     };
 
-    const CLOUDINARY_FOLDERS = {
-      images: "images",   // png1.png to png31.png
-      videos: "videos"    // vid-1.mp4 to vid-19.mp4 & hindu-1.mp4 to hindu-5.mp4
-    };
+    // आपके Cloudinary वीडियो (फ़ूल गिरने वाला vid-16/17/19 डिफ़ॉल्ट ओवरले में)
+    const HINDU_VIDEOS = Array.from({ length: 5 }, (_, i) => `hindu-${i + 1}.mp4`);
+    const NORMAL_VIDEOS = Array.from({ length: 19 }, (_, i) => `vid-${i + 1}.mp4`);
+    const FLOWER_OVERLAY_VIDEOS = ["vid-16.mp4", "vid-17.mp4", "vid-19.mp4", "vid-18.mp4"];
 
-    const DECORATIVE_PNGS = Array.from({ length: 31 }, (_, i) => `png${i + 1}.png`);
-    const NORMAL_VIDEOS = Array.from({ length: 19 }, (_, i) => ({ file: `vid-${i + 1}.mp4`, label: `Royal Animated Template #${i + 1}` }));
-    const HINDU_VIDEOS = Array.from({ length: 5 }, (_, i) => ({ file: `hindu-${i + 1}.mp4`, label: `Hindu Special Template #${i + 1}` }));
-    const ALL_VIDEO_TEMPLATES = [...HINDU_VIDEOS, ...NORMAL_VIDEOS];
+    // Black-BG floral images (Cloudinary पर अपलोड नाम अलग हो तो यहाँ बदल दें)
+    const FLORAL_CORNER_URL = `https://res.cloudinary.com/${CONFIG.cloudName}/image/upload/f_auto,q_auto/${CONFIG.imageFolder}/png1.png`;
 
+    // Edit prices here anytime
     const TEMPLATES = [
-      { id: 1, religion: "hindu",     category: "wedding",     title: "Royal Rajwada Wedding",     priceCard: 199, priceVideo: 399, priceCombo: 499, bg: "linear-gradient(145deg, #520c21, #1c050c)", defaultVid: "hindu-1.mp4", blessing: "✦ Shri Ganeshaya Namah ✦" },
-      { id: 2, religion: "hindu",     category: "wedding",     title: "Golden Mandap Invite",      priceCard: 199, priceVideo: 349, priceCombo: 449, bg: "linear-gradient(145deg, #42210b, #170a03)", defaultVid: "hindu-2.mp4", blessing: "✦ Shri Ganeshaya Namah ✦" },
-      { id: 3, religion: "muslim",    category: "wedding",     title: "Emerald Royal Nikah",       priceCard: 199, priceVideo: 399, priceCombo: 499, bg: "linear-gradient(145deg, #0b3b2c, #041711)", defaultVid: "vid-1.mp4",   blessing: "✦ Bismillah-ir-Rahman-ir-Rahim ✦" },
-      { id: 4, religion: "sikh",      category: "wedding",     title: "Anand Karaj Royal Blue",    priceCard: 199, priceVideo: 399, priceCombo: 499, bg: "linear-gradient(145deg, #122452, #070e24)", defaultVid: "vid-2.mp4",   blessing: "✦ Ik Onkar Satnam Waheguru ✦" },
-      { id: 5, religion: "christian", category: "wedding",     title: "Classic Ivory & Gold",      priceCard: 199, priceVideo: 399, priceCombo: 499, bg: "linear-gradient(145deg, #3b3224, #17130d)", defaultVid: "vid-3.mp4",   blessing: "✦ With the Blessings of Almighty ✦" },
-      { id: 6, religion: "jain",      category: "wedding",     title: "Jain Swarna Vivah",         priceCard: 199, priceVideo: 399, priceCombo: 499, bg: "linear-gradient(145deg, #4d1919, #1c0808)", defaultVid: "vid-4.mp4",   blessing: "✦ Namo Arihantanam ✦" },
-      { id: 7, religion: "hindu",     category: "engagement",  title: "Royal Ring Ceremony",       priceCard: 149, priceVideo: 299, priceCombo: 369, bg: "linear-gradient(145deg, #1e1847, #0b081f)", defaultVid: "vid-5.mp4",   blessing: "✦ Shri Ganeshaya Namah ✦" },
-      { id: 8, religion: "hindu",     category: "haldi",       title: "Marigold Haldi & Mehndi",   priceCard: 149, priceVideo: 299, priceCombo: 369, bg: "linear-gradient(145deg, #5c4308, #241902)", defaultVid: "vid-6.mp4",   blessing: "✦ Shubh Haldi ✦" },
-      { id: 9, religion: "hindu",     category: "reception",   title: "Grand Royal Reception",     priceCard: 179, priceVideo: 349, priceCombo: 429, bg: "linear-gradient(145deg, #311142, #12051a)", defaultVid: "vid-7.mp4",   blessing: "✦ Warm Welcome ✦" },
-      { id: 10, religion: "hindu",    category: "birthday",    title: "Golden Birthday Bash",      priceCard: 129, priceVideo: 249, priceCombo: 299, bg: "linear-gradient(145deg, #133634, #071716)", defaultVid: "vid-8.mp4",   blessing: "✦ Happy Birthday ✦" },
-      { id: 11, religion: "hindu",    category: "anniversary", title: "Silver & Gold Anniversary", priceCard: 149, priceVideo: 299, priceCombo: 369, bg: "linear-gradient(145deg, #4d1227, #1c050d)", defaultVid: "vid-9.mp4",   blessing: "✦ Celebrating Years of Love ✦" }
+      { id: 1, religion: "hindu",     title: "Royal Rajwada Invite",  price: 99,  blessing: "✦ SHRI GANESHAYA NAMAH ✦", bg: "linear-gradient(145deg,#4f0c22,#1a040c)" },
+      { id: 2, religion: "hindu",     title: "Golden Lotus & Door",   price: 99,  blessing: "✦ SHUBH VIVAH ✦",          bg: "linear-gradient(145deg,#4a280a,#190b02)" },
+      { id: 3, religion: "muslim",    title: "Emerald Royal Nikah",   price: 99,  blessing: "✦ BISMILLAH-IR-RAHMAN ✦",  bg: "linear-gradient(145deg,#0b3b2c,#041711)" },
+      { id: 4, religion: "sikh",      title: "Anand Karaj Royal",     price: 99,  blessing: "✦ IK ONKAR SATNAM ✦",      bg: "linear-gradient(145deg,#122452,#070e24)" },
+      { id: 5, religion: "christian", title: "Classic Ivory & Gold",  price: 99,  blessing: "✦ WITH GOD'S BLESSINGS ✦", bg: "linear-gradient(145deg,#3b3224,#17130d)" },
+      { id: 6, religion: "jain",      title: "Jain Swarna Vivah",     price: 79,  blessing: "✦ NAMO ARIHANTANAM ✦",     bg: "linear-gradient(145deg,#4d1919,#1c0808)" }
     ];
 
-    let currentMode = "card";
-    let currentReligionFilter = "all";
-    let currentOccasionFilter = "all";
-    let activeTemplate = TEMPLATES[0];
-    let isPaidCurrentOrder = false;
-    let appliedDiscountPct = 0;
-    let selectedDraggable = null;
+    let activeFilter = "all", activeTpl = TEMPLATES[0], discountPct = 0, isSharedMode = false;
 
-    function getPngUrl(filename) {
-      return `https://res.cloudinary.com/${SITE_CONFIG.cloudinaryCloudName}/image/upload/f_auto,q_auto/${CLOUDINARY_FOLDERS.images}/${filename}`;
+    function videoUrl(file) {
+      return `https://res.cloudinary.com/${CONFIG.cloudName}/video/upload/q_auto/${CONFIG.videoFolder}/${file}`;
     }
 
-    // =========================================================================
-    // 2. CLOUDINARY SERVER-SIDE VIDEO TEXT OVERLAY ENGINE (REAL MP4)
-    // =========================================================================
-    function encodeCloudText(str) {
-      return encodeURIComponent(str.trim())
-        .replace(/%2C/g, "%252C")
-        .replace(/%2F/g, "%252F")
-        .replace(/%3F/g, "%253F")
-        .replace(/%23/g, "%2523");
+    function populateDropdowns() {
+      const bgSel = document.getElementById("inBgVideo");
+      const allBg = [...HINDU_VIDEOS, ...NORMAL_VIDEOS];
+      bgSel.innerHTML = allBg.map(v => `<option value="${v}">${v}</option>`).join("");
+
+      const flSel = document.getElementById("inFlowerVideo");
+      flSel.innerHTML = FLOWER_OVERLAY_VIDEOS.map(v => `<option value="${v}">${v} (Flower Overlay)</option>`).join("");
     }
 
-    function buildCloudinaryVideoUrl(isCleanPaid = false) {
-      const cloud = SITE_CONFIG.cloudinaryCloudName;
-      const vidFile = document.getElementById("inputVideoTemplate").value || "vid-1.mp4";
-      const occ = encodeCloudText(document.getElementById("inputOccasion").value || "Wedding Invitation");
-      const names = encodeCloudText(document.getElementById("inputNames").value || "Aarav & Ananya");
-      const dateVenue = encodeCloudText(
-        (document.getElementById("inputDate").value || "25 Nov 2026") + " - " + (document.getElementById("inputVenue").value || "Indore")
-      );
-
-      const t1s = document.getElementById("t1Start").value || 1;
-      const t1e = document.getElementById("t1End").value || 5;
-      const t2s = document.getElementById("t2Start").value || 5;
-      const t2e = document.getElementById("t2End").value || 11;
-      const t3s = document.getElementById("t3Start").value || 11;
-      const t3e = document.getElementById("t3End").value || 18;
-
-      const layers = [
-        `l_text:Georgia_44_bold:${occ},co_rgb:f7df8a,g_center,y_-20,so_${t1s},eo_${t1e}`,
-        `l_text:Georgia_56_bold:${names},co_rgb:ffffff,g_center,y_0,so_${t2s},eo_${t2e}`,
-        `l_text:Arial_30_bold:${dateVenue},co_rgb:f7df8a,g_center,y_40,so_${t3s},eo_${t3e}`
-      ];
-
-      if (!isCleanPaid) {
-        layers.push(`l_text:Arial_46_bold:SR%20ROYAL%20PREVIEW,co_rgb:ffffff,o_45,a_-25,g_center`);
-      } else {
-        layers.push(`fl_attachment:SR-Royal-Invite`);
-      }
-
-      return `https://res.cloudinary.com/${cloud}/video/upload/${layers.join("/")}/${CLOUDINARY_FOLDERS.videos}/${vidFile}`;
-    }
-
-    function renderCloudVideo(isCleanPaid = false) {
-      switchEditorTab("video");
-      const videoEl = document.getElementById("cloudVideoPlayer");
-      const statusEl = document.getElementById("videoStatusNote");
-      const url = buildCloudinaryVideoUrl(isCleanPaid);
-
-      statusEl.textContent = "Loading your custom-timed MP4 from Cloudinary server...";
-      videoEl.src = url;
-      videoEl.load();
-      videoEl.oncanplay = () => {
-        statusEl.textContent = isCleanPaid
-          ? "Clean HD MP4 ready! You can also click Download Clean HD MP4 below."
-          : "Preview ready! Adjust timing seconds on the right if needed, or pay to remove watermark.";
-        videoEl.play().catch(() => {});
-      };
-      videoEl.onerror = () => {
-        statusEl.textContent = "Could not load this video file. Make sure the selected filename exists in your Cloudinary 'videos' folder.";
-      };
-    }
-
-    // =========================================================================
-    // 3. MINI EDITING STUDIO: DRAG, DROP & RESIZE PNGs / PHOTO
-    // =========================================================================
-    function populateAssets() {
-      const pngGrid = document.getElementById("pngPickerGrid");
-      pngGrid.innerHTML = DECORATIVE_PNGS.map(file => `
-        <button type="button" class="png-thumb-btn" title="Click to add ${file}" onclick="addDraggableItem('${getPngUrl(file)}', false)">
-          <img src="${getPngUrl(file)}" alt="${file}" loading="lazy" />
-        </button>
-      `).join("");
-
-      const vidSel = document.getElementById("inputVideoTemplate");
-      vidSel.innerHTML = ALL_VIDEO_TEMPLATES.map(v => `<option value="${v.file}">${v.label} (${v.file})</option>`).join("");
-    }
-
-    function addDraggableItem(src, isPhoto = false) {
-      switchEditorTab("card");
-      const card = document.getElementById("cardPreview");
-      const item = document.createElement("div");
-      item.className = "draggable-item" + (isPhoto ? " is-photo" : "");
-      item.style.width = isPhoto ? "120px" : "90px";
-      item.style.height = isPhoto ? "120px" : "90px";
-      item.style.left = "50%";
-      item.style.top = isPhoto ? "24%" : "14%";
-      item.style.transform = "translate(-50%, -50%)";
-
-      item.innerHTML = `
-        <img src="${src}" crossorigin="anonymous" alt="Sticker" />
-        <button type="button" class="drag-delete-btn" onclick="this.parentElement.remove(); hideToolbar();">&times;</button>
-      `;
-
-      enableDragging(item, card);
-      card.appendChild(item);
-      selectDraggable(item);
-    }
-
-    function enableDragging(el, container) {
-      let startX, startY, origLeft, origTop;
-
-      const onDown = (e) => {
-        if (e.target.classList.contains("drag-delete-btn")) return;
-        e.stopPropagation();
-        selectDraggable(el);
-        const pt = e.touches ? e.touches[0] : e;
-        const rect = el.getBoundingClientRect();
-        const cRect = container.getBoundingClientRect();
-        el.style.transform = "none";
-        origLeft = rect.left - cRect.left;
-        origTop = rect.top - cRect.top;
-        el.style.left = origLeft + "px";
-        el.style.top = origTop + "px";
-        startX = pt.clientX;
-        startY = pt.clientY;
-
-        const onMove = (ev) => {
-          const m = ev.touches ? ev.touches[0] : ev;
-          el.style.left = (origLeft + m.clientX - startX) + "px";
-          el.style.top = (origTop + m.clientY - startY) + "px";
-        };
-        const onUp = () => {
-          window.removeEventListener("mousemove", onMove);
-          window.removeEventListener("mouseup", onUp);
-          window.removeEventListener("touchmove", onMove);
-          window.removeEventListener("touchend", onUp);
-        };
-        window.addEventListener("mousemove", onMove);
-        window.addEventListener("mouseup", onUp);
-        window.addEventListener("touchmove", onMove, { passive: false });
-        window.addEventListener("touchend", onUp);
-      };
-
-      el.addEventListener("mousedown", onDown);
-      el.addEventListener("touchstart", onDown, { passive: true });
-    }
-
-    function selectDraggable(el) {
-      document.querySelectorAll(".draggable-item").forEach(i => i.classList.remove("selected"));
-      selectedDraggable = el;
-      el.classList.add("selected");
-      document.getElementById("elemSizeSlider").value = parseInt(el.style.width, 10) || 90;
-      document.getElementById("elementToolbar").classList.add("show");
-    }
-
-    function deselectAllDraggables(e) {
-      if (e.target.id === "cardPreview") {
-        document.querySelectorAll(".draggable-item").forEach(i => i.classList.remove("selected"));
-        hideToolbar();
-      }
-    }
-
-    function hideToolbar() {
-      selectedDraggable = null;
-      document.getElementById("elementToolbar").classList.remove("show");
-    }
-
-    function resizeSelectedElement(val) {
-      if (!selectedDraggable) return;
-      selectedDraggable.style.width = val + "px";
-      selectedDraggable.style.height = val + "px";
-    }
-
-    function deleteSelectedElement() {
-      if (selectedDraggable) {
-        selectedDraggable.remove();
-        hideToolbar();
-      }
-    }
-
-    function handlePhotoUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => addDraggableItem(e.target.result, true);
-      reader.readAsDataURL(file);
-    }
-
-    // =========================================================================
-    // 4. UI, PRICING, COUPON & RAZORPAY
-    // =========================================================================
-    function switchEditorTab(tab) {
-      const isCard = tab === "card";
-      document.getElementById("cardEditorWrap").style.display = isCard ? "block" : "none";
-      document.getElementById("videoPreviewWrap").style.display = isCard ? "none" : "block";
-      document.getElementById("tabCardBtn").classList.toggle("active", isCard);
-      document.getElementById("tabVideoBtn").classList.toggle("active", !isCard);
-    }
-
-    function switchMode(mode) {
-      currentMode = mode;
-      document.getElementById("modeCardBtn").classList.toggle("active", mode === "card");
-      document.getElementById("modeVideoBtn").classList.toggle("active", mode === "video");
-      document.getElementById("modeComboBtn").classList.toggle("active", mode === "combo");
-      renderTemplates();
-    }
-
-    function filterReligion(rel, btn) {
-      currentReligionFilter = rel;
-      document.querySelectorAll("#religionFilterBar .filter-btn").forEach(b => b.classList.remove("active"));
+    function setReligion(rel, btn) {
+      activeFilter = rel;
+      document.querySelectorAll("#religionFilters .filter-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      renderTemplates();
+      renderGrid();
     }
 
-    function filterOccasion(occ, btn) {
-      currentOccasionFilter = occ;
-      document.querySelectorAll("#occasionFilterBar .filter-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderTemplates();
-    }
-
-    function getBasePrice(t) { return currentMode === "video" ? t.priceVideo : currentMode === "combo" ? t.priceCombo : t.priceCard; }
-    function getFinalPrice() { const b = getBasePrice(activeTemplate); return appliedDiscountPct > 0 ? Math.round(b * (1 - appliedDiscountPct / 100)) : b; }
-
-    function renderTemplates() {
-      const grid = document.getElementById("templateGrid");
-      const list = TEMPLATES.filter(t => (currentReligionFilter === "all" || t.religion === currentReligionFilter) && (currentOccasionFilter === "all" || t.category === currentOccasionFilter));
-
-      grid.innerHTML = list.map(t => {
-        const price = getBasePrice(t);
-        const totalSep = t.priceCard + t.priceVideo;
-        const badgeText = currentMode === "video" ? "Animated MP4" : currentMode === "combo" ? "Royal Combo" : "Digital Card";
-        const strikeHtml = currentMode === "combo" ? `<span class="price-strike">₹${totalSep}</span>` : "";
-
-        return `
-          <div class="card">
-            <div class="card-thumb" style="background:${t.bg}">
-              <div class="card-badge">${badgeText}</div>
-              <h3>${t.title}</h3>
-              <div class="royal-flourish"></div>
-              <span style="text-transform:capitalize;">${t.category}</span>
-            </div>
-            <div class="card-body">
-              <div class="price-wrap">${strikeHtml}<div class="price">₹${price}</div></div>
-              <button class="btn-primary" onclick="openModal(${t.id})">Customize</button>
-            </div>
+    function renderGrid() {
+      const list = TEMPLATES.filter(t => activeFilter === "all" || t.religion === activeFilter);
+      document.getElementById("templateGrid").innerHTML = list.map(t => `
+        <div class="card">
+          <div class="card-thumb" style="background:${t.bg};">
+            <h3>${t.title}</h3>
+            <small style="color:var(--text-secondary); margin-top:6px;">3D Royal Door + Flower Video</small>
           </div>
-        `;
-      }).join("");
+          <div class="card-body">
+            <div class="price">₹${t.price}</div>
+            <button class="btn-primary" onclick="openBuilder(${t.id})">Customize Link</button>
+          </div>
+        </div>
+      `).join("");
     }
 
-    function openModal(id) {
-      activeTemplate = TEMPLATES.find(t => t.id === id) || TEMPLATES[0];
-      appliedDiscountPct = 0;
-      document.getElementById("inputCoupon").value = "";
-      document.getElementById("couponMsg").textContent = "";
-      document.getElementById("modalTitle").textContent = `${activeTemplate.title} — ₹${getBasePrice(activeTemplate)}`;
-      document.getElementById("cardPreview").style.background = activeTemplate.bg;
-      document.getElementById("inputBlessing").value = activeTemplate.blessing;
-      document.getElementById("inputVideoTemplate").value = activeTemplate.defaultVid;
-
-      setPaymentUnlockState(false);
-      updatePayButtonLabel();
-      updatePreview();
-      switchEditorTab(currentMode === "video" ? "video" : "card");
-      document.getElementById("customizeModal").classList.add("open");
-    }
-
-    function closeModal() {
-      document.getElementById("cloudVideoPlayer").pause();
-      document.getElementById("customizeModal").classList.remove("open");
-    }
-
-    function updatePreview() {
-      document.getElementById("prevTopSymbol").textContent = document.getElementById("inputBlessing").value;
-      document.getElementById("prevOccasion").textContent = document.getElementById("inputOccasion").value;
-      document.getElementById("prevNames").textContent = document.getElementById("inputNames").value;
-      document.getElementById("prevDate").textContent = document.getElementById("inputDate").value;
-      document.getElementById("prevVenue").textContent = document.getElementById("inputVenue").value;
-      document.getElementById("prevMessage").textContent = document.getElementById("inputMessage").value;
-
-      const ev = document.getElementById("inputEvents").value.trim();
-      const evEl = document.getElementById("prevEvents");
-      evEl.textContent = ev;
-      evEl.style.display = ev ? "block" : "none";
-    }
-
-    function updatePayButtonLabel() {
-      const finalAmt = getFinalPrice();
-      const baseAmt = getBasePrice(activeTemplate);
-      document.getElementById("payNowBtn").textContent = appliedDiscountPct > 0
-        ? `Pay ₹${finalAmt} (40% OFF from ₹${baseAmt})`
-        : `Pay ₹${finalAmt} & Order Now`;
-    }
+    function finalPrice() { return discountPct ? Math.round(activeTpl.price * (1 - discountPct / 100)) : activeTpl.price; }
+    function updatePayBtn() { document.getElementById("payBtn").textContent = `Pay ₹${finalPrice()} & Unlock Link`; }
 
     function applyCoupon() {
-      const code = document.getElementById("inputCoupon").value.trim().toUpperCase();
-      const msgEl = document.getElementById("couponMsg");
+      const code = document.getElementById("inCoupon").value.trim().toUpperCase();
+      const msg = document.getElementById("couponMsg");
       if (code === "ROYAL2027") {
-        appliedDiscountPct = 40;
-        msgEl.style.color = "#6ee7b7";
-        msgEl.textContent = `Royal2027 applied! Final price: ₹${getFinalPrice()} (40% OFF).`;
+        discountPct = 40; msg.style.color = "#6ee7b7"; msg.textContent = `Royal2027 applied! Final price: ₹${finalPrice()}`;
       } else {
-        appliedDiscountPct = 0;
-        msgEl.style.color = "#f87171";
-        msgEl.textContent = "Invalid coupon. Use 'Royal2027' for 40% OFF.";
+        discountPct = 0; msg.style.color = "#f87171"; msg.textContent = "Invalid coupon. Use Royal2027 for 40% OFF.";
       }
-      updatePayButtonLabel();
+      updatePayBtn();
     }
 
-    function setPaymentUnlockState(unlocked) {
-      isPaidCurrentOrder = unlocked;
-      document.getElementById("lockNotice").style.display = unlocked ? "none" : "block";
-      document.getElementById("unlockedDownloads").classList.toggle("show", unlocked);
-      document.getElementById("previewWatermarkOverlay").style.display = unlocked ? "none" : "flex";
-      if (unlocked) {
-        document.getElementById("btnDownloadCleanVideo").href = buildCloudinaryVideoUrl(true);
+    function autoPickVideoForReligion() {
+      const rel = document.getElementById("inReligion").value;
+      const pool = rel === "hindu" ? HINDU_VIDEOS : NORMAL_VIDEOS;
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      document.getElementById("inBgVideo").value = chosen;
+      updateMiniVideos();
+    }
+
+    function updateMiniVideos() {
+      const bg = document.getElementById("miniBgVideo");
+      const fl = document.getElementById("miniFlowerVideo");
+      bg.src = videoUrl(document.getElementById("inBgVideo").value);
+      fl.src = videoUrl(document.getElementById("inFlowerVideo").value);
+      bg.play().catch(() => {});
+      fl.play().catch(() => {});
+    }
+
+    function openBuilder(id) {
+      activeTpl = TEMPLATES.find(t => t.id === id) || TEMPLATES[0];
+      discountPct = 0;
+      document.getElementById("inCoupon").value = "";
+      document.getElementById("couponMsg").textContent = "";
+      document.getElementById("unlockedBox").classList.remove("show");
+      document.getElementById("modalTitle").textContent = `${activeTpl.title} (₹${activeTpl.price})`;
+      document.getElementById("inReligion").value = activeTpl.religion;
+      document.getElementById("inBlessing").value = activeTpl.blessing;
+      document.getElementById("miniPreviewBox").style.background = activeTpl.bg;
+
+      autoPickVideoForReligion();
+      syncPreview();
+      updatePayBtn();
+      document.getElementById("builderModal").classList.add("open");
+    }
+
+    function closeBuilder() {
+      document.getElementById("miniBgVideo").pause();
+      document.getElementById("miniFlowerVideo").pause();
+      document.getElementById("builderModal").classList.remove("open");
+    }
+
+    function syncPreview() {
+      document.getElementById("mpBlessing").textContent = document.getElementById("inBlessing").value;
+      document.getElementById("mpOcc").textContent = document.getElementById("inOcc").value;
+      document.getElementById("mpNames").textContent = document.getElementById("inNames").value;
+      document.getElementById("mpDate").textContent = document.getElementById("inDate").value;
+      document.getElementById("mpVenue").textContent = document.getElementById("inVenue").value;
+      document.getElementById("mpMsg").textContent = document.getElementById("inMsg").value;
+      const ev = document.getElementById("inEvents").value.trim();
+      const evEl = document.getElementById("mpEvents");
+      evEl.textContent = ev; evEl.style.display = ev ? "block" : "none";
+    }
+
+    function gatherPayload() {
+      return {
+        blessing: document.getElementById("inBlessing").value.trim(),
+        occ: document.getElementById("inOcc").value.trim(),
+        names: document.getElementById("inNames").value.trim(),
+        date: document.getElementById("inDate").value.trim(),
+        venue: document.getElementById("inVenue").value.trim(),
+        events: document.getElementById("inEvents").value.trim(),
+        msg: document.getElementById("inMsg").value.trim(),
+        map: document.getElementById("inMap").value.trim(),
+        bgVid: document.getElementById("inBgVideo").value,
+        flVid: document.getElementById("inFlowerVideo").value
+      };
+    }
+
+    function showStageWithData(d, isShared = false) {
+      isSharedMode = isShared;
+      document.getElementById("stBlessing").textContent = d.blessing || "";
+      document.getElementById("stOcc").textContent = d.occ || "";
+      document.getElementById("stNames").textContent = d.names || "";
+      document.getElementById("stDate").textContent = d.date || "";
+      document.getElementById("stVenue").textContent = d.venue || "";
+      document.getElementById("stMsg").textContent = d.msg || "";
+
+      const ev = document.getElementById("stEvents");
+      ev.textContent = d.events || ""; ev.style.display = d.events ? "block" : "none";
+
+      const mb = document.getElementById("stMapBtn");
+      if (d.map) { mb.href = d.map; mb.style.display = "inline-block"; } else { mb.style.display = "none"; }
+
+      document.getElementById("btnCloseStage").style.display = isShared ? "none" : "inline-block";
+
+      const bg = document.getElementById("stageBgVideo");
+      const fl = document.getElementById("stageFlowerVideo");
+      bg.src = videoUrl(d.bgVid || "vid-1.mp4");
+      fl.src = videoUrl(d.flVid || "vid-16.mp4");
+
+      const tl = document.getElementById("stageFloralTL");
+      const tr = document.getElementById("stageFloralTR");
+      tl.src = FLORAL_CORNER_URL; tr.src = FLORAL_CORNER_URL;
+      tl.onerror = () => { tl.style.display = "none"; tr.style.display = "none"; };
+
+      document.getElementById("royalDoor").classList.remove("opened");
+      document.getElementById("inviteStage").classList.add("open");
+    }
+
+    function openLiveStageFromBuilder() {
+      showStageWithData(gatherPayload(), false);
+    }
+
+    function openRoyalDoor() {
+      const door = document.getElementById("royalDoor");
+      if (door.classList.contains("opened")) return;
+      door.classList.add("opened");
+      document.getElementById("stageBgVideo").play().catch(() => {});
+      document.getElementById("stageFlowerVideo").play().catch(() => {});
+      triggerPetalShower();
+    }
+
+    function closeStage() {
+      document.getElementById("stageBgVideo").pause();
+      document.getElementById("stageFlowerVideo").pause();
+      document.getElementById("inviteStage").classList.remove("open");
+    }
+
+    function triggerPetalShower() {
+      const flowers = ["🌸", "🌺", "🌹", "🌼", "💐", "🪷"];
+      for (let i = 0; i < 42; i++) {
+        setTimeout(() => {
+          const p = document.createElement("div");
+          p.className = "petal";
+          p.textContent = flowers[i % flowers.length];
+          p.style.left = Math.random() * 100 + "vw";
+          p.style.animationDuration = (2.8 + Math.random() * 2.4) + "s";
+          document.body.appendChild(p);
+          setTimeout(() => p.remove(), 5500);
+        }, i * 65);
       }
     }
 
-    function saveCardImage() {
-      if (!isPaidCurrentOrder) return alert("Please complete payment first.");
-      document.querySelectorAll(".draggable-item").forEach(i => i.classList.remove("selected"));
-      html2canvas(document.getElementById("cardPreview"), { scale: 2, useCORS: true }).then(canvas => {
-        const link = document.createElement("a");
-        link.download = `SR-Royal-Card-${activeTemplate.id}.png`;
-        link.href = canvas.toDataURL("image/png");
-        link.click();
-      });
+    function buildShareLink() {
+      const enc = btoa(unescape(encodeURIComponent(JSON.stringify(gatherPayload()))));
+      return `${location.origin}${location.pathname}?invite=${enc}`;
     }
 
-    function orderOnWhatsApp() {
-      const text = `*New Order (${currentMode.toUpperCase()} - ₹${getFinalPrice()})*\n• Theme: ${activeTemplate.title}\n• Video Template: ${document.getElementById("inputVideoTemplate").value}\n• Names: ${document.getElementById("inputNames").value}\n• Date: ${document.getElementById("inputDate").value}\n• Venue: ${document.getElementById("inputVenue").value}`;
-      window.open(`https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`, "_blank");
+    function copyShareLink() {
+      const el = document.getElementById("shareLinkOut");
+      el.select();
+      navigator.clipboard.writeText(el.value);
+      alert("Royal Invitation Link copied!");
     }
 
-    function payWithRazorpay() {
-      const finalAmt = getFinalPrice();
-      const phone = document.getElementById("inputPhone").value.replace(/[^0-9]/g, "");
-      const options = {
-        key: SITE_CONFIG.razorpayKeyId,
-        amount: finalAmt * 100,
+    function payRazorpay() {
+      const phone = document.getElementById("inPhone").value.replace(/\D/g, "");
+      new Razorpay({
+        key: CONFIG.razorpayKey,
+        amount: finalPrice() * 100,
         currency: "INR",
         name: "SR Royal Invitation",
-        description: `${activeTemplate.title} (${currentMode.toUpperCase()})`,
+        description: `${activeTpl.title} (Live Link)`,
         prefill: { contact: phone.length === 10 ? phone : "" },
         theme: { color: "#d4af37" },
-        handler: function (response) {
-          setPaymentUnlockState(true);
-          renderCloudVideo(true);
-          const text = `*Payment Successful!* (₹${finalAmt})\n• Payment ID: ${response.razorpay_payment_id}\n• Theme: ${activeTemplate.title}\n• Names: ${document.getElementById("inputNames").value}`;
-          window.open(`https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`, "_blank");
+        handler: res => {
+          const link = buildShareLink();
+          document.getElementById("shareLinkOut").value = link;
+          document.getElementById("unlockedBox").classList.add("show");
+          const msg = `*Link Invite Paid ₹${finalPrice()}* (${res.razorpay_payment_id})\n• ${document.getElementById("inNames").value}\n• Link: ${link}`;
+          window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
         }
-      };
-      new Razorpay(options).open();
+      }).open();
     }
 
-    function openLegalModal(type) {
-      const titles = { privacy: "Privacy Policy", terms: "Terms & Conditions", refund: "Refund & Cancellation Policy", contact: "Contact Us" };
-      const bodies = {
-        privacy: "SR Royal Invitation respects your privacy. Your event details and uploaded photos are used solely to generate your digital invitation and process Razorpay payments securely.",
-        terms: "All digital cards and videos are for personal event use. Please verify spellings, dates, and timings in the live preview before completing payment.",
-        refund: "Since all products are customized digital invitations delivered instantly after payment, orders once paid are non-refundable. For any support, message us on WhatsApp with your Payment ID.",
-        contact: `SR Royal Invitation Support\n\nWhatsApp: +91 9399657405\nEmail: ${SITE_CONFIG.contactEmail}\nHours: 10:00 AM – 8:00 PM IST`
-      };
-      document.getElementById("legalModalTitle").textContent = titles[type];
-      document.getElementById("legalModalBody").textContent = bodies[type];
-      document.getElementById("legalModal").classList.add("open");
+    function orderVideoWhatsApp() {
+      const d = gatherPayload();
+      const msg = `*Video + Custom Song Order*\n• Theme: ${activeTpl.title}\n• Names: ${d.names}\n• Date: ${d.date}\n• Venue: ${d.venue}\n• BG Video: ${d.bgVid}\n• Flower Video: ${d.flVid}\n• Song: (sending on WhatsApp)`;
+      window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
-    populateAssets();
-    renderTemplates();
+    (function checkShared() {
+      const inv = new URLSearchParams(location.search).get("invite");
+      if (!inv) return;
+      try {
+        const d = JSON.parse(decodeURIComponent(escape(atob(inv))));
+        document.getElementById("mainSite").style.display = "none";
+        showStageWithData(d, true);
+      } catch (e) {}
+    })();
+
+    populateDropdowns();
+    renderGrid();
   </script>
 </body>
 </html>
